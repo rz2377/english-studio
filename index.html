@@ -3070,72 +3070,94 @@
     const IS_APPLE_OS = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
     const APPLE_EMOJI_BASE = "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/";
     const EMOJI_RE = /(\p{Regional_Indicator}{2}|[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?)/gu;
+    const FAILED_EMOJIS = new Set();
+    let emojiObserver = null;
 
-    function emojiToCode(str) {
+    function emojiToCode(str, stripFe0f = false) {
       const cps = [];
       for (const ch of str) {
         const cp = ch.codePointAt(0);
-        if (cp !== 0xfe0f) cps.push(cp.toString(16));
+        if (stripFe0f && cp === 0xfe0f) continue;
+        cps.push(cp.toString(16));
       }
       return cps.join("-");
     }
 
     function upgradeNodeEmojis(root) {
       if (IS_APPLE_OS || !root) return;
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-        acceptNode(node) {
-          const p = node.parentNode;
-          if (!p) return NodeFilter.FILTER_REJECT;
-          const tag = p.nodeName;
-          if (tag === "SCRIPT" || tag === "STYLE" || tag === "OPTION" || tag === "TEXTAREA" || tag === "INPUT" || tag === "TITLE") {
-            return NodeFilter.FILTER_REJECT;
+      if (emojiObserver) emojiObserver.disconnect();
+      try {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const p = node.parentNode;
+            if (!p || (p.dataset && p.dataset.emojiDone)) return NodeFilter.FILTER_REJECT;
+            const tag = p.nodeName;
+            if (tag === "SCRIPT" || tag === "STYLE" || tag === "OPTION" || tag === "TEXTAREA" || tag === "INPUT" || tag === "TITLE") {
+              return NodeFilter.FILTER_REJECT;
+            }
+            EMOJI_RE.lastIndex = 0;
+            return EMOJI_RE.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
           }
-          EMOJI_RE.lastIndex = 0;
-          return EMOJI_RE.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-        }
-      });
-      const textNodes = [];
-      while (walker.nextNode()) textNodes.push(walker.currentNode);
+        });
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
 
-      textNodes.forEach(node => {
-        const val = node.nodeValue;
-        EMOJI_RE.lastIndex = 0;
-        let lastIdx = 0;
-        let match;
-        const frag = document.createDocumentFragment();
-        while ((match = EMOJI_RE.exec(val)) !== null) {
-          if (match.index > lastIdx) {
-            frag.appendChild(document.createTextNode(val.slice(lastIdx, match.index)));
+        textNodes.forEach(node => {
+          const val = node.nodeValue;
+          EMOJI_RE.lastIndex = 0;
+          let lastIdx = 0;
+          let match;
+          let changed = false;
+          const frag = document.createDocumentFragment();
+          while ((match = EMOJI_RE.exec(val)) !== null) {
+            const raw = match[0];
+            if (FAILED_EMOJIS.has(raw)) continue;
+            changed = true;
+            if (match.index > lastIdx) {
+              frag.appendChild(document.createTextNode(val.slice(lastIdx, match.index)));
+            }
+            const codeFull = emojiToCode(raw, false);
+            const codeShort = emojiToCode(raw, true);
+            const img = document.createElement("img");
+            img.className = "apple-emoji";
+            img.alt = raw;
+            img.decoding = "async";
+            img.src = APPLE_EMOJI_BASE + codeFull + ".png";
+            img.onerror = function() {
+              if (!this.dataset.triedShort && codeShort !== codeFull) {
+                this.dataset.triedShort = "1";
+                this.src = APPLE_EMOJI_BASE + codeShort + ".png";
+                return;
+              }
+              FAILED_EMOJIS.add(raw);
+              const fallback = document.createElement("span");
+              fallback.dataset.emojiDone = "1";
+              fallback.textContent = raw;
+              this.replaceWith(fallback);
+            };
+            frag.appendChild(img);
+            lastIdx = match.index + raw.length;
           }
-          const raw = match[0];
-          const code = emojiToCode(raw);
-          const img = document.createElement("img");
-          img.className = "apple-emoji";
-          img.alt = raw;
-          img.decoding = "async";
-          img.src = APPLE_EMOJI_BASE + code + ".png";
-          img.onerror = function() {
-            this.replaceWith(document.createTextNode(raw));
-          };
-          frag.appendChild(img);
-          lastIdx = match.index + raw.length;
-        }
-        if (lastIdx < val.length) {
-          frag.appendChild(document.createTextNode(val.slice(lastIdx)));
-        }
-        node.parentNode.replaceChild(frag, node);
-      });
+          if (changed) {
+            if (lastIdx < val.length) {
+              frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+            }
+            node.parentNode.replaceChild(frag, node);
+          }
+        });
+      } finally {
+        if (emojiObserver) emojiObserver.observe(document.body, { childList: true, subtree: true });
+      }
     }
 
     let emojiObsTimer = null;
     function initAppleEmojis() {
       if (IS_APPLE_OS) return; // iPhone/Mac already render genuine Retina Apple Emojis!
-      upgradeNodeEmojis(document.body);
-      const obs = new MutationObserver(() => {
+      emojiObserver = new MutationObserver(() => {
         clearTimeout(emojiObsTimer);
-        emojiObsTimer = setTimeout(() => upgradeNodeEmojis(document.body), 40);
+        emojiObsTimer = setTimeout(() => upgradeNodeEmojis(document.body), 80);
       });
-      obs.observe(document.body, { childList: true, subtree: true });
+      upgradeNodeEmojis(document.body);
     }
 
     // --- Init ---
