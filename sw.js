@@ -1,4 +1,4 @@
-const CACHE_NAME = "english-studio-v2";
+const CACHE_NAME = "english-studio-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -25,12 +25,30 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Network-First: fetches latest lessons/data when online, falls back to cache offline!
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
+
+  // Cache Apple Emoji PNG stickers from jsDelivr (Cache-First for instant snappy UI!)
+  if (url.hostname === "cdn.jsdelivr.net" && url.pathname.includes("emoji-datasource-apple")) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((resp) => {
+          if (resp && resp.status === 200) {
+            const copy = resp.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+          }
+          return resp;
+        }).catch(() => new Response("", { status: 404 }));
+      })
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
+  // Network-First for app files: always grabs fresh lessons online, offline fallback
   event.respondWith(
     fetch(event.request, { cache: "no-store" })
       .then((response) => {
