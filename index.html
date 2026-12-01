@@ -103,7 +103,7 @@
       font-size: 0.84rem;
     }
 
-    select, input[type="text"], textarea {
+    select, input[type="text"], input[type="password"], textarea {
       background: #0b1220;
       color: var(--text);
       border: 1px solid var(--border);
@@ -115,7 +115,7 @@
       transition: border-color 0.15s;
     }
 
-    select:focus, input[type="text"]:focus, textarea:focus {
+    select:focus, input[type="text"]:focus, input[type="password"]:focus, textarea:focus {
       border-color: var(--accent);
     }
 
@@ -642,7 +642,7 @@
       .btn { min-height: 44px; }
       .btn-sm { min-height: 36px; }
       .btn-lg { width: 100%; min-height: 48px; font-size: 1rem; }
-      select, input[type="text"], textarea {
+      select, input[type="text"], input[type="password"], textarea {
         font-size: 16px !important; /* Prevents iOS Safari auto-zoom on focus */
         min-height: 44px;
       }
@@ -723,7 +723,7 @@
 
       <div class="audio-bar">
         <button class="btn btn-sm btn-warn" onclick="openCheatSheet()">📌 Шпаргалка</button>
-        <button class="btn btn-sm" onclick="openBackupModal()">💾 Бэкап / Перенос</button>
+        <button class="btn btn-sm" id="cloudBtn" onclick="openBackupModal()">☁️ Облако</button>
         <select id="audioMode" style="padding:5px 8px; font-size:0.82rem;" onchange="saveAudioMode()">
           <option value="auto">Авто (сначала офлайн)</option>
           <option value="browser">Только офлайн (Windows)</option>
@@ -939,25 +939,39 @@
   </div>
 
   <div class="modal-backdrop" id="backupModal" onclick="if(event.target===this) closeBackupModal()">
-    <div class="modal-card" style="max-width:560px;">
+    <div class="modal-card" style="max-width:600px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-        <h2 style="margin:0;">💾 Бэкап и перенос между браузерами / iPhone</h2>
+        <h2 style="margin:0;">☁️ Авто-синхронизация (Ноутбук ↔ iPhone)</h2>
         <button class="btn btn-sm" onclick="closeBackupModal()">✕ Закрыть</button>
       </div>
-      <p class="muted" style="margin-top:0; font-size:0.92rem;">
-        Прогресс сохраняется автоматически в текущем браузере (при F5 ничего не стирается!).<br>
-        А чтобы перенести все твои карточки и прогресс из <strong>Edge → Chrome → iPhone</strong> (или сделать копию на всякий случай):
-      </p>
-      <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
-        <button class="btn btn-primary btn-lg" onclick="exportFullBackup()">⬇️ 1. Скачать весь прогресс (english_backup.json)</button>
-        <label class="btn btn-success btn-lg" style="cursor:pointer;">
-          ⬆️ 2. Загрузить прогресс из файла (.json)
-          <input type="file" id="backupFileInput" accept=".json" style="display:none;" onchange="importFullBackup(event)" />
-        </label>
+
+      <div class="rule-box" style="margin-bottom:16px;">
+        <h3>1. Облако через твой приватный GitHub Gist (настроить 1 раз)</h3>
+        <p style="margin:0 0 10px; font-size:0.9rem;">
+          Все твои карточки, выученные слова, ДЗ и прочитанные тексты будут <strong>сами синхронизироваться</strong> между ноутбуком и iPhone 16 Pro Max! Никто кроме тебя их не видит (приватный Gist).
+        </p>
+        <div id="cloudStatusBox" class="muted" style="font-size:0.88rem; margin-bottom:10px;">Статус: не подключено</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a class="btn btn-sm btn-warn" href="https://github.com/settings/tokens/new?scopes=gist&description=EnglishStudioSync" target="_blank" rel="noopener">🔑 Шаг 1: Получить бесплатный ключ на GitHub (уже отмечен только gist) ↗</a>
+          <input type="password" id="cloudTokenInput" placeholder="Шаг 2: Вставь сюда ключ (ghp_...) — один и тот же на ПК и iPhone" />
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-success" onclick="connectCloudSync()">☁️ Подключить и синхронизировать</button>
+            <button class="btn btn-primary" id="syncNowBtn" style="display:none;" onclick="cloudSync(false)">🔄 Синхронизировать сейчас</button>
+            <button class="btn btn-danger btn-sm" id="disconnectCloudBtn" style="display:none;" onclick="disconnectCloud()">Отключить</button>
+          </div>
+        </div>
       </div>
-      <p class="muted" style="font-size:0.84rem; margin-bottom:0; margin-top:14px;">
-        Совет: храни файл <code>english_backup.json</code> в папке <code>English</code> — тогда он всегда будет под рукой и на компьютере, и на iPhone через Google Диск!
-      </p>
+
+      <div style="border-top:1px solid var(--border); padding-top:14px;">
+        <h3 style="margin:0 0 8px; font-size:0.98rem;">2. Ручной бэкап в файл (на всякий случай)</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-sm" onclick="exportFullBackup()">⬇️ Скачать файл (.json)</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            ⬆️ Загрузить файл (.json)
+            <input type="file" id="backupFileInput" accept=".json" style="display:none;" onchange="importFullBackup(event)" />
+          </label>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1002,10 +1016,14 @@
 
     function markSaved() {
       const b = document.getElementById("saveBadge");
-      if (!b) return;
-      b.textContent = "✓ Сохранено";
-      clearTimeout(b._t);
-      b._t = setTimeout(() => { b.textContent = "● Автосохранение"; }, 1800);
+      if (b) {
+        b.textContent = "✓ Сохранено";
+        clearTimeout(b._t);
+        b._t = setTimeout(() => {
+          b.textContent = getCloudConfig().token ? "☁️ Облако активно" : "● Автосохранение";
+        }, 1800);
+      }
+      scheduleCloudPush();
     }
 
     let currentLessonId = (DATA.lessons.find(l => l.status === "current") || DATA.lessons[DATA.lessons.length - 1]).id;
@@ -2143,12 +2161,259 @@
       showToast("💾 Файл progress_report.json сохранён! Перенеси в папку English и напиши «проверь прогресс».");
     }
 
-    // --- FULL BACKUP & RESTORE (Edge <-> Chrome <-> iPhone) ---
+    // --- FULL BACKUP & CLOUD SYNC (Private GitHub Gist) ---
+    const CLOUD_CFG_KEY = "eng_studio_cloud_cfg_v1";
+    const CLOUD_FILE_NAME = "english_studio_sync.json";
+    let cloudPushTimer = null;
+
+    function getCloudConfig() {
+      try { return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function saveCloudConfig(cfg) {
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
+      updateCloudUI();
+    }
+
+    function updateCloudUI() {
+      const cfg = getCloudConfig();
+      const box = document.getElementById("cloudStatusBox");
+      const inp = document.getElementById("cloudTokenInput");
+      const syncBtn = document.getElementById("syncNowBtn");
+      const discBtn = document.getElementById("disconnectCloudBtn");
+      const badge = document.getElementById("saveBadge");
+      const cBtn = document.getElementById("cloudBtn");
+
+      if (cfg.token) {
+        if (box) box.innerHTML = `<span style="color:var(--accent-2); font-weight:700;">✅ Облако подключено!</span> Авто-синхронизация между ПК и iPhone работает.`;
+        if (inp) inp.value = cfg.token;
+        if (syncBtn) syncBtn.style.display = "inline-flex";
+        if (discBtn) discBtn.style.display = "inline-flex";
+        if (badge) badge.textContent = "☁️ Облако активно";
+        if (cBtn) cBtn.textContent = "☁️ Облако ✓";
+      } else {
+        if (box) box.textContent = "Статус: не подключено (данные хранятся только в этом браузере)";
+        if (syncBtn) syncBtn.style.display = "none";
+        if (discBtn) discBtn.style.display = "none";
+        if (cBtn) cBtn.textContent = "☁️ Облако";
+      }
+    }
+
     function openBackupModal() {
+      updateCloudUI();
       document.getElementById("backupModal").classList.add("open");
     }
     function closeBackupModal() {
       document.getElementById("backupModal").classList.remove("open");
+    }
+
+    function getLocalSyncSnapshot() {
+      const snap = {};
+      Object.values(STORAGE_KEYS).forEach(k => {
+        const v = localStorage.getItem(k);
+        if (v !== null) {
+          try { snap[k] = JSON.parse(v); } catch { snap[k] = v; }
+        }
+      });
+      return snap;
+    }
+
+    function mergeSyncSnapshots(localSnap, remoteSnap) {
+      const merged = { ...(remoteSnap || {}), ...(localSnap || {}) };
+
+      // 1. Merge custom flashcards (union by lowercase en)
+      const locCards = Array.isArray(localSnap?.[STORAGE_KEYS.customCards]) ? localSnap[STORAGE_KEYS.customCards] : [];
+      const remCards = Array.isArray(remoteSnap?.[STORAGE_KEYS.customCards]) ? remoteSnap[STORAGE_KEYS.customCards] : [];
+      const cardMap = new Map();
+      [...remCards, ...locCards].forEach(c => {
+        if (c && c.en) cardMap.set(c.en.toLowerCase().trim(), c);
+      });
+      merged[STORAGE_KEYS.customCards] = Array.from(cardMap.values());
+
+      // 2. Merge SRS (keep higher reps or later due date)
+      const locSrs = localSnap?.[STORAGE_KEYS.srs] || {};
+      const remSrs = remoteSnap?.[STORAGE_KEYS.srs] || {};
+      const srsOut = { ...remSrs };
+      Object.keys(locSrs).forEach(id => {
+        const l = locSrs[id];
+        const r = srsOut[id];
+        if (!r || (l.reps || 0) > (r.reps || 0) || ((l.reps || 0) === (r.reps || 0) && (l.due || 0) >= (r.due || 0))) {
+          srsOut[id] = l;
+        }
+      });
+      merged[STORAGE_KEYS.srs] = srsOut;
+
+      // 3. Merge Homework (keep non-empty strings, prefer local if non-empty)
+      const locHw = localSnap?.[STORAGE_KEYS.hw] || {};
+      const remHw = remoteSnap?.[STORAGE_KEYS.hw] || {};
+      const hwOut = { ...remHw };
+      Object.keys(locHw).forEach(k => {
+        if (String(locHw[k] || "").trim()) hwOut[k] = locHw[k];
+      });
+      merged[STORAGE_KEYS.hw] = hwOut;
+
+      // 4. Merge Read texts (union)
+      merged[STORAGE_KEYS.readDone] = {
+        ...(remoteSnap?.[STORAGE_KEYS.readDone] || {}),
+        ...(localSnap?.[STORAGE_KEYS.readDone] || {})
+      };
+
+      // 5. Merge Drill stats (max ok/wrong)
+      const locDr = localSnap?.[STORAGE_KEYS.drillStats] || {};
+      const remDr = remoteSnap?.[STORAGE_KEYS.drillStats] || {};
+      const drOut = { ...remDr };
+      Object.keys(locDr).forEach(k => {
+        const l = locDr[k];
+        const r = drOut[k];
+        drOut[k] = !r ? l : {
+          ...l,
+          ok: Math.max(l.ok || 0, r.ok || 0),
+          wrong: Math.max(l.wrong || 0, r.wrong || 0)
+        };
+      });
+      merged[STORAGE_KEYS.drillStats] = drOut;
+
+      // 6. Merge today's route
+      const locRt = localSnap?.[STORAGE_KEYS.route];
+      const remRt = remoteSnap?.[STORAGE_KEYS.route];
+      if (locRt && remRt && locRt.date === remRt.date) {
+        merged[STORAGE_KEYS.route] = {
+          date: locRt.date,
+          warmupCount: Math.max(locRt.warmupCount || 0, remRt.warmupCount || 0),
+          done: { ...(remRt.done || {}), ...(locRt.done || {}) }
+        };
+      } else if (remRt && (!locRt || (remRt.date || "") > (locRt.date || ""))) {
+        merged[STORAGE_KEYS.route] = remRt;
+      }
+
+      return merged;
+    }
+
+    function applyMergedSnapshot(snap) {
+      Object.values(STORAGE_KEYS).forEach(k => {
+        if (snap[k] !== undefined && snap[k] !== null) {
+          localStorage.setItem(k, typeof snap[k] === "string" ? snap[k] : JSON.stringify(snap[k]));
+        }
+      });
+      renderLessonSwitchers();
+      renderLessonTheory();
+      renderLessonHW();
+      renderFlashcards();
+      resetDrillQueue();
+      initReader();
+      updateStepperUI();
+    }
+
+    async function findOrCreateCloudGist(token, existingGistId) {
+      const headers = {
+        "Authorization": `token ${token}`,
+        "Accept": "application/vnd.github+json"
+      };
+
+      if (existingGistId) {
+        const r = await fetch(`https://api.github.com/gists/${existingGistId}`, { headers });
+        if (r.ok) return await r.json();
+      }
+
+      const listRes = await fetch("https://api.github.com/gists?per_page=100", { headers });
+      if (!listRes.ok) throw new Error("Неверный ключ GitHub (проверь, что выбрана галочка gist)");
+      const gists = await listRes.json();
+      const found = gists.find(g => g.files && g.files[CLOUD_FILE_NAME]);
+      if (found) {
+        const fullRes = await fetch(`https://api.github.com/gists/${found.id}`, { headers });
+        if (fullRes.ok) return await fullRes.json();
+      }
+
+      // Create brand new private (secret) Gist
+      const createRes = await fetch("https://api.github.com/gists", {
+        method: "POST",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          description: "English Studio Auto-Sync (Private)",
+          public: false,
+          files: {
+            [CLOUD_FILE_NAME]: {
+              content: JSON.stringify({ updatedAt: new Date().toISOString(), storage: getLocalSyncSnapshot() }, null, 2)
+            }
+          }
+        })
+      });
+      if (!createRes.ok) throw new Error("Не удалось создать приватный Gist");
+      return await createRes.json();
+    }
+
+    async function cloudSync(silent = false) {
+      const cfg = getCloudConfig();
+      if (!cfg.token) return;
+      const badge = document.getElementById("saveBadge");
+      if (badge) badge.textContent = "☁️ Синхронизация...";
+
+      try {
+        const gist = await findOrCreateCloudGist(cfg.token, cfg.gistId);
+        if (gist.id !== cfg.gistId) {
+          saveCloudConfig({ token: cfg.token, gistId: gist.id });
+        }
+
+        let remoteSnap = {};
+        const fileObj = gist.files && gist.files[CLOUD_FILE_NAME];
+        if (fileObj && fileObj.content) {
+          try {
+            const parsed = JSON.parse(fileObj.content);
+            remoteSnap = parsed.storage || parsed || {};
+          } catch {}
+        }
+
+        const localSnap = getLocalSyncSnapshot();
+        const merged = mergeSyncSnapshots(localSnap, remoteSnap);
+        applyMergedSnapshot(merged);
+
+        // Push merged state back to private Gist
+        await fetch(`https://api.github.com/gists/${gist.id}`, {
+          method: "PATCH",
+          headers: {
+            "Authorization": `token ${cfg.token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            files: {
+              [CLOUD_FILE_NAME]: {
+                content: JSON.stringify({ updatedAt: new Date().toISOString(), storage: merged }, null, 2)
+              }
+            }
+          })
+        });
+
+        if (badge) badge.textContent = "☁️ Синхронизировано";
+        if (!silent) showToast("☁️ Синхронизация завершена! Все карточки на месте.");
+      } catch (err) {
+        if (badge) badge.textContent = "● Офлайн (локально)";
+        if (!silent) showToast("Ошибка облака: " + (err.message || "нет сети"));
+      }
+    }
+
+    function scheduleCloudPush() {
+      const cfg = getCloudConfig();
+      if (!cfg.token) return;
+      clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => cloudSync(true), 2500);
+    }
+
+    async function connectCloudSync() {
+      const token = (document.getElementById("cloudTokenInput")?.value || "").trim();
+      if (!token) {
+        showToast("Сначала вставь ключ GitHub (ghp_...)!");
+        return;
+      }
+      saveCloudConfig({ token, gistId: "" });
+      await cloudSync(false);
+      updateCloudUI();
+    }
+
+    function disconnectCloud() {
+      localStorage.removeItem(CLOUD_CFG_KEY);
+      updateCloudUI();
+      showToast("Облако отключено (локальные карточки сохранены).");
     }
     function exportFullBackup() {
       const dump = { exportedAt: new Date().toISOString(), storage: {} };
@@ -2209,6 +2474,8 @@
     initReader();
     renderPlanAndTools();
     updateStepperUI();
+    updateCloudUI();
+    if (getCloudConfig().token) cloudSync(true);
 
     // Register Offline PWA Service Worker when served over HTTPS (GitHub Pages)
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
