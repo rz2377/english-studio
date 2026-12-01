@@ -580,6 +580,42 @@
     .drill-feedback.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #a7f3d0; }
     .drill-feedback.err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
 
+    /* Sentence Builder (Tap tiles in order) */
+    .builder-answer {
+      min-height: 58px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px dashed var(--border);
+      background: #0b1220;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .builder-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .tile-btn {
+      padding: 10px 15px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: var(--bg-soft);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.12s;
+    }
+    .tile-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .tile-btn.picked { background: var(--accent); color: #0b1220; border-color: var(--accent); }
+    .tile-btn.used { opacity: 0.25; pointer-events: none; }
+
     /* Cheat Sheet Modal */
     .modal-backdrop {
       position: fixed;
@@ -819,23 +855,40 @@
 
       <div class="card" id="drillSection">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-          <h2 style="margin:0;">⚡ Тренажёр-автомат (Запомнить правила без зубрёжки)</h2>
+          <h2 style="margin:0;">⚡ Тренажёр Недели 1 (Без зубрёжки!)</h2>
           <span class="badge badge-ok" id="drillStreak">Серия: 0 🔥</span>
         </div>
-        <p class="muted" style="margin-top:0;">
-          Просто выбирай 1 кнопку за 3–5 секунд! Если ошибёшься — сразу покажу короткое правило-маяк и верну вопрос позже. Идеально для 5 минут на iPhone.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; align-items:center;">
-          <select id="drillFilter" onchange="resetDrillQueue()" style="font-size:0.86rem; padding:6px 10px;">
-            <option value="all">Все правила (18 вопросов)</option>
-            <option value="Обычно vs Сейчас">Обычно vs Сейчас (Урок 2)</option>
-            <option value="Прошлое (did vs was)">Прошлое: did vs was (Урок 1)</option>
-            <option value="Будущее и Если (If)">Будущее и Если / If (Урок 3)</option>
-            <option value="Предлоги и правописание">Предлоги (in the morning / at home)</option>
-          </select>
-          <span class="muted" id="drillRemaining" style="font-size:0.86rem;"></span>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <button class="btn btn-sm btn-primary" id="modeChoiceBtn" onclick="switchTrainerMode('choice')">⚡ Быстрый выбор (26)</button>
+          <button class="btn btn-sm" id="modeBuilderBtn" onclick="switchTrainerMode('builder')">🧩 Собери фразу из слов (16)</button>
         </div>
-        <div class="drill-box" id="drillBox"></div>
+
+        <div id="trainerChoiceWrap">
+          <p class="muted" style="margin-top:0;">
+            Выбирай 1 кнопку за 3–5 секунд! Ошибки сами вернутся позже.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; align-items:center;">
+            <select id="drillFilter" onchange="resetDrillQueue()" style="font-size:0.86rem; padding:6px 10px;">
+              <option value="all">Все правила Недели 1 (26 вопросов)</option>
+              <option value="Неправильные глаголы">Неправильные глаголы (Урок 1.3)</option>
+              <option value="Обычно vs Сейчас">Обычно vs Сейчас (Урок 1.2)</option>
+              <option value="Прошлое (did vs was)">Прошлое: did vs was (Урок 1.1)</option>
+              <option value="Вопросы">Живые вопросы (Урок 1.4)</option>
+              <option value="Предлоги">Предлоги: in / at / on</option>
+            </select>
+            <span class="muted" id="drillRemaining" style="font-size:0.86rem;"></span>
+          </div>
+          <div class="drill-box" id="drillBox"></div>
+        </div>
+
+        <div id="trainerBuilderWrap" style="display:none;">
+          <p class="muted" style="margin-top:0;">
+            Нажимай на плитки слов в правильном порядке, чтобы собрать английскую фразу — идеально тренирует грамматику без клавиатуры!
+          </p>
+          <div class="drill-box" id="builderBox"></div>
+        </div>
+
         <div class="next-step-bar">
           <button class="btn" onclick="goStep('step1')">← Назад к карточкам</button>
           <button class="btn btn-success btn-lg" onclick="completeAndGo('step2', 'step3')">✅ Правила отработаны → Шаг 3: Домашка</button>
@@ -1400,7 +1453,7 @@
         DATA.lessons.forEach(l => {
           const btn = document.createElement("button");
           btn.className = "btn btn-sm " + (l.id === currentLessonId ? "btn-primary" : "");
-          const mark = l.status === "done" ? "✅" : "🔥";
+          const mark = l.status === "done" ? "✅" : (l.status === "current" ? "🔥" : "📌");
           btn.textContent = `${mark} Урок ${l.number}: ${l.title.split(":")[0]}`;
           btn.onclick = () => {
             currentLessonId = l.id;
@@ -2104,6 +2157,120 @@
 
     function nextDrill() {
       renderDrill();
+    }
+
+    // --- SENTENCE BUILDER (Tap tiles in order) ---
+    let builderIdx = 0;
+    let builderShuffled = [];
+    let builderPicked = [];
+
+    function switchTrainerMode(mode) {
+      const cWrap = document.getElementById("trainerChoiceWrap");
+      const bWrap = document.getElementById("trainerBuilderWrap");
+      const cBtn = document.getElementById("modeChoiceBtn");
+      const bBtn = document.getElementById("modeBuilderBtn");
+      if (mode === "builder") {
+        cWrap.style.display = "none";
+        bWrap.style.display = "block";
+        cBtn.className = "btn btn-sm";
+        bBtn.className = "btn btn-sm btn-primary";
+        initBuilderItem();
+      } else {
+        cWrap.style.display = "block";
+        bWrap.style.display = "none";
+        cBtn.className = "btn btn-sm btn-primary";
+        bBtn.className = "btn btn-sm";
+      }
+    }
+
+    function initBuilderItem() {
+      const items = DATA.builders || [];
+      if (items.length === 0) return;
+      const item = items[builderIdx % items.length];
+      builderPicked = [];
+      builderShuffled = item.chunks.map((text, origIdx) => ({ text, origIdx }));
+      for (let i = builderShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [builderShuffled[i], builderShuffled[j]] = [builderShuffled[j], builderShuffled[i]];
+      }
+      renderBuilder();
+    }
+
+    function renderBuilder() {
+      const box = document.getElementById("builderBox");
+      const items = DATA.builders || [];
+      if (!box || items.length === 0) return;
+      const item = items[builderIdx % items.length];
+
+      const pickedHtml = builderPicked.length
+        ? builderPicked.map((sIdx, pos) => `<button class="tile-btn picked" onclick="unpickTile(${pos})">${esc(builderShuffled[sIdx].text)}</button>`).join("")
+        : `<span class="muted" style="font-size:0.9rem;">Нажимай на слова ниже в правильном порядке...</span>`;
+
+      const bankHtml = builderShuffled.map((t, sIdx) => {
+        const used = builderPicked.includes(sIdx);
+        return `<button class="tile-btn ${used ? "used" : ""}" onclick="pickTile(${sIdx})">${esc(t.text)}</button>`;
+      }).join("");
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="badge">${esc(item.tag)}</span>
+          <span class="muted" style="font-size:0.84rem;">Фраза ${(builderIdx % items.length) + 1} из ${items.length}</span>
+        </div>
+        <div class="drill-ru" style="font-size:1.12rem; color:#fff; font-weight:700; margin-bottom:12px;">${esc(item.ru)}</div>
+        <div class="builder-answer">${pickedHtml}</div>
+        <div class="builder-bank">${bankHtml}</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+          <button class="btn btn-primary" onclick="checkBuilder()">✓ Проверить</button>
+          <button class="btn btn-sm" onclick="clearBuilder()">↺ Сбросить</button>
+          <button class="btn btn-sm" onclick="nextBuilder()">⏭️ Другая фраза</button>
+        </div>
+        <div class="drill-feedback" id="builderFeedback"></div>
+      `;
+    }
+
+    function pickTile(sIdx) {
+      if (!builderPicked.includes(sIdx)) {
+        builderPicked.push(sIdx);
+        renderBuilder();
+      }
+    }
+    function unpickTile(pos) {
+      builderPicked.splice(pos, 1);
+      renderBuilder();
+    }
+    function clearBuilder() {
+      builderPicked = [];
+      renderBuilder();
+    }
+    function checkBuilder() {
+      const items = DATA.builders || [];
+      const item = items[builderIdx % items.length];
+      const userSentence = builderPicked.map(sIdx => builderShuffled[sIdx].text).join(" ");
+      const fb = document.getElementById("builderFeedback");
+      if (!userSentence) {
+        fb.className = "drill-feedback err";
+        fb.textContent = "Сначала нажми на плитки слов сверху!";
+        return;
+      }
+      if (normalizeEn(userSentence) === normalizeEn(item.answer)) {
+        drillStreak++;
+        const streakEl = document.getElementById("drillStreak");
+        if (streakEl) streakEl.textContent = `Серия: ${drillStreak} 🔥`;
+        fb.className = "drill-feedback ok";
+        fb.innerHTML = `✅ <strong>Идеально!</strong> ${esc(item.answer)} <button class="btn btn-sm" style="margin-left:8px;" onclick="nextBuilder()">Дальше →</button>`;
+        speak(item.answer, 0.95);
+      } else {
+        drillStreak = 0;
+        const streakEl = document.getElementById("drillStreak");
+        if (streakEl) streakEl.textContent = `Серия: ${drillStreak} 🔥`;
+        fb.className = "drill-feedback err";
+        fb.innerHTML = `❌ Пока порядок чуть другой.<br>Правильно: <strong>${esc(item.answer)}</strong> <button class="btn btn-sm" style="margin-left:8px;" onclick="speak('${jsArg(item.answer)}', 0.9)">🔊</button>`;
+        speak(item.answer, 0.9);
+      }
+    }
+    function nextBuilder() {
+      builderIdx++;
+      initBuilderItem();
     }
 
     // --- TUTOR PROGRESS REPORT (so tutor sees everything!) ---

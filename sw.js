@@ -1,4 +1,4 @@
-const CACHE_NAME = "english-studio-v1";
+const CACHE_NAME = "english-studio-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -25,7 +25,7 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Network-First: always fetches latest lessons/data when online, falls back to cache offline!
+// Network-First: fetches latest lessons/data when online, falls back to cache offline!
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);

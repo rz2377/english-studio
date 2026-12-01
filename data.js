@@ -1,61 +1,107 @@
 window.COURSE_DATA = {
+  version: "2026.12.01-w1",
   student: {
     name: "Рома",
     role: "Сервисный инженер (Jenbacher)",
     level: "A1 → B1",
-    goal: "Работа (диагностика, мануалы, переписка), путешествия, фильмы, переезд",
+    currentWeek: 1,
+    goal: "Живое общение, путешествия, фильмы, переезд и техническая работа",
     dailyMinutes: "30–60 мин/день"
   },
 
   roadmap: [
-    { week: "Неделя 1", topic: "Past Simple (did/was) + Present Simple vs Continuous — Уроки 1–2 + закрепление (до зачёта!)", status: "active" },
-    { week: "Неделя 2", topic: "Будущее (will / going to), Условия (If...) и Топ-20 неправильных глаголов — Урок 3+", status: "active" },
-    { week: "Неделя 3", topic: "Вопросы всех типов (аэропорт, отель, кафе, техподдержка)", status: "pending" },
-    { week: "Неделя 4", topic: "Модальные глаголы (can, must, have to, should) + контрольный тест Этапа 1", status: "pending" },
-    { week: "Неделя 5", topic: "Present Perfect (опыт за жизнь и результат работы)", status: "pending" },
-    { week: "Неделя 6", topic: "Артикли, предлоги и сравнение (bigger / the best / too / enough)", status: "pending" },
-    { week: "Неделя 7", topic: "Страдательный залог (Passive Voice для мануалов и новостей)", status: "pending" },
-    { week: "Неделя 8", topic: "Живые диалоги, переписка и отчёты (работа + путешествия)", status: "pending" },
-    { week: "Недели 9–12", topic: "Связки, фразовые глаголы, фильмы без русских субтитров и выход на B1", status: "pending" }
+    { week: "Неделя 1", topic: "Каркас базовых времён: Прошлое (did/was), Обычно vs Сейчас, Топ-15 неправильных глаголов, Вопросы + Зачёт (Уроки 1.1–1.5)", status: "active" },
+    { week: "Неделя 2", topic: "Будущее время (will / going to), Условия (If...) и планы на жизнь/поездки (Уроки 2.1–2.4)", status: "pending" },
+    { week: "Неделя 3", topic: "Модальные глаголы (can, must, have to, should — советы, правила, отель, работа)", status: "pending" },
+    { week: "Неделя 4", topic: "Сравнения, количество (much/many/some/any), описание мест и вещей + Зачёт Этапа 1 (уверенный A2)", status: "pending" },
+    { week: "Неделя 5", topic: "Present Perfect: опыт за жизнь (Have you ever...?) и результат работы (already / yet / just)", status: "pending" },
+    { week: "Неделя 6", topic: "Past Continuous (что делал в конкретный момент) и истории из жизни", status: "pending" },
+    { week: "Неделя 7", topic: "Страдательный залог (Passive Voice — 50% всех мануалов, новостей и инструкций)", status: "pending" },
+    { week: "Неделя 8", topic: "Переписка, звонки, аренда жилья и деловой/сервисный английский", status: "pending" },
+    { week: "Недели 9–12", topic: "Фразовые глаголы, связки речи, фильмы с англ. субтитрами и выход на уверенный B1", status: "pending" }
+  ],
+
+  cheatsheet: [
+    {
+      badge: "1. Прошлое (Действие)",
+      color: "#f59e0b",
+      triggers: "yesterday (вчера), last week (на прошлой неделе), ago (назад)",
+      formula: "(+) V2: +ed или 2-я форма (went, saw, bought, had)\n(-) didn't + V1 (обычная 1-я форма: didn't go!)\n(?) Did + кто + V1? (Did you see...?)",
+      exampleEn: "Yesterday I went to a cafe. I didn't buy coffee.",
+      exampleRu: "Вчера я ходил в кафе. Я не покупал кофе."
+    },
+    {
+      badge: "2. Прошлое (Состояние / Где / Какой)",
+      color: "#fb7185",
+      triggers: "was / were (БЕЗ did и didn't!)",
+      formula: "I / he / she / it → was / wasn't\nyou / we / they → were / weren't\n(?) Was he...? / Were you...?",
+      exampleEn: "I wasn't tired. The movie was great. Were you at home?",
+      exampleRu: "Я не устал. Фильм был классным. Ты был дома?"
+    },
+    {
+      badge: "3. Обычно / Регулярно (Present Simple)",
+      color: "#38bdf8",
+      triggers: "usually (обычно), always (всегда), every day / morning (каждый день)",
+      formula: "Простой глагол БЕЗ -ing! Для he/she/it добавляем -s (works, checks)\n(-) don't / doesn't + V1\n(?) Do you...? / Does he...?",
+      exampleEn: "I usually drink coffee. He checks oil every morning.",
+      exampleRu: "Я обычно пью кофе. Он проверяет масло каждое утро."
+    },
+    {
+      badge: "4. Прямо сейчас / Сегодня (Present Continuous)",
+      color: "#10b981",
+      triggers: "now (сейчас), right now (прямо сейчас), today (сегодня)",
+      formula: "ОБЯЗАТЕЛЬНО: am / is / are + глагол-ing\n(?) Are you working? / Is it running?",
+      exampleEn: "Today I am drinking tea. Are you watching a movie now?",
+      exampleRu: "Сегодня я пью чай. Ты сейчас смотришь фильм?"
+    },
+    {
+      badge: "5. Предлоги (чтобы не путать)",
+      color: "#a78bfa",
+      triggers: "Устойчивые связки — просто запомнить целиком",
+      formula: "in the morning / in the evening (утром / вечером)\nat home / at work / at the airport (дома / на работе / в аэропорту)\non Monday / on Friday (в понедельник / в пятницу)",
+      exampleEn: "I work at home on Friday, not in the morning.",
+      exampleRu: "Я работаю дома в пятницу, не утром."
+    }
   ],
 
   lessons: [
     {
       id: "lesson-1",
-      number: 1,
-      title: "Past Simple: Действие (did + V1) против Состояния (was / were)",
+      week: 1,
+      number: "1.1",
+      title: "Прошлое (Past Simple): Действие (did + V1) vs Состояние (was / were)",
       status: "done",
       score: "6 / 6 (Отлично!)",
-      feedback: "Ты справился на 100% с логикой прошедшего времени! Два мелких штриха: 1) местоимение «I» (я) всегда пишется с заглавной буквы; 2) в фразе «We replaced the spark plugs last week» лучше ставить артикль «the», потому что речь о конкретных свечах этого двигателя.",
+      feedback: "Ты справился на 100% с логикой прошедшего времени! Помни: местоимение «I» всегда с заглавной, а перед конкретными предметами ставим «the» (the spark plugs).",
       rules: [
         {
-          heading: "Формула А — Есть ДЕЙСТВИЕ (go, work, check, stop, replace)",
-          text: "В утверждении берём 2-ю форму глагола (+ed или неправильную форму). В отрицании и вопросе появляется помощник did / didn't, а основной глагол возвращается в 1-ю форму!",
+          heading: "Формула А — Есть ДЕЙСТВИЕ (go, work, check, stop, watch)",
+          text: "В утверждении берём 2-ю форму глагола (+ed или неправильную). В отрицании и вопросе появляется помощник did / didn't, а основной глагол возвращается в 1-ю форму!",
           examples: [
             { en: "The engine stopped yesterday.", ru: "Двигатель остановился вчера." },
             { en: "The sensor didn't work yesterday.", ru: "Датчик не работал вчера." },
             { en: "Did you check the oil pressure?", ru: "Ты проверил давление масла?" },
-            { en: "We replaced the spark plugs last week.", ru: "Мы заменили свечи зажигания на прошлой неделе." }
+            { en: "We watched a great movie last night.", ru: "Мы посмотрели отличный фильм вчера вечером." }
           ]
         },
         {
           heading: "Формула Б — Нет действия, есть СОСТОЯНИЕ / ГДЕ / КАКОЙ (was / were)",
-          text: "Никаких did и didn't! Используем was (для I, he, she, it, ед. ч.) и were (для you, we, they, мн. ч.).",
+          text: "Никаких did и didn't! Используем was (I, he, she, it) и were (you, we, they).",
           examples: [
             { en: "Yesterday I was at work.", ru: "Вчера я был на работе." },
             { en: "I wasn't tired yesterday.", ru: "Я не устал вчера (не был уставшим)." },
-            { en: "The oil pressure was low.", ru: "Давление масла было низким." },
+            { en: "The hotel was quiet and clean.", ru: "Отель был тихим и чистым." },
             { en: "The spark plugs were old.", ru: "Свечи зажигания были старыми." }
           ]
         }
       ],
       vocab: [
         { en: "check (checked)", ru: "проверять (проверил)" },
-        { en: "replace (replaced)", ru: "заменять деталь (заменил)" },
+        { en: "replace (replaced)", ru: "заменять (заменил)" },
         { en: "engine", ru: "двигатель" },
         { en: "oil pressure", ru: "давление масла" },
-        { en: "spark plug / spark plugs", ru: "свеча / свечи зажигания" },
-        { en: "sensor", ru: "датчик" }
+        { en: "spark plugs", ru: "свечи зажигания" },
+        { en: "tired", ru: "уставший" }
       ],
       homework: [
         { id: "l1_1", type: "translate", prompt: "Вчера я был на работе.", hint: "Состояние в прошлом: was at work", answer: "Yesterday I was at work.", userSaved: "Yesterday i was at work" },
@@ -68,164 +114,287 @@ window.COURSE_DATA = {
     },
     {
       id: "lesson-2",
-      number: 2,
-      title: "Present Simple vs Present Continuous (Обычно vs Прямо сейчас)",
+      week: 1,
+      number: "1.2",
+      title: "Настоящее: Обычно (Present Simple) vs Прямо сейчас (Present Continuous)",
       status: "done",
-      score: "5 / 7 (Хороший прогресс!)",
-      feedback: "Present Continuous (прямо сейчас: am/is/are + -ing) ты усвоил отлично! Единственная ловушка: когда есть слова «usually» (обычно) или «every morning» (каждое утро) — это регулярное действие, там НИКАКОГО -ing не нужно (I usually drink, He checks every morning). Плюс 3 слова на правописание: usually (одна s, две l), checking (через ck), engine (одна g).",
+      score: "5 / 7 (Хорошо!)",
+      feedback: "Present Continuous (прямо сейчас) ты усвоил отлично! Закрепляем главную ловушку: со словами «usually» (обычно) и «every morning» (каждое утро) НИКАКОГО -ing не ставим! И помним правописание: usually, checking, engine.",
       rules: [
         {
-          heading: "1. Present Simple — Регулярно, обычно, вообще (привычки и факты)",
-          text: "Слова-маркеры: usually (обычно), always (всегда), every day (каждый день), often (часто). ВАЖНО: для he / she / it (он, она, двигатель, датчик) в утверждении добавляем окончание -s к глаголу! Отрицание и вопрос: don't / doesn't (для he/she/it).",
+          heading: "1. Обычно / Регулярно (Present Simple)",
+          text: "Маяки: usually (обычно), always (всегда), every day / morning (каждый день / утро). НИКАКОГО -ing! Для he / she / it добавляем -s к глаголу.",
           examples: [
             { en: "I usually drink coffee in the morning.", ru: "Я обычно пью кофе утром." },
-            { en: "The engine usually runs smoothly.", ru: "Двигатель обычно работает плавно. (engine = it → runs!)" },
-            { en: "He checks the oil level every day.", ru: "Он проверяет уровень масла каждый день. (he → checks!)" },
-            { en: "The sensor doesn't work properly.", ru: "Датчик не работает как положено. (doesn't + V1 без -s)" },
-            { en: "Do you work in Kazakhstan?", ru: "Ты работаешь в Казахстане?" }
+            { en: "He checks the oil pressure every morning.", ru: "Он проверяет давление масла каждое утро." },
+            { en: "Usually I don't work at home.", ru: "Обычно я не работаю дома." }
           ]
         },
         {
-          heading: "2. Present Continuous — Прямо сейчас или временно сегодня",
-          text: "Слова-маркеры: now (сейчас), right now (прямо сейчас), today (сегодня), at the moment (в данный момент). Формула: am / is / are + глагол с окончанием -ing. Без am/is/are эта формула НЕ работает!",
+          heading: "2. Прямо сейчас / Временно сегодня (Present Continuous)",
+          text: "Маяки: now (сейчас), right now (прямо сейчас), today (сегодня). Формула: am / is / are + глагол-ing.",
           examples: [
-            { en: "Today I am drinking tea.", ru: "Сегодня я пью чай. (временно, отличие от обычного)" },
+            { en: "Today I am drinking tea.", ru: "Сегодня я пью чай." },
             { en: "Right now I am checking the error log.", ru: "Прямо сейчас я проверяю журнал ошибок." },
-            { en: "The engine is making a strange noise.", ru: "Двигатель издаёт странный шум (прямо сейчас)." },
-            { en: "We are waiting for a spare part.", ru: "Мы ждём запчасть (в данный момент)." },
-            { en: "Is the engine running now?", ru: "Двигатель сейчас работает (запущен)?" }
-          ]
-        },
-        {
-          heading: "3. Полезные предлоги времени и места (чтобы не путать)",
-          text: "Запомни 4 устойчивые связки — они встречаются каждый день:",
-          examples: [
-            { en: "in the morning / in the evening", ru: "утром / вечером (НЕ «to morning»)" },
-            { en: "at home / at work / at the site", ru: "дома / на работе / на объекте (НЕ «in home»)" },
-            { en: "every day / every week", ru: "каждый день / каждую неделю (без предлога)" },
-            { en: "usually ≠ already", ru: "usually = обычно, already = уже" }
+            { en: "We are waiting for a spare part.", ru: "Мы ждём запчасть (сейчас)." },
+            { en: "Is the engine running right now?", ru: "Двигатель работает прямо сейчас?" }
           ]
         }
       ],
       vocab: [
-        { en: "usually", ru: "обычно" },
-        { en: "right now / at the moment", ru: "прямо сейчас / в данный момент" },
-        { en: "run smoothly", ru: "работать плавно (о двигателе)" },
+        { en: "usually", ru: "обычно (одна s, две l)" },
+        { en: "right now", ru: "прямо сейчас" },
+        { en: "run smoothly", ru: "работать плавно" },
         { en: "error log", ru: "журнал ошибок" },
-        { en: "spare part", ru: "запасная часть (запчасть)" },
-        { en: "wait for", ru: "ждать (кого-то / что-то)" },
-        { en: "strange noise", ru: "странный шум" },
-        { en: "coolant temperature", ru: "температура охлаждающей жидкости" }
+        { en: "spare part", ru: "запчасть" },
+        { en: "wait for", ru: "ждать (что-то / кого-то)" }
       ],
       homework: [
         { id: "l2_1", type: "translate", prompt: "Я обычно пью кофе утром, но сегодня я пью чай.", hint: "usually + drink (без -ing!); today + am drinking", answer: "I usually drink coffee in the morning, but today I'm drinking tea.", userSaved: "I ussualy drinking coffee in the morning, but today I am drinking tea" },
         { id: "l2_2", type: "translate", prompt: "Прямо сейчас я проверяю журнал ошибок.", hint: "Right now + I am + checking + the error log", answer: "Right now I am checking the error log.", userSaved: "Right now I am cheking the error log" },
-        { id: "l2_3", type: "translate", prompt: "Он проверяет давление масла каждое утро.", hint: "Регулярное действие (every morning) → He checks (без is/-ing!)", answer: "He checks the oil pressure every morning.", userSaved: "He is checking oil pressure every morning" },
+        { id: "l2_3", type: "translate", prompt: "Он проверяет давление масла каждое утро.", hint: "every morning → He checks (без is/-ing!)", answer: "He checks the oil pressure every morning.", userSaved: "He is checking oil pressure every morning" },
         { id: "l2_4", type: "translate", prompt: "Мы ждём запчасть (прямо сейчас).", hint: "We are waiting for a spare part.", answer: "We are waiting for a spare part.", userSaved: "We are waiting for a spare part" },
-        { id: "l2_5", type: "translate", prompt: "Двигатель сейчас работает? (запущен)", hint: "Вопрос в Present Continuous: Is + the engine + running...?", answer: "Is the engine running now?", userSaved: "is the engine running right now" },
-        { id: "l2_6", type: "translate", prompt: "Обычно я не работаю дома.", hint: "Usually + I don't work at home", answer: "Usually I don't work at home.", userSaved: "Ussualy I don't work at home" },
+        { id: "l2_5", type: "translate", prompt: "Двигатель сейчас работает? (запущен)", hint: "Is the engine running right now?", answer: "Is the engine running right now?", userSaved: "is the engine running right now" },
+        { id: "l2_6", type: "translate", prompt: "Обычно я не работаю дома.", hint: "Usually I don't work at home.", answer: "Usually I don't work at home.", userSaved: "Ussualy I don't work at home" },
         { id: "l2_7", type: "translate", prompt: "Сейчас двигатель издаёт странный шум.", hint: "The engine is making a strange noise now.", answer: "The engine is making a strange noise now.", userSaved: "The enggine is making a strange noise now" }
       ]
     },
     {
-      id: "lesson-3",
-      number: 3,
-      title: "Будущее время (will / going to) и Условия (If ...)",
+      id: "lesson-1-3",
+      week: 1,
+      number: "1.3",
+      title: "Топ-15 неправильных глаголов (Жизнь, путешествия, работа) + Предлоги",
       status: "current",
       score: "",
       feedback: "",
       rules: [
         {
-          heading: "1. Простое будущее — WILL (обещание, прогноз, быстрое решение)",
-          text: "Самая простая формула в английском! Для ВСЕХ лиц (I, he, we, the engine) ставим will + 1-я форма глагола (без -s, без -ing, без to!). Отрицание: won't (= will not). Вопрос: Will + кто + глагол?",
+          heading: "1. Зачем учить именно эти 15 глаголов?",
+          text: "В английском ~200 неправильных глаголов, но в 80% реальной речи используются всего 15 штук! Запомни главное правило: 2-я форма нужна ТОЛЬКО в утверждении (+). В отрицании (didn't) и вопросе (Did...?) глагол ВСЕГДА возвращается в 1-ю форму!",
           examples: [
-            { en: "I will send the report tomorrow.", ru: "Я отправлю отчёт завтра." },
-            { en: "The engine will start after the reset.", ru: "Двигатель запустится после сброса." },
-            { en: "I won't go to the site today.", ru: "Я не поеду на объект сегодня." },
-            { en: "Will you replace the filter tomorrow?", ru: "Ты заменишь фильтр завтра?" }
+            { en: "go → went | I went to the airport. / I didn't go.", ru: "идти/ехать → пошёл/поехал | Я поехал в аэропорт. / Я не поехал." },
+            { en: "have → had | We had dinner at a cafe.", ru: "иметь → имел (ужинали) | Мы поужинали в кафе." },
+            { en: "buy → bought | I bought a ticket yesterday.", ru: "покупать → купил | Я купил билет вчера." },
+            { en: "see → saw | I saw a great movie last night.", ru: "видеть → видел | Я видел отличный фильм вчера вечером." },
+            { en: "take → took | He took a taxi to the hotel.", ru: "брать → взял | Он взял такси до отеля." },
+            { en: "find → found | We found the problem quickly.", ru: "находить → нашёл | Мы быстро нашли проблему." }
           ]
         },
         {
-          heading: "2. Планы на будущее — am / is / are + GOING TO (собираюсь сделать)",
-          text: "Когда ты уже заранее решил и запланировал что-то сделать (как в русском «собираюсь»).",
+          heading: "2. Ещё 9 супер-частых глаголов (в парах — так легче запомнить)",
+          text: "Не зубри список глазами — нажимай 🔊 на каждой строке и проговаривай вслух!",
           examples: [
-            { en: "We are going to replace the sensor next week.", ru: "Мы собираемся заменить датчик на следующей неделе." },
-            { en: "I am going to fly home on Friday.", ru: "Я собираюсь (планирую) лететь домой в пятницу." }
+            { en: "get → got | I got to the hotel at 9 p.m.", ru: "получать/добираться → добрался | Я добрался до отеля в 9 вечера." },
+            { en: "make → made | She made hot coffee.", ru: "делать/готовить → сделала | Она сделала горячий кофе." },
+            { en: "drink → drank / eat → ate | I drank tea and ate soup.", ru: "пить → выпил / есть → съел | Я выпил чаю и съел суп." },
+            { en: "write → wrote / speak → spoke | I wrote an email and spoke with support.", ru: "писать → написал / говорить → поговорил | Я написал письмо и поговорил с поддержкой." },
+            { en: "come → came / run → ran | He came early, and the engine ran well.", ru: "приходить → пришёл / работать(бежать) → работал | Он пришёл рано, и двигатель работал хорошо." },
+            { en: "know → knew / think → thought | I thought the hotel was near the center.", ru: "знать → знал / думать → думал | Я думал, отель был рядом с центром." }
           ]
         },
         {
-          heading: "3. Условные предложения (1st Conditional: «Если ..., то ...»)",
-          text: "ЗОЛОТОЕ ПРАВИЛО: После слова IF (если) НИКОГДА не ставим will! После IF идёт обычное настоящее время (Present Simple, с -s для he/she/it), а во второй части — WILL + глагол! Это правило встречается в КАЖДОЙ инструкции Jenbacher.",
+          heading: "3. Три золотых предлога времени и места (in / at / on)",
+          text: "Просто запомни эти 3 коробки — они закрывают 90% ошибок с предлогами:",
           examples: [
-            { en: "If it rains tomorrow, I will stay at home.", ru: "Если завтра будет дождь, я останусь дома. (погода всегда с it!)" },
-            { en: "If the oil pressure drops, the engine will stop.", ru: "Если давление масла упадёт, двигатель остановится." },
-            { en: "If we find the problem, I will call you.", ru: "Если мы найдём проблему, я позвоню тебе." },
-            { en: "If the temperature is too high, the warning will appear.", ru: "Если температура будет слишком высокой, появится предупреждение." }
+            { en: "IN: in the morning, in the evening, in Kazakhstan, in a hotel", ru: "IN (внутри / части дня): утром, вечером, в Казахстане" },
+            { en: "AT: at home, at work, at the airport, at 8 a.m.", ru: "AT (точка / точное время): дома, на работе, в аэропорту, в 8 утра" },
+            { en: "ON: on Monday, on Friday, on a business trip", ru: "ON (дни недели / командировка): в понедельник, в пятницу, в командировке" }
           ]
         }
       ],
       vocab: [
-        { en: "tomorrow", ru: "завтра" },
-        { en: "next week", ru: "на следующей неделе" },
-        { en: "drop (drops)", ru: "падать / снижаться (о давлении, температуре)" },
-        { en: "stay at home", ru: "остаться дома" },
-        { en: "send a report", ru: "отправить отчёт" },
-        { en: "business trip", ru: "командировка" },
-        { en: "call (someone)", ru: "позвонить (кому-то — без предлога to!)" },
-        { en: "find a problem", ru: "найти проблему" }
+        { en: "go → went", ru: "идти / ехать → пошёл / поехал" },
+        { en: "buy → bought", ru: "покупать → купил" },
+        { en: "see → saw", ru: "видеть → видел" },
+        { en: "take → took", ru: "брать → взял" },
+        { en: "find → found", ru: "находить → нашёл" },
+        { en: "get → got", ru: "получать / добираться → получил / добрался" },
+        { en: "write → wrote", ru: "писать → написал" },
+        { en: "speak → spoke", ru: "говорить → поговорил" },
+        { en: "ticket", ru: "билет" },
+        { en: "airport", ru: "аэропорт" }
       ],
       homework: [
         {
-          id: "l3_1",
+          id: "l13_1",
           type: "translate",
-          prompt: "Если завтра будет дождь, я останусь дома.",
-          hint: "If + it rains tomorrow, I will stay at home. (Проверяем ошибку из первой диагностики!)",
-          answer: "If it rains tomorrow, I will stay at home."
+          prompt: "Вчера я купил билет на самолёт (plane ticket).",
+          hint: "buy → bought (утверждение в прошлом)",
+          answer: "Yesterday I bought a plane ticket."
         },
         {
-          id: "l3_2",
+          id: "l13_2",
           type: "translate",
-          prompt: "Я отправлю сервисный отчёт завтра.",
-          hint: "I will send the service report tomorrow.",
-          answer: "I will send the service report tomorrow."
+          prompt: "Мы видели отличный фильм вчера вечером.",
+          hint: "see → saw; last night (вчера вечером)",
+          answer: "We saw a great movie last night."
         },
         {
-          id: "l3_3",
+          id: "l13_3",
           type: "translate",
-          prompt: "Если давление масла упадёт, двигатель остановится.",
-          hint: "После If → Present Simple (the oil pressure drops), во второй части → will stop",
-          answer: "If the oil pressure drops, the engine will stop."
+          prompt: "Я не поехал в аэропорт утром — я взял такси вечером.",
+          hint: "Отрицание: didn't go (1-я форма!); take → took; in the morning / in the evening",
+          answer: "I didn't go to the airport in the morning, I took a taxi in the evening."
         },
         {
-          id: "l3_4",
+          id: "l13_4",
           type: "translate",
-          prompt: "Мы собираемся заменить датчик на следующей неделе.",
-          hint: "План: We are going to replace the sensor next week.",
-          answer: "We are going to replace the sensor next week."
+          prompt: "Мы быстро нашли проблему и написали отчёт.",
+          hint: "find → found; write → wrote",
+          answer: "We found the problem quickly and wrote a report."
         },
         {
-          id: "l3_5",
+          id: "l13_5",
           type: "translate",
-          prompt: "Он не поедет в командировку на следующей неделе.",
-          hint: "Отрицание будущего: He won't go on a business trip next week.",
-          answer: "He won't go on a business trip next week."
+          prompt: "В пятницу я был в командировке.",
+          hint: "On Friday + I was + on a business trip",
+          answer: "On Friday I was on a business trip."
         },
         {
-          id: "l3_6",
+          id: "l13_6",
           type: "translate",
-          prompt: "[Закрепление Урока 2] Я обычно проверяю двигатель каждое утро.",
-          hint: "usually + every morning → Present Simple, БЕЗ -ing! И проверь написание usually и engine.",
-          answer: "I usually check the engine every morning."
+          prompt: "[Закрепление 1.2] Он обычно пьёт кофе утром, но сейчас он пьёт воду.",
+          hint: "usually + drinks (БЕЗ -ing, не забудь -s для he!); now + is drinking",
+          answer: "He usually drinks coffee in the morning, but now he is drinking water."
         },
         {
-          id: "l3_7",
+          id: "l13_7",
           type: "translate",
-          prompt: "[Закрепление Урока 2] Он обычно работает в Казахстане.",
-          hint: "usually + he → не забудь -s к глаголу (БЕЗ is/-ing!).",
-          answer: "He usually works in Kazakhstan."
+          prompt: "[Закрепление 1.1] Ты купил кофе? (вопрос в прошлом)",
+          hint: "После Did глагол возвращается в 1-ю форму: Did you buy...?",
+          answer: "Did you buy coffee?"
         }
       ]
+    },
+    {
+      id: "lesson-1-4",
+      week: 1,
+      number: "1.4",
+      title: "Живые вопросы и диалоги (Do / Does / Did / Are / Were)",
+      status: "upcoming",
+      score: "",
+      feedback: "",
+      rules: [
+        {
+          heading: "Главный секрет ВСЕХ вопросов в английском",
+          text: "В русском мы просто меняем интонацию («Ты работаешь здесь?»). В английском ПЕРЕД «ты / он / они» ВСЕГДА выносим слово-помощник: Do / Does (обычно), Did (вчера), Am / Is / Are (сейчас или кто/где), Was / Were (где/какой вчера).",
+          examples: [
+            { en: "Do you speak English? — Yes, a little.", ru: "Ты говоришь по-английски? — Да, немного." },
+            { en: "Does this train go to the center?", ru: "Этот поезд идёт в центр? (train = it → Does)" },
+            { en: "Did you like the movie?", ru: "Тебе понравился фильм? (вчера → Did + V1)" },
+            { en: "Are you waiting for a taxi?", ru: "Ты ждёшь такси? (прямо сейчас → Are + -ing)" },
+            { en: "Were you at the hotel yesterday?", ru: "Ты был в отеле вчера? (где вчера → Were, без Did!)" }
+          ]
+        },
+        {
+          heading: "Вопросительные слова (ставишь в самое начало, ПЕРЕД помощником!)",
+          text: "Where (где/куда), When (когда), What (что), Why (почему), How much (сколько стоит).",
+          examples: [
+            { en: "Where do you live?", ru: "Где ты живёшь?" },
+            { en: "What are you doing right now?", ru: "Что ты делаешь прямо сейчас?" },
+            { en: "When did you arrive?", ru: "Когда ты приехал?" },
+            { en: "How much does this coffee cost?", ru: "Сколько стоит этот кофе?" }
+          ]
+        }
+      ],
+      vocab: [
+        { en: "Where...?", ru: "Где / Куда...?" },
+        { en: "When...?", ru: "Когда...?" },
+        { en: "Why...?", ru: "Почему...?" },
+        { en: "How much...?", ru: "Сколько стоит...?" },
+        { en: "train", ru: "поезд" },
+        { en: "live", ru: "жить" }
+      ],
+      homework: [
+        { id: "l14_1", type: "translate", prompt: "Ты говоришь по-английски?", hint: "Обычно → Do you speak...?", answer: "Do you speak English?" },
+        { id: "l14_2", type: "translate", prompt: "Где ты живёшь?", hint: "Where + do + you + live?", answer: "Where do you live?" },
+        { id: "l14_3", type: "translate", prompt: "Что ты делаешь прямо сейчас?", hint: "What + are + you + doing right now?", answer: "What are you doing right now?" },
+        { id: "l14_4", type: "translate", prompt: "Когда ты приехал в Алматы?", hint: "Прошлое действие: When + did + you + arrive...?", answer: "When did you arrive in Almaty?" },
+        { id: "l14_5", type: "translate", prompt: "Ты был дома вчера вечером?", hint: "Состояние/где в прошлом: Were you at home last night?", answer: "Were you at home last night?" },
+        { id: "l14_6", type: "translate", prompt: "Сколько стоит этот билет?", hint: "How much + does + this ticket + cost?", answer: "How much does this ticket cost?" }
+      ]
+    },
+    {
+      id: "lesson-1-5",
+      week: 1,
+      number: "1.5",
+      title: "🏆 Финальный зачёт Недели 1 (Без шпаргалки → переход на Неделю 2)",
+      status: "upcoming",
+      score: "",
+      feedback: "",
+      rules: [
+        {
+          heading: "Правила зачёта Недели 1",
+          text: "Здесь собраны ВСЕ 4 темы Недели 1 вперемешку: Прошлое (did/was), Обычно vs Сейчас, Неправильные глаголы и Вопросы. Пробуй перевести БЕЗ шпаргалки и БЕЗ подсказок! Набираешь 7 из 8 — Неделя 1 официально ЗАКРЫТА, и мы переходим к Неделе 2 (Будущее will/going to и Условия If...).",
+          examples: [
+            { en: "Tip: Always look for the time trigger first!", ru: "Совет: всегда сначала ищи слово-маяк времени (yesterday / usually / right now)!" }
+          ]
+        }
+      ],
+      vocab: [
+        { en: "yesterday / last week", ru: "маяк Прошлого (V2 / didn't / was)" },
+        { en: "usually / every day", ru: "маяк Обычно (V1 / +s, БЕЗ -ing!)" },
+        { en: "now / right now / today", ru: "маяк Сейчас (am / is / are + -ing)" }
+      ],
+      homework: [
+        { id: "l15_1", type: "translate", prompt: "Вчера я купил кофе в аэропорту, но не поехал в офис.", hint: "buy → bought; didn't go; at the airport", answer: "Yesterday I bought coffee at the airport, but I didn't go to the office." },
+        { id: "l15_2", type: "translate", prompt: "Я обычно смотрю фильмы дома, но сегодня я в кинотеатре.", hint: "usually watch; at home; today I am at the cinema", answer: "I usually watch movies at home, but today I am at the cinema." },
+        { id: "l15_3", type: "translate", prompt: "Он проверяет почту (email) каждое утро.", hint: "every morning → He checks (без is/-ing!)", answer: "He checks his email every morning." },
+        { id: "l15_4", type: "translate", prompt: "Прямо сейчас мы ждём поезд.", hint: "Right now we are waiting for the train.", answer: "Right now we are waiting for the train." },
+        { id: "l15_5", type: "translate", prompt: "Отель не был дорогим (expensive), и номер был тихим.", hint: "Состояние в прошлом: wasn't expensive, was quiet", answer: "The hotel wasn't expensive, and the room was quiet." },
+        { id: "l15_6", type: "translate", prompt: "Ты видел наш новый фильм вчера?", hint: "Did you see...?", answer: "Did you see our new movie yesterday?" },
+        { id: "l15_7", type: "translate", prompt: "Где ты был вчера вечером?", hint: "Where were you last night?", answer: "Where were you last night?" },
+        { id: "l15_8", type: "translate", prompt: "Вчера двигатель остановился, но мы быстро нашли проблему.", hint: "stopped, found the problem quickly", answer: "Yesterday the engine stopped, but we found the problem quickly." }
+      ]
     }
+  ],
+
+  builders: [
+    { id: "b01", tag: "Обычно vs Сейчас", ru: "Я обычно пью кофе утром.", answer: "I usually drink coffee in the morning", chunks: ["I", "usually", "drink", "coffee", "in the morning"] },
+    { id: "b02", tag: "Обычно vs Сейчас", ru: "Сегодня я пью чай.", answer: "Today I am drinking tea", chunks: ["Today", "I", "am", "drinking", "tea"] },
+    { id: "b03", tag: "Обычно vs Сейчас", ru: "Он проверяет давление масла каждое утро.", answer: "He checks the oil pressure every morning", chunks: ["He", "checks", "the oil pressure", "every morning"] },
+    { id: "b04", tag: "Обычно vs Сейчас", ru: "Прямо сейчас мы ждём запчасть.", answer: "Right now we are waiting for a spare part", chunks: ["Right now", "we", "are", "waiting for", "a spare part"] },
+    { id: "b05", tag: "Обычно vs Сейчас", ru: "Обычно я не работаю дома.", answer: "Usually I don't work at home", chunks: ["Usually", "I", "don't", "work", "at home"] },
+    { id: "b06", tag: "Прошлое (did vs was)", ru: "Вчера я не пошёл на работу.", answer: "Yesterday I didn't go to work", chunks: ["Yesterday", "I", "didn't", "go", "to work"] },
+    { id: "b07", tag: "Прошлое (did vs was)", ru: "Я не устал вчера.", answer: "I wasn't tired yesterday", chunks: ["I", "wasn't", "tired", "yesterday"] },
+    { id: "b08", tag: "Прошлое (did vs was)", ru: "Датчик не работал вчера.", answer: "The sensor didn't work yesterday", chunks: ["The sensor", "didn't", "work", "yesterday"] },
+    { id: "b09", tag: "Неправильные глаголы", ru: "Вчера я купил билет на самолёт.", answer: "Yesterday I bought a plane ticket", chunks: ["Yesterday", "I", "bought", "a plane ticket"] },
+    { id: "b10", tag: "Неправильные глаголы", ru: "Мы видели отличный фильм вчера вечером.", answer: "We saw a great movie last night", chunks: ["We", "saw", "a great movie", "last night"] },
+    { id: "b11", tag: "Неправильные глаголы", ru: "Мы быстро нашли проблему.", answer: "We found the problem quickly", chunks: ["We", "found", "the problem", "quickly"] },
+    { id: "b12", tag: "Неправильные глаголы", ru: "Он взял такси до отеля.", answer: "He took a taxi to the hotel", chunks: ["He", "took", "a taxi", "to the hotel"] },
+    { id: "b13", tag: "Вопросы", ru: "Что ты делаешь прямо сейчас?", answer: "What are you doing right now", chunks: ["What", "are", "you", "doing", "right now"] },
+    { id: "b14", tag: "Вопросы", ru: "Когда ты приехал в Алматы?", answer: "When did you arrive in Almaty", chunks: ["When", "did", "you", "arrive", "in Almaty"] },
+    { id: "b15", tag: "Вопросы", ru: "Ты был дома вчера вечером?", answer: "Were you at home last night", chunks: ["Were", "you", "at home", "last night"] },
+    { id: "b16", tag: "Вопросы", ru: "Сколько стоит этот кофе?", answer: "How much does this coffee cost", chunks: ["How much", "does", "this coffee", "cost"] }
+  ],
+
+  drills: [
+    { id: "d01", tag: "Обычно vs Сейчас", ru: "Я обычно пью кофе утром.", sentence: "I usually ___ coffee in the morning.", options: ["drink", "am drinking", "drinking"], correct: 0, explain: "Маяк «usually» (обычно) → регулярное действие → простой глагол drink, БЕЗ -ing!" },
+    { id: "d02", tag: "Обычно vs Сейчас", ru: "Сегодня я пью чай (временно).", sentence: "Today I ___ tea.", options: ["drink", "am drinking", "drinking"], correct: 1, explain: "Маяк «today» (сегодня, временно) → am + drinking (без am нельзя!)." },
+    { id: "d03", tag: "Обычно vs Сейчас", ru: "Он проверяет давление масла каждое утро.", sentence: "He ___ the oil pressure every morning.", options: ["is checking", "checks", "check"], correct: 1, explain: "Маяк «every morning» (каждое утро) → регулярно → БЕЗ -ing! Для «he» добавляем -s → checks." },
+    { id: "d04", tag: "Обычно vs Сейчас", ru: "Прямо сейчас он проверяет журнал ошибок.", sentence: "Right now he ___ the error log.", options: ["checks", "is checking", "checked"], correct: 1, explain: "Маяк «Right now» (прямо сейчас) → is + checking." },
+    { id: "d05", tag: "Обычно vs Сейчас", ru: "Двигатель обычно работает плавно.", sentence: "The engine usually ___ smoothly.", options: ["is running", "run", "runs"], correct: 2, explain: "Маяк «usually» + the engine (= it) → добавляем -s → runs." },
+    { id: "d06", tag: "Обычно vs Сейчас", ru: "Мы ждём запчасть (прямо сейчас).", sentence: "We ___ for a spare part right now.", options: ["wait", "are waiting", "waiting"], correct: 1, explain: "Прямо сейчас → are + waiting." },
+    { id: "d07", tag: "Обычно vs Сейчас", ru: "Двигатель сейчас работает?", sentence: "___ the engine running now?", options: ["Does", "Is", "Did"], correct: 1, explain: "Видишь «running» (-ing) и «now» → помощник только Is!" },
+    { id: "d08", tag: "Прошлое (did vs was)", ru: "Датчик не работал вчера.", sentence: "The sensor ___ work yesterday.", options: ["wasn't", "didn't", "don't"], correct: 1, explain: "«work» — это ДЕЙСТВИЕ в прошлом → отрицание через didn't + 1-я форма." },
+    { id: "d09", tag: "Прошлое (did vs was)", ru: "Давление масла было низким.", sentence: "The oil pressure ___ low.", options: ["was", "did", "were"], correct: 0, explain: "«низким» — это СОСТОЯНИЕ (нет действия), давление (ед. ч.) → was." },
+    { id: "d10", tag: "Прошлое (did vs was)", ru: "Вчера я не пошёл на работу.", sentence: "Yesterday I didn't ___ to work.", options: ["went", "gone", "go"], correct: 2, explain: "После didn't глагол ВСЕГДА возвращается в 1-ю форму → go!" },
+    { id: "d11", tag: "Прошлое (did vs was)", ru: "Я не устал вчера (не был уставшим).", sentence: "I ___ tired yesterday.", options: ["didn't", "wasn't", "am not"], correct: 1, explain: "«tired» (уставший) — состояние в прошлом → wasn't." },
+    { id: "d12", tag: "Прошлое (did vs was)", ru: "Свечи зажигания были старыми.", sentence: "The spark plugs ___ old.", options: ["was", "were", "did"], correct: 1, explain: "«spark plugs» — множественное число → were." },
+    { id: "d19", tag: "Неправильные глаголы", ru: "Вчера я купил билет.", sentence: "Yesterday I ___ a ticket.", options: ["buyed", "bought", "buy"], correct: 1, explain: "buy → bought (неправильный глагол!)." },
+    { id: "d20", tag: "Неправильные глаголы", ru: "Мы видели отличный фильм вчера вечером.", sentence: "We ___ a great movie last night.", options: ["see", "seen", "saw"], correct: 2, explain: "see → saw (2-я форма в утверждении)." },
+    { id: "d21", tag: "Неправильные глаголы", ru: "Он взял такси до отеля.", sentence: "He ___ a taxi to the hotel.", options: ["taked", "took", "take"], correct: 1, explain: "take → took (неправильный глагол!)." },
+    { id: "d22", tag: "Неправильные глаголы", ru: "Мы быстро нашли проблему.", sentence: "We ___ the problem quickly.", options: ["finded", "found", "find"], correct: 1, explain: "find → found (нашёл)." },
+    { id: "d23", tag: "Неправильные глаголы", ru: "Я написал письмо вчера.", sentence: "I ___ an email yesterday.", options: ["wrote", "writed", "write"], correct: 0, explain: "write → wrote (написал)." },
+    { id: "d24", tag: "Неправильные глаголы", ru: "Ты купил кофе? (вопрос!)", sentence: "Did you ___ coffee?", options: ["bought", "buy", "buying"], correct: 1, explain: "ЛОВУШКА! После «Did» глагол ВСЕГДА возвращается в 1-ю форму → buy!" },
+    { id: "d25", tag: "Вопросы", ru: "Ты говоришь по-английски?", sentence: "___ you speak English?", options: ["Are", "Do", "Did"], correct: 1, explain: "Вообще (привычка/навык) + действие speak → Do you speak?" },
+    { id: "d26", tag: "Вопросы", ru: "Что ты делаешь прямо сейчас?", sentence: "What ___ you doing right now?", options: ["do", "did", "are"], correct: 2, explain: "Видишь «doing» (-ing) + «right now» → только are!" },
+    { id: "d27", tag: "Вопросы", ru: "Ты был дома вчера вечером?", sentence: "___ you at home last night?", options: ["Did", "Were", "Was"], correct: 1, explain: "«дома» — это ГДЕ (состояние, нет действия) + you → Were you!" },
+    { id: "d28", tag: "Вопросы", ru: "Когда ты приехал?", sentence: "When ___ you arrive?", options: ["were", "did", "do"], correct: 1, explain: "«arrive» — действие в прошлом → When did you arrive?" },
+    { id: "d29", tag: "Вопросы", ru: "Сколько стоит этот кофе?", sentence: "How much ___ this coffee cost?", options: ["is", "do", "does"], correct: 2, explain: "this coffee (= it) + действие cost → does!" },
+    { id: "d17", tag: "Предлоги", ru: "Я обычно пью кофе утром.", sentence: "I usually drink coffee ___.", options: ["to morning", "in the morning", "at morning"], correct: 1, explain: "Устойчивая связка: «утром» = in the morning, «вечером» = in the evening." },
+    { id: "d18", tag: "Предлоги", ru: "Обычно я не работаю дома.", sentence: "Usually I don't work ___.", options: ["in home", "at home", "to home"], correct: 1, explain: "Устойчивая связка: «дома» = at home, «на работе» = at work, «в аэропорту» = at the airport." },
+    { id: "d30", tag: "Предлоги", ru: "В пятницу я был в командировке.", sentence: "___ Friday I was on a business trip.", options: ["In", "At", "On"], correct: 2, explain: "С днями недели ВСЕГДА предлог ON: on Monday, on Friday!" }
   ],
 
   flashcards: [
@@ -248,14 +417,21 @@ window.COURSE_DATA = {
     { id: "c17", ru: "Температура охлаждающей жидкости была высокой.", en: "The coolant temperature was high.", note: "coolant = охлаждающая жидкость" },
     { id: "c18", ru: "Прямо сейчас я проверяю журнал ошибок.", en: "Right now I am checking the error log.", note: "Present Continuous: am + checking (через ck)" },
     { id: "c19", ru: "Двигатель сейчас издаёт странный шум.", en: "The engine is making a strange noise now.", note: "make a noise = издавать шум" },
-    { id: "c20", ru: "Если давление масла упадёт, двигатель остановится.", en: "If the oil pressure drops, the engine will stop.", note: "После If — Present Simple (drops), во 2-й части — will stop" },
-    { id: "c21", ru: "Я отправлю отчёт завтра.", en: "I will send the report tomorrow.", note: "Будущее: will + 1-я форма (send)" },
-    { id: "c22", ru: "Мы собираемся заменить датчик на следующей неделе.", en: "We are going to replace the sensor next week.", note: "going to = собираемся (план)" },
+    { id: "c20", ru: "Вчера я купил билет на самолёт.", en: "Yesterday I bought a plane ticket.", note: "buy → bought (неправильный глагол)" },
+    { id: "c21", ru: "Мы видели отличный фильм вчера вечером.", en: "We saw a great movie last night.", note: "see → saw (неправильный глагол)" },
+    { id: "c22", ru: "Он взял такси до отеля.", en: "He took a taxi to the hotel.", note: "take → took (неправильный глагол)" },
     { id: "c23", ru: "Я сейчас в командировке.", en: "I am on a business trip right now.", note: "on a business trip = в командировке" },
     { id: "c24", ru: "Я не понял, не могли бы вы повторить?", en: "I didn't understand, could you repeat that?", note: "Полезная фраза для живого общения и звонков" },
-    { id: "c25", ru: "Если завтра будет дождь, я останусь дома.", en: "If it rains tomorrow, I will stay at home.", note: "После if ставим Present Simple (it rains); дома = at home" },
+    { id: "c25", ru: "Мы быстро нашли проблему.", en: "We found the problem quickly.", note: "find → found (неправильный глагол)" },
     { id: "c26", ru: "У меня есть бронь в отеле.", en: "I have a reservation at the hotel.", note: "reservation = бронь (для путешествий)" },
-    { id: "c27", ru: "Мне нужно перезапустить двигатель.", en: "I need to restart the engine.", note: "need to + V1 = мне нужно..." }
+    { id: "c27", ru: "Мне нужно перезапустить двигатель.", en: "I need to restart the engine.", note: "need to + V1 = мне нужно..." },
+    { id: "c28", ru: "Что ты делаешь прямо сейчас?", en: "What are you doing right now?", note: "Вопрос в Present Continuous: What + are + you + doing?" },
+    { id: "c29", ru: "Когда ты приехал?", en: "When did you arrive?", note: "Вопрос в прошлом: When + did + you + V1?" },
+    { id: "c30", ru: "Ты был дома вчера вечером?", en: "Were you at home last night?", note: "Вопрос о месте в прошлом: Were you (без Did!)" },
+    { id: "c31", ru: "Сколько стоит этот кофе?", en: "How much does this coffee cost?", note: "this coffee (= it) → does + cost" },
+    { id: "c32", ru: "Я добрался до отеля в 9 вечера.", en: "I got to the hotel at 9 p.m.", note: "get → got (добираться)" },
+    { id: "c33", ru: "Мы поужинали в небольшом кафе.", en: "We had dinner at a small cafe.", note: "have dinner → had dinner (поужинать)" },
+    { id: "c34", ru: "В пятницу я обычно работаю из дома.", en: "On Friday I usually work from home.", note: "с днями недели — ON Friday" }
   ],
 
   dictionary: {
@@ -422,7 +598,10 @@ window.COURSE_DATA = {
     "broken": "сломанный",
     "order": "заказывать",
     "manager": "менеджер / руководитель",
-    "friday": "пятница"
+    "friday": "пятница",
+    "bought": "купил (прош. от buy)",
+    "found": "нашёл (прош. от find)",
+    "saw": "видел (прош. от see)"
   },
 
   readings: [
@@ -491,267 +670,64 @@ window.COURSE_DATA = {
       ]
     },
     {
-      id: "read-4",
-      title: "4. [Новое • Урок 3] Планы на завтра и диагностика J420",
-      level: "A2",
-      sentences: [
-        { en: "Tomorrow I am going to visit a new power plant near Astana.", ru: "Завтра я собираюсь поехать на новую электростанцию рядом с Астаной." },
-        { en: "The client has a Jenbacher J420 gas engine.", ru: "У клиента установлен газопоршневой двигатель Jenbacher J420." },
-        { en: "Usually, the engine runs smoothly, but today it is making a strange noise.", ru: "Обычно двигатель работает плавно, но сегодня он издаёт странный шум." },
-        { en: "When I arrive at the site, I will check the error log first.", ru: "Когда я приеду на объект, я сначала проверю журнал ошибок." },
-        { en: "Then I will inspect the coolant temperature and the oil pressure.", ru: "Затем я проверю температуру охлаждающей жидкости и давление масла." },
-        { en: "If the oil pressure drops, the engine will stop automatically.", ru: "Если давление масла упадёт, двигатель остановится автоматически." },
-        { en: "If we find a broken sensor, we will replace it right away.", ru: "Если мы найдём сломанный датчик, мы сразу его заменим." },
-        { en: "If the spare part is not in stock, we will order it from Austria.", ru: "Если запчасти нет на складе, мы закажем её из Австрии." },
-        { en: "In the evening, I will write a service report and send it to the manager.", ru: "Вечером я напишу сервисный отчёт и отправлю его менеджеру." },
-        { en: "If everything goes well, I will fly home on Friday!", ru: "Если всё пройдёт хорошо, я полечу домой в пятницу!" }
-      ]
-    },
-    {
       id: "read-5",
-      title: "5. Кино и вечер пятницы (Фильмы и английские субтитры)",
+      title: "4. Кино и вечер пятницы (Фильмы и английские субтитры)",
       level: "A1–A2",
       sentences: [
-        { en: "Tonight I am going to watch a new movie at home.", ru: "Сегодня вечером я собираюсь посмотреть новый фильм дома." },
-        { en: "Usually I watch movies in Russian, but today I am trying English with subtitles.", ru: "Обычно я смотрю фильмы на русском, но сегодня пробую на английском с субтитрами." },
+        { en: "Yesterday I watched a new action movie at home.", ru: "Вчера я посмотрел новый боевик дома." },
+        { en: "Usually I watch movies in Russian, but last night I tried English with subtitles.", ru: "Обычно я смотрю фильмы на русском, но вчера вечером попробовал на английском с субтитрами." },
         { en: "My friend likes comedies, and I prefer action movies or thrillers.", ru: "Моему другу нравятся комедии, а я предпочитаю боевики или триллеры." },
-        { en: "If the movie is boring, we will choose another one.", ru: "Если фильм окажется скучным, мы выберем другой." },
-        { en: "First, I will buy some snacks and make hot tea.", ru: "Сначала я куплю какие-нибудь закуски и сделаю горячий чай." },
-        { en: "I really like the main actor in this film.", ru: "Мне очень нравится главный актёр в этом фильме." },
-        { en: "Sometimes the actors speak very fast, so I pause and read the subtitles.", ru: "Иногда актёры говорят очень быстро, поэтому я ставлю на паузу и читаю субтитры." },
-        { en: "If I hear a useful phrase, I will write it down in my flashcards.", ru: "Если я услышу полезную фразу, я запишу её в свои карточки." },
+        { en: "First, I bought some snacks and made hot tea.", ru: "Сначала я купил какие-то закуски и сделал горячий чай." },
+        { en: "I really liked the main actor in this film.", ru: "Мне очень понравился главный актёр в этом фильме." },
+        { en: "Sometimes the actors spoke very fast, so I paused and read the subtitles.", ru: "Иногда актёры говорили очень быстро, поэтому я ставил на паузу и читал субтитры." },
+        { en: "I found five useful phrases and wrote them down in my flashcards.", ru: "Я нашёл пять полезных фраз и записал их в свои карточки." },
         { en: "Watching movies is a fun and easy way to practice English every week.", ru: "Смотреть фильмы — это весёлый и лёгкий способ практиковать английский каждую неделю." }
       ]
     },
     {
       id: "read-6",
-      title: "6. Путешествие в горы на выходные (Погода и дорога)",
+      title: "5. Путешествие в горы на выходные (Погода и дорога)",
       level: "A1–A2",
       sentences: [
-        { en: "Next weekend, we are going to rent a car and drive to the mountains.", ru: "На следующих выходных мы собираемся арендовать машину и поехать в горы." },
+        { en: "Last weekend, we rented a car and drove to the mountains.", ru: "На прошлых выходных мы арендовали машину и поехали в горы." },
         { en: "Before the trip, I always check the weather forecast.", ru: "Перед поездкой я всегда проверяю прогноз погоды." },
-        { en: "If it is sunny on Saturday, we will walk to the mountain lake and take photos.", ru: "Если в субботу будет солнечно, мы пойдём пешком к горному озеру и сделаем фотографии." },
-        { en: "If it rains, we will stay at a warm cafe and drink hot coffee.", ru: "Если пойдёт дождь, мы останемся в тёплом кафе и выпьем горячего кофе." },
-        { en: "I am going to take a warm jacket because evenings in the mountains are cold.", ru: "Я собираюсь взять тёплую куртку, потому что вечера в горах холодные." },
-        { en: "We will leave the city early in the morning to avoid heavy traffic.", ru: "Мы выедем из города рано утром, чтобы избежать сильных пробок." },
-        { en: "I will also download an offline map on my phone just in case.", ru: "Я также скачаю офлайн-карту на телефон на всякий случай." },
-        { en: "If the road is good, we will arrive at the lake in two hours.", ru: "Если дорога будет хорошей, мы приедем к озеру через два часа." }
+        { en: "On Saturday morning, the weather was sunny and calm.", ru: "В субботу утром погода была солнечной и спокойной." },
+        { en: "We left the city early to avoid heavy traffic.", ru: "Мы выехали из города рано, чтобы избежать сильных пробок." },
+        { en: "We got to the mountain lake in two hours and took a lot of photos.", ru: "Мы добрались до горного озера за два часа и сделали много фотографий." },
+        { en: "In the evening, it was cold, so I put on a warm jacket.", ru: "Вечером было холодно, поэтому я надел тёплую куртку." },
+        { en: "Then we went to a warm cafe, drank hot coffee, and had dinner.", ru: "Потом мы зашли в тёплое кафе, выпили горячего кофе и поужинали." },
+        { en: "We were tired, but we had a fantastic weekend!", ru: "Мы устали, но провели фантастические выходные!" }
       ]
     },
     {
       id: "read-7",
-      title: "7. Поиск квартиры в новом городе (Переезд за границу)",
+      title: "6. Поиск квартиры в новом городе (Переезд за границу)",
       level: "A2",
       sentences: [
-        { en: "In the future, I may move abroad, so I want to know how to rent an apartment.", ru: "В будущем я, возможно, перееду за границу, поэтому я хочу знать, как снять квартиру." },
-        { en: "Tomorrow I am going to look at a nice one-bedroom apartment near the subway.", ru: "Завтра я собираюсь посмотреть хорошую двухкомнатную квартиру (1 спальня + гостиная) рядом с метро." },
+        { en: "Last week, my friend moved abroad and rented a nice apartment.", ru: "На прошлой неделе мой друг переехал за границу и снял хорошую квартиру." },
+        { en: "First, he looked at three apartments near the subway.", ru: "Сначала он посмотрел три квартиры рядом с метро." },
         { en: "The neighborhood is quiet, and there is a big supermarket across the street.", ru: "Район тихий, а через дорогу есть большой супермаркет." },
-        { en: "The apartment already has modern furniture, a clean kitchen, and a small balcony.", ru: "В квартире уже есть современная мебель, чистая кухня и небольшой балкон." },
-        { en: "I will ask the landlord about the monthly price and the deposit.", ru: "Я спрошу арендодателя про ежемесячную цену и залог." },
-        { en: "I will also ask: 'Are water and electricity included in the price?'", ru: "Я также спрошу: «Вода и электричество включены в цену?»" },
-        { en: "If the price is fair and the landlord is friendly, I will sign the contract.", ru: "Если цена честная, а хозяин дружелюбный, я подпишу договор." },
-        { en: "After that, I will get the keys and start a new chapter of my life!", ru: "После этого я получу ключи и начну новую главу своей жизни!" }
+        { en: "The apartment has modern furniture, a clean kitchen, and a small balcony.", ru: "В квартире есть современная мебель, чистая кухня и небольшой балкон." },
+        { en: "He spoke with the landlord about the monthly price and the deposit.", ru: "Он поговорил с арендодателем про ежемесячную цену и залог." },
+        { en: "He asked: 'Are water and electricity included in the price?'", ru: "Он спросил: «Вода и электричество включены в цену?»" },
+        { en: "The price was fair and the landlord was friendly, so he signed the contract.", ru: "Цена была честной, а хозяин дружелюбным, поэтому он подписал договор." },
+        { en: "Right now he is unpacking his bags and starting a new chapter of his life!", ru: "Прямо сейчас он разбирает чемоданы и начинает новую главу своей жизни!" }
       ]
-    }
-  ],
-
-  cheatsheet: [
-    {
-      badge: "Вчера / Прошлое",
-      color: "#f59e0b",
-      triggers: "yesterday (вчера), last week (на прошлой неделе)",
-      formula: "Действие: V2 / didn't + V1 / Did ... V1?\nСостояние (кто/какой/где): was / were (БЕЗ did!)",
-      exampleEn: "The sensor didn't work. The pressure was low.",
-      exampleRu: "Датчик не работал. Давление было низким."
     },
     {
-      badge: "Обычно / Регулярно",
-      color: "#38bdf8",
-      triggers: "usually (обычно), every day / morning (каждый день/утро), always (всегда)",
-      formula: "Простой глагол БЕЗ -ing! Для he/she/it + окончание -s (checks, runs).\nОтрицание: don't / doesn't + V1",
-      exampleEn: "I usually drink coffee. He checks oil every morning.",
-      exampleRu: "Я обычно пью кофе. Он проверяет масло каждое утро."
-    },
-    {
-      badge: "Прямо сейчас / Сегодня",
-      color: "#10b981",
-      triggers: "now (сейчас), right now (прямо сейчас), today (сегодня)",
-      formula: "ОБЯЗАТЕЛЬНО: am / is / are + глагол-ing",
-      exampleEn: "Today I am drinking tea. The engine is running now.",
-      exampleRu: "Сегодня я пью чай. Двигатель сейчас работает."
-    },
-    {
-      badge: "Будущее / Если...",
-      color: "#a78bfa",
-      triggers: "tomorrow (завтра), next week (на след. неделе), if (если)",
-      formula: "Простое будущее: will / won't + V1\nПлан: am/is/are + going to + V1\nУсловие: If + НАСТОЯЩЕЕ (без will!), ... will + V1",
-      exampleEn: "If the oil pressure drops, the engine will stop.",
-      exampleRu: "Если давление масла упадёт, двигатель остановится."
-    }
-  ],
-
-  drills: [
-    {
-      id: "d01",
-      tag: "Обычно vs Сейчас",
-      ru: "Я обычно пью кофе утром.",
-      sentence: "I usually ___ coffee in the morning.",
-      options: ["drink", "am drinking", "drinking"],
-      correct: 0,
-      explain: "Маяк «usually» (обычно) → регулярное действие → простой глагол drink, БЕЗ -ing!"
-    },
-    {
-      id: "d02",
-      tag: "Обычно vs Сейчас",
-      ru: "Сегодня я пью чай (временно).",
-      sentence: "Today I ___ tea.",
-      options: ["drink", "am drinking", "drinking"],
-      correct: 1,
-      explain: "Маяк «today» (сегодня, временно) → am + drinking (без am нельзя!)."
-    },
-    {
-      id: "d03",
-      tag: "Обычно vs Сейчас",
-      ru: "Он проверяет давление масла каждое утро.",
-      sentence: "He ___ the oil pressure every morning.",
-      options: ["is checking", "checks", "check"],
-      correct: 1,
-      explain: "Маяк «every morning» (каждое утро) → регулярно → БЕЗ -ing! Для «he» добавляем -s → checks."
-    },
-    {
-      id: "d04",
-      tag: "Обычно vs Сейчас",
-      ru: "Прямо сейчас он проверяет журнал ошибок.",
-      sentence: "Right now he ___ the error log.",
-      options: ["checks", "is checking", "checked"],
-      correct: 1,
-      explain: "Маяк «Right now» (прямо сейчас) → is + checking."
-    },
-    {
-      id: "d05",
-      tag: "Обычно vs Сейчас",
-      ru: "Двигатель обычно работает плавно.",
-      sentence: "The engine usually ___ smoothly.",
-      options: ["is running", "run", "runs"],
-      correct: 2,
-      explain: "Маяк «usually» + the engine (= it) → добавляем -s → runs."
-    },
-    {
-      id: "d06",
-      tag: "Обычно vs Сейчас",
-      ru: "Мы ждём запчасть (прямо сейчас).",
-      sentence: "We ___ for a spare part right now.",
-      options: ["wait", "are waiting", "waiting"],
-      correct: 1,
-      explain: "Прямо сейчас → are + waiting."
-    },
-    {
-      id: "d07",
-      tag: "Обычно vs Сейчас",
-      ru: "Двигатель сейчас работает?",
-      sentence: "___ the engine running now?",
-      options: ["Does", "Is", "Did"],
-      correct: 1,
-      explain: "Видишь «running» (-ing) и «now» → помощник только Is!"
-    },
-    {
-      id: "d08",
-      tag: "Прошлое (did vs was)",
-      ru: "Датчик не работал вчера.",
-      sentence: "The sensor ___ work yesterday.",
-      options: ["wasn't", "didn't", "don't"],
-      correct: 1,
-      explain: "«work» — это ДЕЙСТВИЕ в прошлом → отрицание через didn't + 1-я форма."
-    },
-    {
-      id: "d09",
-      tag: "Прошлое (did vs was)",
-      ru: "Давление масла было низким.",
-      sentence: "The oil pressure ___ low.",
-      options: ["was", "did", "were"],
-      correct: 0,
-      explain: "«низким» — это СОСТОЯНИЕ (нет действия), давление (ед. ч.) → was."
-    },
-    {
-      id: "d10",
-      tag: "Прошлое (did vs was)",
-      ru: "Вчера я не пошёл на работу.",
-      sentence: "Yesterday I didn't ___ to work.",
-      options: ["went", "gone", "go"],
-      correct: 2,
-      explain: "После didn't глагол ВСЕГДА возвращается в 1-ю форму → go!"
-    },
-    {
-      id: "d11",
-      tag: "Прошлое (did vs was)",
-      ru: "Я не устал вчера (не был уставшим).",
-      sentence: "I ___ tired yesterday.",
-      options: ["didn't", "wasn't", "am not"],
-      correct: 1,
-      explain: "«tired» (уставший) — состояние в прошлом → wasn't."
-    },
-    {
-      id: "d12",
-      tag: "Прошлое (did vs was)",
-      ru: "Свечи зажигания были старыми.",
-      sentence: "The spark plugs ___ old.",
-      options: ["was", "were", "did"],
-      correct: 1,
-      explain: "«spark plugs» — множественное число → were."
-    },
-    {
-      id: "d13",
-      tag: "Будущее и Если (If)",
-      ru: "Если завтра будет дождь, я останусь дома.",
-      sentence: "If it ___ tomorrow, I will stay at home.",
-      options: ["will rain", "rains", "was rain"],
-      correct: 1,
-      explain: "ЗОЛОТОЕ ПРАВИЛО: после «If» НЕ ставим will! Только настоящее время → it rains."
-    },
-    {
-      id: "d14",
-      tag: "Будущее и Если (If)",
-      ru: "Если давление масла упадёт, двигатель остановится.",
-      sentence: "If the oil pressure ___, the engine will stop.",
-      options: ["drops", "will drop", "dropped"],
-      correct: 0,
-      explain: "После «If» — настоящее время (pressure = it → drops), а «will» — во второй части."
-    },
-    {
-      id: "d15",
-      tag: "Будущее и Если (If)",
-      ru: "Я отправлю отчёт завтра.",
-      sentence: "I ___ send the report tomorrow.",
-      options: ["am", "will", "did"],
-      correct: 1,
-      explain: "Маяк «tomorrow» (завтра) + действие send → will send."
-    },
-    {
-      id: "d16",
-      tag: "Будущее и Если (If)",
-      ru: "Мы собираемся заменить датчик на следующей неделе.",
-      sentence: "We ___ replace the sensor next week.",
-      options: ["going to", "are going to", "will going to"],
-      correct: 1,
-      explain: "План на будущее: am / is / are + going to → We are going to replace."
-    },
-    {
-      id: "d17",
-      tag: "Предлоги и правописание",
-      ru: "Я обычно пью кофе утром.",
-      sentence: "I usually drink coffee ___.",
-      options: ["to morning", "in the morning", "at morning"],
-      correct: 1,
-      explain: "Устойчивая связка: «утром» = in the morning, «вечером» = in the evening."
-    },
-    {
-      id: "d18",
-      tag: "Предлоги и правописание",
-      ru: "Обычно я не работаю дома.",
-      sentence: "Usually I don't work ___.",
-      options: ["in home", "at home", "to home"],
-      correct: 1,
-      explain: "Устойчивая связка: «дома» = at home, «на работе» = at work, «на объекте» = at the site."
+      id: "read-4",
+      title: "7. Диагностика J420 на выезде (Рабочая практика)",
+      level: "A2",
+      sentences: [
+        { en: "Yesterday I visited a new power plant near Astana.", ru: "Вчера я посетил новую электростанцию рядом с Астаной." },
+        { en: "The client has a Jenbacher J420 gas engine.", ru: "У клиента установлен газопоршневой двигатель Jenbacher J420." },
+        { en: "Usually, the engine runs smoothly, but yesterday it made a strange noise.", ru: "Обычно двигатель работает плавно, но вчера он издавал странный шум." },
+        { en: "When I arrived at the site, I checked the error log first.", ru: "Когда я приехал на объект, я сначала проверил журнал ошибок." },
+        { en: "Then I inspected the coolant temperature and the oil pressure.", ru: "Затем я проверил температуру охлаждающей жидкости и давление масла." },
+        { en: "We found a broken sensor and replaced it right away.", ru: "Мы нашли сломанный датчик и сразу его заменили." },
+        { en: "In the evening, I wrote a service report and sent it to the manager.", ru: "Вечером я написал сервисный отчёт и отправил его менеджеру." },
+        { en: "Now the engine is running smoothly, and I am flying home on Friday!", ru: "Сейчас двигатель работает ровно, а в пятницу я лечу домой!" }
+      ]
     }
   ],
 
@@ -774,7 +750,7 @@ window.COURSE_DATA = {
     {
       name: "AnkiWeb (Бесплатные карточки на iPhone)",
       url: "https://ankiweb.net/",
-      desc: "Бесплатный вход через Safari на iPhone (приложение AnkiMobile платное — его покупать не обязательно)."
+      desc: "Бесплатный вход через Safari на iPhone (на ноутбуке Anki Desktop уже установлен!)."
     },
     {
       name: "asbplayer (YouTube с субтитрами)",
