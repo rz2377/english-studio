@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="English Studio" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+  <title>English Studio — Персональный курс английского (A1 → B1)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-soft: #263449;
+      --bg-deep: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --warn: #f59e0b;
+      --danger: #f43f5e;
+      --purple: #a78bfa;
+      --radius: 14px;
+      --nav-h: 66px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 16px 96px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.28rem;
+      letter-spacing: -0.01em;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-ok { background: rgba(16, 185, 129, 0.15); color: var(--accent-2); border-color: rgba(16, 185, 129, 0.35); }
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); border-color: rgba(245, 158, 11, 0.35); }
+    .badge-purple { background: rgba(167, 139, 250, 0.15); color: var(--purple); border-color: rgba(167, 139, 250, 0.35); }
+    .badge-danger { background: rgba(244, 63, 94, 0.15); color: var(--danger); border-color: rgba(244, 63, 94, 0.35); }
+
+    /* Desktop Tabs */
+    .desktop-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      flex: 1 1 auto;
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .nav-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 50;
+      justify-content: space-around;
+    }
+
+    .mobile-nav .m-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+
+    .mobile-nav .m-btn .m-ic { font-size: 1.2rem; line-height: 1.1; }
+    .mobile-nav .m-btn.active { color: var(--accent); }
+
+    @media (max-width: 720px) {
+      .desktop-nav { display: none; }
+      .mobile-nav { display: flex; }
+      .container { padding: 14px 12px 92px; }
+      .brand h1 { font-size: 1.15rem; }
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 { margin: 0 0 8px; font-size: 1.15rem; }
+    .card h3 { margin: 0 0 8px; font-size: 1.02rem; }
+    .muted { color: var(--text-muted); font-size: 0.9rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    /* Inputs & Buttons */
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--bg-deep);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #0284c7); color: #0f172a; }
+    .btn-success { background: linear-gradient(135deg, var(--accent-2), #059669); color: #052e16; }
+    .btn-warn { background: linear-gradient(135deg, var(--warn), #d97706); color: #1c1917; }
+    .btn-soft { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .btn-audio {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-audio:hover { background: rgba(56, 189, 248, 0.24); }
+
+    /* Chips & Selectable cards */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { position: relative; cursor: pointer; user-select: none; }
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.86rem;
+      transition: all 0.15s;
+    }
+    .chip input:checked + span {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    .sphere-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .sphere-opt {
+      cursor: pointer;
+      position: relative;
+    }
+    .sphere-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .sphere-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+      height: 100%;
+    }
+    .sphere-opt input:checked + .sphere-box {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+    }
+
+    /* Progress bar */
+    .pbar {
+      height: 9px;
+      background: var(--bg-deep);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .pbar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.3s ease;
+    }
+
+    /* Daily Steps */
+    .step-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .step-item:hover { border-color: var(--accent); }
+    .step-item.done { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.06); }
+
+    /* Lesson Switcher */
+    .lesson-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+    .lesson-pill {
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lesson-pill.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .lesson-pill.done {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--accent-2);
+    }
+    .lesson-pill.priority {
+      border-color: rgba(245, 158, 11, 0.6);
+    }
+
+    /* Examples & Vocab */
+    .example-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--bg-deep);
+      border-radius: 10px;
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      margin-bottom: 8px;
+    }
+    .example-en { font-weight: 600; color: #e0f2fe; }
+    .example-ru { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Homework items */
+    .hw-item {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .hw-item.ok { border-color: rgba(16, 185, 129, 0.6); }
+    .hw-item.near { border-color: rgba(245, 158, 11, 0.6); }
+    .hw-item.err { border-color: rgba(244, 63, 94, 0.6); }
+
+    .hw-feedback {
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .hw-feedback.ok { display: block; background: rgba(16, 185, 129, 0.12); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .hw-feedback.near { display: block; background: rgba(245, 158, 11, 0.12); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .hw-feedback.err { display: block; background: rgba(244, 63, 94, 0.12); color: #fecdd3; border: 1px solid rgba(244, 63, 94, 0.3); }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .wb-chip {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .wb-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Flashcard */
+    .flashcard {
+      background: linear-gradient(160deg, #1e293b, #162033);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .fc-word { font-size: 1.6rem; font-weight: 700; color: #e0f2fe; }
+    .fc-ru { font-size: 1.2rem; font-weight: 600; color: var(--accent-2); }
+    .fc-ex { font-size: 0.92rem; color: var(--text-muted); max-width: 520px; }
+
+    .srs-btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (max-width: 520px) {
+      .srs-btns { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Interactive Reading */
+    .reading-para {
+      background: var(--bg-deep);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 1.04rem;
+      line-height: 1.85;
+    }
+    .r-word {
+      cursor: pointer;
+      padding: 1px 3px;
+      border-radius: 5px;
+      transition: background 0.12s;
+    }
+    .r-word:hover { background: rgba(56, 189, 248, 0.22); }
+    .r-word.known-dict { border-bottom: 1px dotted rgba(56, 189, 248, 0.45); }
+    .r-word.saved-word { background: rgba(16, 185, 129, 0.2); border-bottom: 1px solid var(--accent-2); }
+
+    .word-popup {
+      position: sticky;
+      bottom: 78px;
+      background: #0b1220;
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      z-index: 30;
+      margin-top: 10px;
+    }
+
+    /* Roadmap */
+    .roadmap-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .roadmap-row:hover { border-color: var(--accent); }
+
+    /* Notice */
+    .notice {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    /* Diagnostic result card */
+    .diag-res-item {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .diag-res-item.ok { border-left: 4px solid var(--accent-2); }
+    .diag-res-item.near { border-left: 4px solid var(--warn); }
+    .diag-res-item.err { border-left: 4px solid var(--danger); }
+
+    /* Table */
+    table.v-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.v-table th, table.v-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.v-table th { color: var(--text-muted); font-size: 0.8rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--accent-2);
+      color: #052e16;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .flex-gap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ==================== ONBOARDING VIEW ==================== -->
+    <div id="onboardingView" class="hidden">
+      <div class="topbar">
+        <div class="brand">
+          <h1>🎓 English Studio</h1>
+          <span class="badge">Автонастройка за 5 минут</span>
+        </div>
+        <span class="badge badge-ok" id="obStepBadge">Шаг 1 из 3</span>
+      </div>
+
+      <!-- STEP 1: PROFILE -->
+      <div id="obStep1" class="card">
+        <h2>👋 Давай настроим приложение под тебя</h2>
+        <p class="muted">Приложение само соберёт план на 12 недель, подберёт словарь, тексты для чтения и уровень уроков. Всё сохранится прямо на твоём устройстве.</p>
+
+        <div class="mt-12">
+          <label style="font-weight:600;display:block;margin-bottom:6px;">Как тебя зовут?</label>
+          <input type="text" id="obName" placeholder="Например: Алексей" />
+        </div>
+
+        <div class="mt-16">
+          <label style="font-weight:600;display:block;margin-bottom:8px;">Выбери свою сферу (для словаря и текстов):</label>
+          <div class="sphere-grid" id="obSphereGrid"></div>
+        </div>
+
+        <div class="mt-12">
+          <label style="font-weight:600;display:block;margin-bottom:6px;">Должность или специфика (по желанию):</label>
+          <input type="text" id="obRole" placeholder="Например: Сервисный инженер, менеджер проектов, логист..." />
+        </div>
+
+        <div class="mt-16">
+          <label style="font-weight:600;display:block;margin-bottom:8px;">Зачем тебе английский? (можно несколько)</label>
+          <div class="chips" id="obGoals">
+            <label class="chip"><input type="checkbox" value="Работа и документация" checked /><span>Работа и документация</span></label>
+            <label class="chip"><input type="checkbox" value="Путешествия" checked /><span>Путешествия</span></label>
+            <label class="chip"><input type="checkbox" value="Фильмы и YouTube" /><span>Фильмы и YouTube</span></label>
+            <label class="chip"><input type="checkbox" value="Переписка и созвоны" /><span>Переписка и созвоны</span></label>
+            <label class="chip"><input type="checkbox" value="Переезд" /><span>Переезд</span></label>
+            <label class="chip"><input type="checkbox" value="Живое общение" /><span>Живое общение</span></label>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-16">
+          <div>
+            <label style="font-weight:600;display:block;margin-bottom:6px;">Сколько минут в день готов уделять?</label>
+            <select id="obMinutes">
+              <option value="20">15–20 минут (лёгкий темп)</option>
+              <option value="30" selected>30 минут (оптимально)</option>
+              <option value="45">45–60 минут (быстрый прогресс)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight:600;display:block;margin-bottom:6px;">Какой уровень хочешь получить?</label>
+            <select id="obTarget">
+              <option value="A2">A2 — базовый разговорный</option>
+              <option value="B1" selected>B1 — уверенный (работа, фильмы, поездки)</option>
+              <option value="B2">B2 — свободный</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-16 flex-between">
+          <button class="btn btn-primary btn-block" onclick="obNextToDiag()">Дальше → Мини-диагностика (8 фраз)</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: DIAGNOSTIC -->
+      <div id="obStep2" class="card hidden">
+        <h2>🧪 Мини-диагностика уровня (8 фраз)</h2>
+        <div class="notice">
+          <strong>Важно:</strong> переводи сам, <strong>без переводчика!</strong> Это не экзамен — алгоритм посмотрит, где есть пробелы, и поставит именно нужные уроки в приоритет. Если фразу не знаешь — просто нажми <b>«Не знаю»</b>.
+        </div>
+
+        <div id="obDiagList"></div>
+
+        <div class="flex-gap mt-16">
+          <button class="btn btn-soft" onclick="showObStep(1)">← Назад</button>
+          <button class="btn btn-success" style="flex:1;" onclick="runDiagnostic()">✅ Проверить ответы и собрать мой курс</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: DIAGNOSTIC RESULTS -->
+      <div id="obStep3" class="card hidden">
+        <div class="flex-between">
+          <h2 style="margin:0;">📊 Результат диагностики</h2>
+          <span class="badge badge-ok" id="resLevelBadge">Уровень: A1</span>
+        </div>
+        <p id="resSummary" class="mt-8"></p>
+        <div id="resPriorityBox" class="mt-12"></div>
+        <div id="resDetails" class="mt-16"></div>
+        <div class="mt-16">
+          <button class="btn btn-primary btn-block" onclick="finishOnboarding()">🚀 Открыть мой персональный English Studio</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MAIN APP VIEW ==================== -->
+    <div id="appView" class="hidden">
+      <div class="topbar">
+        <div class="brand">
+          <h1>🎓 English Studio</h1>
+          <span class="badge" id="hdrLevel">A1 → B1</span>
+          <span class="badge badge-purple" id="hdrSphere">🌍 Универсальный</span>
+        </div>
+        <div class="stats-row">
+          <span class="badge badge-warn" id="hdrStreak">🔥 1 дн.</span>
+          <span class="badge badge-ok" id="hdrXP">⭐ 0 XP</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" id="desktopNav">
+        <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">🏠 Сегодня</button>
+        <button class="nav-btn" data-tab="lessons" onclick="switchTab('lessons')">📘 Уроки</button>
+        <button class="nav-btn" data-tab="cards" onclick="switchTab('cards')">🃏 Карточки <span id="dueBadgeDesk"></span></button>
+        <button class="nav-btn" data-tab="reading" onclick="switchTab('reading')">📖 Чтение</button>
+        <button class="nav-btn" data-tab="practice" onclick="switchTab('practice')">🎧 Слух и глаголы</button>
+        <button class="nav-btn" data-tab="cheatsheet" onclick="switchTab('cheatsheet')">⚡ Шпаргалка</button>
+      </nav>
+
+      <!-- TAB 1: TODAY -->
+      <section id="tab-today" class="tab-panel">
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <h2 id="todayGreeting">Привет!</h2>
+              <div class="muted" id="todaySubtitle">Твой персональный маршрут на сегодня</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openRecommendedLesson()">▶ Продолжить урок</button>
+          </div>
+          <div class="mt-12">
+            <div class="flex-between" style="font-size:0.84rem;margin-bottom:5px;">
+              <span>Прогресс дня</span>
+              <span id="dailyPctText">0%</span>
+            </div>
+            <div class="pbar"><div class="pbar-fill" id="dailyBar" style="width:0%"></div></div>
+          </div>
+
+          <div class="mt-16" id="dailyChecklist"></div>
+        </div>
+
+        <div class="card">
+          <div class="flex-between">
+            <h3>🗺️ Твой план на 12 недель (A1 → B1)</h3>
+            <span class="badge badge-ok" id="courseProgressBadge">0 / 12 уроков</span>
+          </div>
+          <p class="muted">Темы с пометкой 🔥 определены диагностикой как самые полезные для быстрого роста. Нажми на любую неделю, чтобы открыть урок.</p>
+          <div id="roadmapList" class="mt-12"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LESSONS -->
+      <section id="tab-lessons" class="tab-panel hidden">
+        <div class="lesson-strip" id="lessonStrip"></div>
+
+        <div class="card" id="lessonHeaderCard"></div>
+        <div class="card" id="lessonRulesCard"></div>
+        <div class="card" id="lessonVocabCard"></div>
+        <div class="card" id="lessonHWCard"></div>
+      </section>
+
+      <!-- TAB 3: FLASHCARDS (SRS) -->
+      <section id="tab-cards" class="tab-panel hidden">
+        <div class="card">
+          <div class="flex-between">
+            <h2>🃏 Умные карточки (SRS / как Anki)</h2>
+            <div class="flex-gap">
+              <span class="badge badge-warn" id="srsDueStat">На сегодня: 0</span>
+              <span class="badge badge-ok" id="srsMasterStat">Выучено: 0</span>
+            </div>
+          </div>
+          <p class="muted">Приложение само запоминает, какие слова ты забываешь, и показывает их чаще. Нажми на карточку, чтобы увидеть перевод.</p>
+
+          <div id="srsDeckArea" class="mt-12"></div>
+        </div>
+
+        <div class="card">
+          <div class="flex-between">
+            <h3>➕ Добавить своё слово в колоду</h3>
+          </div>
+          <div class="grid-2 mt-8">
+            <input type="text" id="newCardEn" placeholder="Английское слово или фраза (напр. figure out)" />
+            <input type="text" id="newCardRu" placeholder="Перевод (напр. разобраться)" />
+          </div>
+          <input type="text" id="newCardEx" class="mt-8" placeholder="Пример предложения (по желанию)" />
+          <button class="btn btn-primary btn-sm mt-8" onclick="addCustomCard()">Добавить в мои карточки</button>
+        </div>
+
+        <div class="card">
+          <div class="flex-between">
+            <h3>📚 Все слова в твоей колоде (<span id="totalCardsCount">0</span>)</h3>
+            <button class="btn btn-soft btn-sm" onclick="toggleCardList()">Показать / скрыть список</button>
+          </div>
+          <div id="allCardsList" class="hidden mt-12"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: READING (LUTE-STYLE) -->
+      <section id="tab-reading" class="tab-panel hidden">
+        <div class="card">
+          <div class="flex-between">
+            <h2>📖 Чтение с переводом по клику</h2>
+            <span class="badge">Нажми на любое слово</span>
+          </div>
+          <p class="muted">Тексты отсортированы под твою сферу и уровень. Кликни на незнакомое слово — увидишь перевод, услышишь произношение и сможешь в 1 клик добавить его в карточки.</p>
+          <div class="lesson-strip mt-12" id="readingStrip"></div>
+          <div id="readingContent"></div>
+          <div class="word-popup" id="wordPopup">
+            <div>
+              <div style="font-size:1.1rem;font-weight:700;color:#e0f2fe;" id="wpWord">word</div>
+              <div style="font-size:0.9rem;color:var(--accent-2);" id="wpTrans">перевод</div>
+            </div>
+            <div class="flex-gap">
+              <button class="btn-audio" onclick="speak(currentPopupWord, 0.9)">🔊 Послушать</button>
+              <button class="btn btn-success btn-sm" onclick="savePopupWordToSRS()">+ В карточки</button>
+              <button class="btn btn-ghost btn-sm" onclick="closeWordPopup()">✕</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: LISTENING & IRREGULAR VERBS -->
+      <section id="tab-practice" class="tab-panel hidden">
+        <div class="card">
+          <div class="flex-between">
+            <h2>🎧 Аудирование и Shadowing</h2>
+            <select id="listenLevelFilter" style="width:auto;" onchange="initListeningItem(0)">
+              <option value="ALL">Все уровни</option>
+              <option value="A1">Только A1</option>
+              <option value="A2">Только A2</option>
+              <option value="B1">Только B1</option>
+            </select>
+          </div>
+          <p class="muted">Слушай фразу, собирай её по словам или вводи на слух — и обязательно повторяй вслух за диктором (Shadowing)!</p>
+
+          <div id="listeningBox" class="mt-12"></div>
+        </div>
+
+        <div class="card">
+          <div class="flex-between">
+            <h2>⚡ Тренажёр неправильных глаголов (Топ-30)</h2>
+            <button class="btn btn-soft btn-sm" onclick="toggleVerbTable()">Таблица всех 30 глаголов</button>
+          </div>
+          <div id="verbQuizBox" class="mt-12"></div>
+          <div id="verbTableBox" class="hidden mt-16" style="overflow-x:auto;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: CHEATSHEET & SETTINGS -->
+      <section id="tab-cheatsheet" class="tab-panel hidden">
+        <div class="card">
+          <h2>⚡ Главная шпаргалка по временам и предлогам</h2>
+          <p class="muted">Открывай в любой момент, если сомневаешься в формуле. Нажми 🔊, чтобы послушать пример.</p>
+          <div class="grid-2 mt-12" id="cheatsheetGrid"></div>
+        </div>
+
+        <div class="card">
+          <h2>⚙️ Профиль и настройки</h2>
+          <div class="grid-2 mt-8">
+            <div>
+              <label style="font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:4px;">Имя</label>
+              <input type="text" id="setName" />
+            </div>
+            <div>
+              <label style="font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:4px;">Сфера (добавит профильные слова)</label>
+              <select id="setSphere"></select>
+            </div>
+            <div>
+              <label style="font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:4px;">Скорость озвучки</label>
+              <select id="setSpeechRate">
+                <option value="0.75">0.75x (Медленно, чётко)</option>
+                <option value="0.92" selected>0.92x (Оптимально)</option>
+                <option value="1.05">1.05x (Живой темп)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:4px;">Голос озвучки</label>
+              <select id="setVoice"></select>
+            </div>
+          </div>
+          <div class="flex-gap mt-12">
+            <button class="btn btn-primary btn-sm" onclick="saveProfileSettings()">💾 Сохранить настройки</button>
+            <button class="btn btn-audio" onclick="speak('Hello! Welcome to your personal English Studio.', getSpeechRate())">🔊 Проверить звук</button>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+
+          <div class="flex-gap">
+            <button class="btn btn-soft btn-sm" onclick="exportProgress()">⬇️ Скачать резервную копию</button>
+            <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFile').click()">⬆️ Восстановить из файла</button>
+            <input type="file" id="importFile" accept=".json" class="hidden" onchange="importProgress(event)" />
+            <button class="btn btn-ghost btn-sm" onclick="restartDiagnostic()">🔄 Пройти диагностику заново</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav hidden" id="mobileNav">
+    <button class="m-btn active" data-tab="today" onclick="switchTab('today')"><span class="m-ic">🏠</span><span>Сегодня</span></button>
+    <button class="m-btn" data-tab="lessons" onclick="switchTab('lessons')"><span class="m-ic">📘</span><span>Уроки</span></button>
+    <button class="m-btn" data-tab="cards" onclick="switchTab('cards')"><span class="m-ic">🃏</span><span>Слова</span></button>
+    <button class="m-btn" data-tab="reading" onclick="switchTab('reading')"><span class="m-ic">📖</span><span>Чтение</span></button>
+    <button class="m-btn" data-tab="practice" onclick="switchTab('practice')"><span class="m-ic">🎧</span><span>Слух</span></button>
+    <button class="m-btn" data-tab="cheatsheet" onclick="switchTab('cheatsheet')"><span class="m-ic">⚡</span><span>Ещё</span></button>
+  </nav>
+
+  <div class="toast" id="toast">Готово!</div>
+
+  <script src="./curriculum.js"></script>
+  <script>
+    const STATE_KEY = 'english_studio_auto_state_v1';
+    let state = null;
+    let currentLessonId = 'l1';
+    let currentReadingId = null;
+    let currentPopupWord = '';
+    let currentPopupTrans = '';
+    let activeCard = null;
+    let cardFlipped = false;
+    let listenIdx = 0;
+    let verbIdx = 0;
+    let voices = [];
+
+    // ================= HELPERS =================
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function jsAttr(s) {
+      return esc(JSON.stringify(String(s || '')));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function normalizeEn(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[’`]/g, "'")
+        .replace(/\bi'm\b/g, 'i am')
+        .replace(/\bim\b/g, 'i am')
+        .replace(/\bi'll\b/g, 'i will')
+        .replace(/\bill\b/g, 'i will')
+        .replace(/\bwe'll\b/g, 'we will')
+        .replace(/\bhe'll\b/g, 'he will')
+        .replace(/\bshe'll\b/g, 'she will')
+        .replace(/\byou'll\b/g, 'you will')
+        .replace(/\bthey'll\b/g, 'they will')
+        .replace(/\bi've\b/g, 'i have')
+        .replace(/\bwe've\b/g, 'we have')
+        .replace(/\byou've\b/g, 'you have')
+        .replace(/\bwe're\b/g, 'we are')
+        .replace(/\byou're\b/g, 'you are')
+        .replace(/\bthey're\b/g, 'they are')
+        .replace(/\bhe's\b/g, 'he is')
+        .replace(/\bshe's\b/g, 'she is')
+        .replace(/\bit's\b/g, 'it is')
+        .replace(/\bdidn't\b/g, 'did not')
+        .replace(/\bdidnt\b/g, 'did not')
+        .replace(/\bdon't\b/g, 'do not')
+        .replace(/\bdont\b/g, 'do not')
+        .replace(/\bdoesn't\b/g, 'does not')
+        .replace(/\bdoesnt\b/g, 'does not')
+        .replace(/\bwon't\b/g, 'will not')
+        .replace(/\bwont\b/g, 'will not')
+        .replace(/\bwasn't\b/g, 'was not')
+        .replace(/\bwasnt\b/g, 'was not')
+        .replace(/\bweren't\b/g, 'were not')
+        .replace(/\bwerent\b/g, 'were not')
+        .replace(/\bhasn't\b/g, 'has not')
+        .replace(/\bhaven't\b/g, 'have not')
+        .replace(/\bcan't\b/g, 'cannot')
+        .replace(/\bmustn't\b/g, 'must not')
+        .replace(/\blet's\b/g, 'let us')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function wordOverlapScore(a, b) {
+      const wa = normalizeEn(a).split(' ').filter(Boolean);
+      const wb = normalizeEn(b).split(' ').filter(Boolean);
+      if (!wa.length || !wb.length) return 0;
+      const setB = new Set(wb);
+      let hits = 0;
+      wa.forEach(w => { if (setB.has(w)) hits++; });
+      return (2 * hits) / (wa.length + wb.length);
+    }
+
+    // ================= AUDIO (WEB SPEECH) =================
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      voices = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+      const sel = document.getElementById('setVoice');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">Авто (лучший английский)</option>' +
+        voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${v.lang})</option>`).join('');
+      if (state && state.settings && state.settings.voiceName) {
+        sel.value = state.settings.voiceName;
+      }
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+      loadVoices();
+    }
+
+    function getSpeechRate() {
+      return (state && state.settings && state.settings.speechRate) ? Number(state.settings.speechRate) : 0.92;
+    }
+
+    function speak(text, rate) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Озвучка не поддерживается этим браузером');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = rate || getSpeechRate();
+        if (!voices.length) loadVoices();
+        let chosen = null;
+        if (state && state.settings && state.settings.voiceName) {
+          chosen = voices.find(v => v.name === state.settings.voiceName);
+        }
+        if (!chosen) {
+          chosen = voices.find(v => /Google US English|Samantha|Daniel|Alex|Microsoft Aria|Microsoft Guy/i.test(v.name)) ||
+                   voices.find(v => v.lang === 'en-US') ||
+                   voices[0];
+        }
+        if (chosen) u.voice = chosen;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    // ================= STATE MANAGEMENT =================
+    function defaultState() {
+      return {
+        onboarded: false,
+        profile: {
+          name: '',
+          sphere: 'general',
+          role: '',
+          goals: ['Работа и документация', 'Путешествия'],
+          dailyMinutes: 30,
+          targetLevel: 'B1',
+          level: 'A1'
+        },
+        diagnostic: {
+          score: 0,
+          priorityLessons: ['l1', 'l2'],
+          details: []
+        },
+        xp: 0,
+        streak: 1,
+        lastActiveDate: todayKey(),
+        daily: { date: todayKey(), cards: false, lesson: false, reading: false, practice: false },
+        completedLessons: [],
+        hwAnswers: {},
+        hwResults: {},
+        readCompleted: [],
+        cards: [], // { id, en, ru, exEn, exRu, interval, ease, due, reps, source }
+        settings: { speechRate: 0.92, voiceName: '' }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (raw) {
+          state = Object.assign(defaultState(), JSON.parse(raw));
+          updateStreakAndDaily();
+          return;
+        }
+      } catch (e) {}
+      state = defaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function updateStreakAndDaily() {
+      const today = todayKey();
+      if (state.daily.date !== today) {
+        const prev = new Date(state.lastActiveDate);
+        const cur = new Date(today);
+        const diffDays = Math.round((cur - prev) / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) state.streak = (state.streak || 1) + 1;
+        else if (diffDays > 1) state.streak = 1;
+        state.lastActiveDate = today;
+        state.daily = { date: today, cards: false, lesson: false, reading: false, practice: false };
+        saveState();
+      }
+    }
+
+    function addXP(pts) {
+      state.xp = (state.xp || 0) + pts;
+      saveState();
+      renderHeader();
+    }
+
+    function markDaily(key) {
+      if (!state.daily[key]) {
+        state.daily[key] = true;
+        addXP(15);
+        saveState();
+        renderToday();
+      }
+    }
+
+    // ================= ONBOARDING & AUTO-DIAGNOSTIC =================
+    function initOnboarding() {
+      document.getElementById('onboardingView').classList.remove('hidden');
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('mobileNav').classList.add('hidden');
+
+      const sg = document.getElementById('obSphereGrid');
+      sg.innerHTML = Object.values(ES_DATA.spheres).map(s => `
+        <label class="sphere-opt">
+          <input type="radio" name="obSphere" value="${s.id}" ${s.id === (state.profile.sphere || 'general') ? 'checked' : ''} />
+          <div class="sphere-box">
+            <div style="font-size:1.25rem;margin-bottom:4px;">${s.icon}</div>
+            <div style="font-weight:700;font-size:0.92rem;">${esc(s.short)}</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">${esc(s.label)}</div>
+          </div>
+        </label>
+      `).join('');
+
+      document.getElementById('obName').value = state.profile.name || '';
+      document.getElementById('obRole').value = state.profile.role || '';
+
+      const dl = document.getElementById('obDiagList');
+      dl.innerHTML = ES_DATA.diagnostic.map((item, idx) => `
+        <div class="hw-item">
+          <div class="flex-between" style="margin-bottom:7px;">
+            <span style="font-weight:600;">${idx + 1}. ${esc(item.ru)}</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('diag_${item.id}').value='—'">Не знаю</button>
+          </div>
+          <input type="text" id="diag_${item.id}" placeholder="Напиши перевод на английском..." autocomplete="off" spellcheck="false" />
+        </div>
+      `).join('');
+
+      showObStep(1);
+    }
+
+    function showObStep(n) {
+      [1,2,3].forEach(i => document.getElementById('obStep' + i).classList.toggle('hidden', i !== n));
+      document.getElementById('obStepBadge').textContent = `Шаг ${n} из 3`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function obNextToDiag() {
+      const name = document.getElementById('obName').value.trim();
+      if (!name) {
+        showToast('Напиши, как тебя зовут 🙂');
+        document.getElementById('obName').focus();
+        return;
+      }
+      const sphereEl = document.querySelector('input[name="obSphere"]:checked');
+      state.profile.name = name;
+      state.profile.sphere = sphereEl ? sphereEl.value : 'general';
+      state.profile.role = document.getElementById('obRole').value.trim();
+      state.profile.goals = Array.from(document.querySelectorAll('#obGoals input:checked')).map(i => i.value);
+      state.profile.dailyMinutes = Number(document.getElementById('obMinutes').value) || 30;
+      state.profile.targetLevel = document.getElementById('obTarget').value || 'B1';
+      saveState();
+      showObStep(2);
+    }
+
+    function evaluateDiagnosticItem(item, rawAnswer) {
+      const ans = String(rawAnswer || '').trim();
+      const norm = normalizeEn(ans);
+      if (!norm || ans === '-' || ans === '—' || /^не\s*знаю/i.test(ans)) {
+        return {
+          status: 'err',
+          points: 0,
+          userAnswer: ans || '—',
+          issues: ['Пропущено — добавили эту тему в приоритет!']
+        };
+      }
+      if (item.accepted.some(a => normalizeEn(a) === norm)) {
+        return { status: 'ok', points: 1, userAnswer: ans, issues: [] };
+      }
+
+      const missedRules = [];
+      item.mustHave.forEach(rule => {
+        if (!rule.regex.test(ans) && !rule.regex.test(norm)) {
+          missedRules.push(rule.msg);
+        }
+      });
+
+      const bestOverlap = Math.max(...item.accepted.map(a => wordOverlapScore(ans, a)));
+
+      if (missedRules.length === 0 && bestOverlap >= 0.78) {
+        return { status: 'ok', points: 1, userAnswer: ans, issues: [] };
+      }
+      if (missedRules.length <= 1 && bestOverlap >= 0.62) {
+        return {
+          status: 'near',
+          points: 0.5,
+          userAnswer: ans,
+          issues: missedRules.length ? missedRules : ['Почти точно! Сравни с эталоном ниже.']
+        };
+      }
+      return {
+        status: 'err',
+        points: 0,
+        userAnswer: ans,
+        issues: missedRules.length ? missedRules : [item.ruleTip]
+      };
+    }
+
+    function runDiagnostic() {
+      let totalPoints = 0;
+      const prioritySet = new Set();
+      const details = [];
+
+      ES_DATA.diagnostic.forEach(item => {
+        const val = document.getElementById('diag_' + item.id).value;
+        const res = evaluateDiagnosticItem(item, val);
+        totalPoints += res.points;
+        if (res.status !== 'ok') prioritySet.add(item.lessonId);
+        details.push({ ...item, ...res });
+      });
+
+      let level = 'A1';
+      if (totalPoints >= 6.5) level = 'B1';
+      else if (totalPoints >= 4.5) level = 'A2';
+      else if (totalPoints >= 2.5) level = 'A1+';
+
+      state.profile.level = level;
+      state.diagnostic = {
+        score: totalPoints,
+        priorityLessons: Array.from(prioritySet),
+        details
+      };
+
+      // Populate initial SRS cards from chosen sphere + starter general + diagnostic mistakes
+      seedInitialCards(state.profile.sphere, details);
+
+      // Set first recommended lesson
+      currentLessonId = state.diagnostic.priorityLessons[0] || (level === 'B1' ? 'l9' : level === 'A2' ? 'l4' : 'l1');
+
+      saveState();
+
+      // Render Step 3
+      document.getElementById('resLevelBadge').textContent = `Уровень: ${level} (${totalPoints} / 8)`;
+      const sphereObj = ES_DATA.spheres[state.profile.sphere] || ES_DATA.spheres.general;
+      document.getElementById('resSummary').innerHTML =
+        `<b>${esc(state.profile.name)}</b>, отличный старт! Твой стартовый уровень — <b>${level}</b>. ` +
+        `Мы уже загрузили словарь для сферы <b>${sphereObj.icon} ${esc(sphereObj.short)}</b> и собрали твой персональный план на 12 недель.`;
+
+      const prioBox = document.getElementById('resPriorityBox');
+      if (state.diagnostic.priorityLessons.length) {
+        const prioNames = state.diagnostic.priorityLessons.map(id => {
+          const l = ES_DATA.lessons.find(x => x.id === id);
+          return l ? `Неделя ${l.week}: ${l.shortTitle}` : id;
+        });
+        prioBox.innerHTML = `<div class="notice" style="margin-bottom:0;"><strong>🔥 Главные темы на старт (подсвечены в твоём плане):</strong><br/>• ${prioNames.map(esc).join('<br/>• ')}</div>`;
+      } else {
+        prioBox.innerHTML = `<div class="notice" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.4);color:#a7f3d0;margin-bottom:0;"><strong>🏆 Мощный результат!</strong> База отличная — можешь смело переходить к урокам B1, фразовым глаголам и живому чтению.</div>`;
+      }
+
+      document.getElementById('resDetails').innerHTML = details.map((d, i) => `
+        <div class="diag-res-item ${d.status}">
+          <div class="flex-between">
+            <strong>${i + 1}. ${esc(d.ru)}</strong>
+            <span class="badge ${d.status === 'ok' ? 'badge-ok' : d.status === 'near' ? 'badge-warn' : 'badge-danger'}">
+              ${d.status === 'ok' ? '✅ Верно' : d.status === 'near' ? '🟡 Почти' : '🔧 Подтянем'}
+            </span>
+          </div>
+          <div style="font-size:0.86rem;margin-top:6px;">
+            <span class="muted">Твой ответ:</span> <b>${esc(d.userAnswer)}</b>
+          </div>
+          <div style="font-size:0.86rem;margin-top:3px;color:#a7f3d0;">
+            <span class="muted">Эталон:</span> <b>${esc(d.ideal)}</b>
+            <button type="button" class="btn-audio" style="margin-left:6px;" onclick="speak(${jsAttr(d.ideal)})">🔊</button>
+          </div>
+          ${d.issues.length ? `<div style="font-size:0.83rem;color:#fde68a;margin-top:5px;">💡 ${d.issues.map(esc).join(' • ')}</div>` : ''}
+        </div>
+      `).join('');
+
+      showObStep(3);
+    }
+
+    function seedInitialCards(sphereId, diagDetails) {
+      const existing = new Set((state.cards || []).map(c => c.en.toLowerCase()));
+      const now = Date.now();
+      const addCard = (en, ru, exEn, exRu, source) => {
+        if (!en || existing.has(en.toLowerCase())) return;
+        existing.add(en.toLowerCase());
+        state.cards.push({
+          id: 'c_' + Math.random().toString(36).slice(2, 9),
+          en, ru, exEn: exEn || '', exRu: exRu || '',
+          interval: 0, ease: 2.5, due: now, reps: 0, source
+        });
+      };
+
+      const sp = ES_DATA.spheres[sphereId] || ES_DATA.spheres.general;
+      sp.vocab.forEach(v => addCard(v.en, v.ru, v.exEn, v.exRu, sp.short));
+
+      // Always include a few core general cards if sphere != general
+      if (sphereId !== 'general') {
+        ES_DATA.spheres.general.vocab.slice(0, 6).forEach(v => addCard(v.en, v.ru, v.exEn, v.exRu, 'База'));
+      }
+
+      // Add missed diagnostic sentences as phrase cards!
+      if (Array.isArray(diagDetails)) {
+        diagDetails.filter(d => d.status !== 'ok').slice(0, 4).forEach(d => {
+          addCard(d.ideal, d.ru, d.ruleTip, '', 'Из диагностики');
+        });
+      }
+    }
+
+    function finishOnboarding() {
+      state.onboarded = true;
+      addXP(50);
+      saveState();
+      openAppView();
+      showToast('🎉 Персональный English Studio готов!');
+    }
+
+    function restartDiagnostic() {
+      if (!confirm('Пройти анкету и диагностику заново? Пройденные уроки и карточки сохранятся.')) return;
+      initOnboarding();
+    }
+
+    // ================= MAIN APP VIEW =================
+    function openAppView() {
+      document.getElementById('onboardingView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      document.getElementById('mobileNav').classList.remove('hidden');
+
+      // Pick first uncompleted priority lesson or first uncompleted lesson
+      const prios = (state.diagnostic && state.diagnostic.priorityLessons) || [];
+      const nextPrio = prios.find(id => !state.completedLessons.includes(id));
+      const nextAny = ES_DATA.lessons.find(l => !state.completedLessons.includes(l.id));
+      currentLessonId = nextPrio || (nextAny ? nextAny.id : 'l1');
+
+      renderHeader();
+      renderToday();
+      renderLessonView();
+      renderSRS();
+      renderReadingView();
+      initListeningItem(0);
+      initVerbQuiz();
+      renderCheatsheetAndSettings();
+      switchTab('today');
+    }
+
+    function renderHeader() {
+      const sp = ES_DATA.spheres[state.profile.sphere] || ES_DATA.spheres.general;
+      document.getElementById('hdrLevel').textContent = `${state.profile.level} → ${state.profile.targetLevel || 'B1'}`;
+      document.getElementById('hdrSphere').textContent = `${sp.icon} ${sp.short}`;
+      document.getElementById('hdrStreak').textContent = `🔥 ${state.streak || 1} дн.`;
+      document.getElementById('hdrXP').textContent = `⭐ ${state.xp || 0} XP`;
+      const due = getDueCards().length;
+      const b = document.getElementById('dueBadgeDesk');
+      if (b) b.textContent = due ? `(${due})` : '';
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('#desktopNav .nav-btn, #mobileNav .m-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+
+      if (tabId === 'today') renderToday();
+      if (tabId === 'cards') renderSRS();
+      if (tabId === 'lessons') renderLessonView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openRecommendedLesson() {
+      switchTab('lessons');
+    }
+
+    // ================= TAB 1: TODAY & ROADMAP =================
+    function renderToday() {
+      const name = state.profile.name || 'друг';
+      document.getElementById('todayGreeting').textContent = `Привет, ${name}! 👋`;
+      document.getElementById('todaySubtitle').textContent =
+        `Цель: ${state.profile.dailyMinutes || 30} мин/день • Сфера: ${(ES_DATA.spheres[state.profile.sphere] || ES_DATA.spheres.general).short}`;
+
+      const d = state.daily;
+      const stepsDone = [d.cards, d.lesson, d.reading, d.practice].filter(Boolean).length;
+      const pct = Math.round((stepsDone / 4) * 100);
+      document.getElementById('dailyPctText').textContent = `${stepsDone} из 4 (${pct}%)`;
+      document.getElementById('dailyBar').style.width = pct + '%';
+
+      const dueCount = getDueCards().length;
+      const curL = ES_DATA.lessons.find(l => l.id === currentLessonId) || ES_DATA.lessons[0];
+
+      const items = [
+        {
+          done: d.cards,
+          title: `1. Повторить слова (карточки SRS)`,
+          sub: dueCount ? `К повторению на сегодня: ${dueCount} слов` : 'Все карточки повторены! Можно добавить новые',
+          action: () => switchTab('cards')
+        },
+        {
+          done: d.lesson,
+          title: `2. Урок недели ${curL.week}: ${curL.shortTitle}`,
+          sub: 'Изучи правило за 3 минуты и выполни 6 фраз с автопроверкой',
+          action: () => switchTab('lessons')
+        },
+        {
+          done: d.reading,
+          title: `3. Прочитать 1 текст в читалке`,
+          sub: 'Нажимай на незнакомые слова и слушай озвучку',
+          action: () => switchTab('reading')
+        },
+        {
+          done: d.practice,
+          title: `4. Тренировка слуха (Shadowing) или глаголы`,
+          sub: '5 минут — быстро снимает языковой барьер',
+          action: () => switchTab('practice')
+        }
+      ];
+
+      const cl = document.getElementById('dailyChecklist');
+      cl.innerHTML = '';
+      items.forEach(it => {
+        const div = document.createElement('div');
+        div.className = 'step-item' + (it.done ? ' done' : '');
+        div.innerHTML = `
+          <div>
+            <div style="font-weight:600;">${it.done ? '✅' : '⭕'} ${esc(it.title)}</div>
+            <div class="muted" style="font-size:0.83rem;">${esc(it.sub)}</div>
+          </div>
+          <span style="color:var(--accent);font-weight:700;">→</span>
+        `;
+        div.onclick = it.action;
+        cl.appendChild(div);
+      });
+
+      // Roadmap
+      document.getElementById('courseProgressBadge').textContent = `${state.completedLessons.length} / ${ES_DATA.lessons.length} уроков`;
+      const prios = (state.diagnostic && state.diagnostic.priorityLessons) || [];
+      const rm = document.getElementById('roadmapList');
+      rm.innerHTML = ES_DATA.lessons.map(l => {
+        const isDone = state.completedLessons.includes(l.id);
+        const isPrio = prios.includes(l.id) && !isDone;
+        const isCur = l.id === currentLessonId;
+        let badge = `<span class="badge">${l.level}</span>`;
+        if (isDone) badge = `<span class="badge badge-ok">✅ Пройден</span>`;
+        else if (isPrio) badge = `<span class="badge badge-warn">🔥 Приоритет</span>`;
+        else if (isCur) badge = `<span class="badge">▶ Текущий</span>`;
+
+        return `
+          <div class="roadmap-row" onclick="openLesson('${l.id}')">
+            <div>
+              <div style="font-weight:600;">Неделя ${l.week}: ${esc(l.shortTitle)}</div>
+              <div class="muted" style="font-size:0.82rem;">${esc(l.goal)}</div>
+            </div>
+            ${badge}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openLesson(id) {
+      currentLessonId = id;
+      renderLessonView();
+      switchTab('lessons');
+    }
+
+    // ================= TAB 2: LESSONS & SMART AUTO-CHECK =================
+    function renderLessonView() {
+      const prios = (state.diagnostic && state.diagnostic.priorityLessons) || [];
+      const strip = document.getElementById('lessonStrip');
+      strip.innerHTML = ES_DATA.lessons.map(l => {
+        const isDone = state.completedLessons.includes(l.id);
+        const isPrio = prios.includes(l.id) && !isDone;
+        const cls = ['lesson-pill'];
+        if (l.id === currentLessonId) cls.push('active');
+        if (isDone) cls.push('done');
+        if (isPrio) cls.push('priority');
+        return `<button class="${cls.join(' ')}" onclick="openLesson('${l.id}')">
+          ${isDone ? '✅ ' : isPrio ? '🔥 ' : ''}Нед. ${l.week} (${l.level})
+        </button>`;
+      }).join('');
+
+      const l = ES_DATA.lessons.find(x => x.id === currentLessonId) || ES_DATA.lessons[0];
+      const isDone = state.completedLessons.includes(l.id);
+
+      document.getElementById('lessonHeaderCard').innerHTML = `
+        <div class="flex-between">
+          <div>
+            <span class="badge">Неделя ${l.week} • ${l.level}</span>
+            ${isDone ? '<span class="badge badge-ok" style="margin-left:6px;">✅ Зачтён</span>' : ''}
+            <h2 class="mt-8">${esc(l.title)}</h2>
+            <div class="muted">${esc(l.goal)}</div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="copyChatGPTPrompt('${l.id}')">🤖 Диалог в ChatGPT</button>
+        </div>
+      `;
+
+      document.getElementById('lessonRulesCard').innerHTML = `
+        <h3>📌 Правило и формулы</h3>
+        ${l.rules.map(r => `
+          <div style="margin-top:14px;">
+            <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">${esc(r.heading)}</div>
+            <div style="white-space:pre-line;font-size:0.93rem;margin-bottom:10px;">${esc(r.text)}</div>
+            ${r.examples.map(ex => `
+              <div class="example-row">
+                <div>
+                  <div class="example-en">${esc(ex.en)}</div>
+                  <div class="example-ru">${esc(ex.ru)}</div>
+                </div>
+                <div class="flex-gap">
+                  <button class="btn-audio" onclick="speak(${jsAttr(ex.en)})">🔊</button>
+                  <button class="btn-audio" onclick="speak(${jsAttr(ex.en)}, 0.72)">🐢</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `).join('')}
+      `;
+
+      document.getElementById('lessonVocabCard').innerHTML = `
+        <div class="flex-between">
+          <h3>📝 Словарь урока</h3>
+          <button class="btn btn-soft btn-sm" onclick="addLessonVocabToSRS('${l.id}')">+ Добавить все в карточки</button>
+        </div>
+        <div class="grid-2 mt-12">
+          ${l.vocab.map(v => `
+            <div class="example-row" style="margin-bottom:0;">
+              <div>
+                <div class="example-en">${esc(v.en)}</div>
+                <div class="example-ru">${esc(v.ru)}</div>
+              </div>
+              <button class="btn-audio" onclick="speak(${jsAttr(v.en.replace(/\(.*?\)|→.*/g,'').trim())})">🔊</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Homework section
+      const hwHtml = l.homework.map((h, idx) => {
+        const savedVal = state.hwAnswers[h.id] || '';
+        const savedRes = state.hwResults[h.id];
+        const statusCls = savedRes ? savedRes.status : '';
+        const words = h.answers[0].replace(/[.,?!]/g, '').split(/\s+/).filter(Boolean);
+        // Deterministic shuffle by id
+        const shuffled = [...words].sort((a, b) => ((a.charCodeAt(0) * 7 + idx) % 13) - ((b.charCodeAt(0) * 7 + idx) % 13));
+
+        return `
+          <div class="hw-item ${statusCls}" id="hwBox_${h.id}">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <strong>${idx + 1}. ${esc(h.prompt)}</strong>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="toggleHwHint('${h.id}')">💡 Подсказка</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="toggleWordBank('${h.id}')">🧩 Слова</button>
+              </div>
+            </div>
+            <div id="hwHint_${h.id}" class="hidden muted" style="font-size:0.84rem;margin-bottom:8px;">💡 ${esc(h.hint)}</div>
+            <input type="text" id="hwIn_${h.id}" value="${esc(savedVal)}" placeholder="Введи перевод на английском..." autocomplete="off" spellcheck="false"
+              oninput="saveHwInput('${h.id}', this.value)"
+              onkeydown="if(event.key==='Enter') checkHwItem('${l.id}','${h.id}')" />
+            <div id="hwBank_${h.id}" class="word-bank hidden">
+              ${shuffled.map(w => `<span class="wb-chip" onclick="appendWordToHw('${h.id}', ${jsAttr(w)})">${esc(w)}</span>`).join('')}
+              <span class="wb-chip" style="color:var(--danger);" onclick="clearHwInput('${h.id}')">⌫ Очистить</span>
+            </div>
+            <div class="mt-8 flex-gap">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkHwItem('${l.id}','${h.id}')">Проверить</button>
+              <button type="button" class="btn-audio" onclick="speak(${jsAttr(h.answers[0])})">🔊 Эталон</button>
+            </div>
+            <div class="hw-feedback ${savedRes ? savedRes.status : ''}" id="hwFb_${h.id}">
+              ${savedRes ? savedRes.html : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const nextLesson = ES_DATA.lessons.find(x => x.week === l.week + 1);
+      document.getElementById('lessonHWCard').innerHTML = `
+        <div class="flex-between">
+          <h3>✍️ Практика с автопроверкой (6 фраз)</h3>
+          <button class="btn btn-success btn-sm" onclick="checkAllLessonHW('${l.id}')">✅ Проверить весь урок</button>
+        </div>
+        <p class="muted">Переводи сам — на телефоне удобно нажать «🧩 Слова» и собрать фразу тапами. Набери 5 из 6, чтобы урок автоматически засчитался!</p>
+        <div class="mt-12">${hwHtml}</div>
+        <div class="flex-between mt-12">
+          <button class="btn btn-success" onclick="checkAllLessonHW('${l.id}')">✅ Проверить и засчитать урок</button>
+          ${nextLesson ? `<button class="btn btn-soft" onclick="openLesson('${nextLesson.id}')">Следующий урок (Нед. ${nextLesson.week}) →</button>` : ''}
+        </div>
+      `;
+    }
+
+    function saveHwInput(itemId, val) {
+      state.hwAnswers[itemId] = val;
+      saveState();
+    }
+
+    function clearHwInput(itemId) {
+      const inp = document.getElementById('hwIn_' + itemId);
+      inp.value = '';
+      saveHwInput(itemId, '');
+    }
+
+    function appendWordToHw(itemId, word) {
+      const inp = document.getElementById('hwIn_' + itemId);
+      inp.value = (inp.value.trim() ? inp.value.trim() + ' ' : '') + word;
+      saveHwInput(itemId, inp.value);
+    }
+
+    function toggleHwHint(itemId) {
+      document.getElementById('hwHint_' + itemId).classList.toggle('hidden');
+    }
+
+    function toggleWordBank(itemId) {
+      document.getElementById('hwBank_' + itemId).classList.toggle('hidden');
+    }
+
+    function checkHwItem(lessonId, itemId, silent) {
+      const l = ES_DATA.lessons.find(x => x.id === lessonId);
+      const h = l.homework.find(x => x.id === itemId);
+      const raw = (document.getElementById('hwIn_' + itemId).value || '').trim();
+      const norm = normalizeEn(raw);
+
+      let status = 'err';
+      let html = '';
+      if (!norm) {
+        status = 'err';
+        html = `❌ Пока пусто. Подсказка: <b>${esc(h.hint)}</b>`;
+      } else if (h.answers.some(a => normalizeEn(a) === norm)) {
+        status = 'ok';
+        html = `✅ <b>Отлично!</b> Эталон: <i>${esc(h.answers[0])}</i>`;
+        if (!state.hwResults[itemId] || state.hwResults[itemId].status !== 'ok') addXP(10);
+      } else {
+        const bestScore = Math.max(...h.answers.map(a => wordOverlapScore(raw, a)));
+        if (bestScore >= 0.78) {
+          status = 'near';
+          html = `🟡 <b>Почти верно!</b> Есть небольшая неточность или опечатка.<br/>Эталон: <b>${esc(h.answers[0])}</b><br/>💡 ${esc(h.tip)}`;
+        } else {
+          status = 'err';
+          html = `❌ <b>Есть ошибка.</b><br/>Правильно: <b>${esc(h.answers[0])}</b><br/>💡 ${esc(h.tip)}`;
+        }
+      }
+
+      state.hwAnswers[itemId] = raw;
+      state.hwResults[itemId] = { status, html };
+      saveState();
+
+      const box = document.getElementById('hwBox_' + itemId);
+      const fb = document.getElementById('hwFb_' + itemId);
+      box.className = 'hw-item ' + status;
+      fb.className = 'hw-feedback ' + status;
+      fb.innerHTML = html;
+
+      if (!silent) markDaily('lesson');
+      return status === 'ok';
+    }
+
+    function checkAllLessonHW(lessonId) {
+      const l = ES_DATA.lessons.find(x => x.id === lessonId);
+      let okCount = 0;
+      l.homework.forEach(h => {
+        if (checkHwItem(lessonId, h.id, true)) okCount++;
+      });
+      markDaily('lesson');
+
+      if (okCount >= 5) {
+        if (!state.completedLessons.includes(lessonId)) {
+          state.completedLessons.push(lessonId);
+          addLessonVocabToSRS(lessonId, true);
+          addXP(40);
+          // Advance recommended lesson
+          const next = ES_DATA.lessons.find(x => !state.completedLessons.includes(x.id));
+          if (next) currentLessonId = next.id;
+          saveState();
+        }
+        showToast(`🏆 Урок зачтён (${okCount}/6)! Слова добавлены в карточки!`);
+        renderLessonView();
+      } else {
+        showToast(`Результат: ${okCount} из 6. Исправь ошибки и проверь ещё раз!`);
+      }
+    }
+
+    function addLessonVocabToSRS(lessonId, silent) {
+      const l = ES_DATA.lessons.find(x => x.id === lessonId);
+      if (!l) return;
+      const existing = new Set(state.cards.map(c => c.en.toLowerCase()));
+      let added = 0;
+      l.vocab.forEach(v => {
+        if (!existing.has(v.en.toLowerCase())) {
+          existing.add(v.en.toLowerCase());
+          state.cards.push({
+            id: 'c_' + Math.random().toString(36).slice(2, 9),
+            en: v.en, ru: v.ru, exEn: '', exRu: '',
+            interval: 0, ease: 2.5, due: Date.now(), reps: 0,
+            source: `Урок ${l.week}`
+          });
+          added++;
+        }
+      });
+      saveState();
+      renderHeader();
+      if (!silent) showToast(added ? `✅ Добавлено ${added} слов в карточки!` : 'Эти слова уже есть в твоих карточках');
+    }
+
+    function copyChatGPTPrompt(lessonId) {
+      const l = ES_DATA.lessons.find(x => x.id === lessonId) || ES_DATA.lessons[0];
+      const sp = ES_DATA.spheres[state.profile.sphere] || ES_DATA.spheres.general;
+      const mistakes = l.homework
+        .filter(h => state.hwResults[h.id] && state.hwResults[h.id].status !== 'ok')
+        .map(h => `- Задание: "${h.prompt}" | Мой ответ: "${state.hwAnswers[h.id] || '—'}" | Эталон: "${h.answers[0]}"`)
+        .join('\n');
+
+      const prompt = [
+        `Привет! Будь моим персональным репетитором по английскому языку.`,
+        `Меня зовут ${state.profile.name || 'ученик'}. Мой текущий уровень: ${state.profile.level}. Цель: ${state.profile.targetLevel}.`,
+        `Моя сфера: ${sp.label}${state.profile.role ? ' (' + state.profile.role + ')' : ''}.`,
+        `Сейчас я прохожу тему: "${l.title}".`,
+        mistakes ? `\nВот где я ошибся в практике:\n${mistakes}\n` : '',
+        `Давай проведём короткий живой мини-диалог (5–6 реплик) на английском по этой теме и моей сфере. Пиши коротко, задавай по 1 вопросу за раз, мягко исправляй мои ошибки на русском и сразу продолжай диалог!`
+      ].join('\n');
+
+      navigator.clipboard.writeText(prompt).then(() => {
+        showToast('🤖 Промпт скопирован! Вставь его в ChatGPT для живого диалога');
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = prompt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('🤖 Промпт скопирован! Вставь его в ChatGPT');
+      });
+    }
+
+    // ================= TAB 3: SRS FLASHCARDS =================
+    function getDueCards() {
+      const now = Date.now();
+      return (state.cards || []).filter(c => (c.due || 0) <= now);
+    }
+
+    function renderSRS() {
+      const due = getDueCards();
+      const mastered = state.cards.filter(c => (c.interval || 0) >= 6).length;
+      document.getElementById('srsDueStat').textContent = `На сегодня: ${due.length}`;
+      document.getElementById('srsMasterStat').textContent = `Выучено: ${mastered}`;
+      document.getElementById('totalCardsCount').textContent = state.cards.length;
+      renderHeader();
+
+      const area = document.getElementById('srsDeckArea');
+      if (!due.length) {
+        area.innerHTML = `
+          <div class="flashcard" style="cursor:default;">
+            <div style="font-size:2.4rem;">🎉</div>
+            <div class="fc-ru">На сегодня все карточки повторены!</div>
+            <div class="muted">Отличная работа. Новые карточки появятся завтра или после прохождения следующего урока.</div>
+            <button class="btn btn-soft btn-sm mt-8" onclick="practiceExtraCards()">Повторить 5 случайных слов ещё раз</button>
+          </div>
+        `;
+        renderAllCardsList();
+        return;
+      }
+
+      activeCard = due[0];
+      cardFlipped = false;
+      renderActiveCard();
+      renderAllCardsList();
+    }
+
+    function renderActiveCard() {
+      const c = activeCard;
+      const area = document.getElementById('srsDeckArea');
+      const cleanSpeak = c.en.replace(/\(.*?\)|→.*/g, '').trim();
+
+      area.innerHTML = `
+        <div class="flashcard" onclick="flipCard()">
+          <span class="badge badge-purple">${esc(c.source || 'Словарь')}</span>
+          <div class="fc-word">${esc(c.en)}</div>
+          <div class="flex-gap" onclick="event.stopPropagation()">
+            <button class="btn-audio" onclick="speak(${jsAttr(cleanSpeak)})">🔊 Послушать</button>
+            <button class="btn-audio" onclick="speak(${jsAttr(cleanSpeak)}, 0.72)">🐢 Медленно</button>
+          </div>
+          ${cardFlipped ? `
+            <div class="fc-ru">${esc(c.ru)}</div>
+            ${c.exEn ? `
+              <div class="fc-ex">
+                <div style="color:#cbd5e1;">${esc(c.exEn)}
+                  <button class="btn-audio" style="margin-left:6px;" onclick="event.stopPropagation();speak(${jsAttr(c.exEn)})">🔊</button>
+                </div>
+                ${c.exRu ? `<div style="margin-top:3px;">${esc(c.exRu)}</div>` : ''}
+              </div>
+            ` : ''}
+          ` : `<div class="muted" style="margin-top:8px;">👆 Нажми на карточку, чтобы показать перевод</div>`}
+        </div>
+        ${cardFlipped ? `
+          <div class="srs-btns">
+            <button class="btn btn-soft" style="border-color:rgba(244,63,94,0.5);color:#fda4af;" onclick="rateCard(1)">🔁 Снова<br/><small>сейчас</small></button>
+            <button class="btn btn-soft" style="border-color:rgba(245,158,11,0.5);color:#fde68a;" onclick="rateCard(2)">😅 Трудно<br/><small>1 день</small></button>
+            <button class="btn btn-soft" style="border-color:rgba(56,189,248,0.5);color:#7dd3fc;" onclick="rateCard(3)">👍 Хорошо<br/><small>${Math.max(2, Math.round((c.interval||1)*2))} дн.</small></button>
+            <button class="btn btn-soft" style="border-color:rgba(16,185,129,0.5);color:#6ee7b7;" onclick="rateCard(4)">🚀 Легко<br/><small>${Math.max(5, Math.round((c.interval||2)*3))} дн.</small></button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function flipCard() {
+      if (!activeCard) return;
+      cardFlipped = true;
+      renderActiveCard();
+    }
+
+    function rateCard(q) {
+      if (!activeCard) return;
+      const dayMs = 24 * 60 * 60 * 1000;
+      if (q === 1) {
+        activeCard.interval = 0;
+        activeCard.due = Date.now() + 30 * 1000; // repeat soon
+        // push to back of due queue
+        const idx = state.cards.indexOf(activeCard);
+        if (idx > -1) { state.cards.splice(idx, 1); state.cards.push(activeCard); }
+      } else if (q === 2) {
+        activeCard.interval = 1;
+        activeCard.due = Date.now() + 1 * dayMs;
+        activeCard.reps++;
+      } else if (q === 3) {
+        activeCard.interval = Math.max(2, Math.round((activeCard.interval || 1) * 2));
+        activeCard.due = Date.now() + activeCard.interval * dayMs;
+        activeCard.reps++;
+      } else {
+        activeCard.interval = Math.max(5, Math.round((activeCard.interval || 2) * 3));
+        activeCard.due = Date.now() + activeCard.interval * dayMs;
+        activeCard.reps++;
+      }
+      addXP(3);
+      markDaily('cards');
+      saveState();
+      renderSRS();
+    }
+
+    function practiceExtraCards() {
+      const now = Date.now();
+      state.cards.slice(0, 5).forEach(c => c.due = now - 1000);
+      saveState();
+      renderSRS();
+    }
+
+    function addCustomCard() {
+      const en = document.getElementById('newCardEn').value.trim();
+      const ru = document.getElementById('newCardRu').value.trim();
+      const ex = document.getElementById('newCardEx').value.trim();
+      if (!en || !ru) { showToast('Введи слово и перевод'); return; }
+      state.cards.unshift({
+        id: 'c_' + Math.random().toString(36).slice(2, 9),
+        en, ru, exEn: ex, exRu: '',
+        interval: 0, ease: 2.5, due: Date.now(), reps: 0, source: 'Моё слово'
+      });
+      document.getElementById('newCardEn').value = '';
+      document.getElementById('newCardRu').value = '';
+      document.getElementById('newCardEx').value = '';
+      saveState();
+      renderSRS();
+      showToast('✅ Слово добавлено в колоду!');
+    }
+
+    function toggleCardList() {
+      document.getElementById('allCardsList').classList.toggle('hidden');
+    }
+
+    function renderAllCardsList() {
+      const box = document.getElementById('allCardsList');
+      box.innerHTML = state.cards.map(c => `
+        <div class="example-row">
+          <div>
+            <div class="example-en">${esc(c.en)}</div>
+            <div class="example-ru">${esc(c.ru)} <span style="opacity:0.65;">• ${esc(c.source || '')}</span></div>
+          </div>
+          <div class="flex-gap">
+            <button class="btn-audio" onclick="speak(${jsAttr(c.en)})">🔊</button>
+            <button class="btn btn-ghost btn-sm" onclick="deleteCard('${c.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteCard(id) {
+      state.cards = state.cards.filter(c => c.id !== id);
+      saveState();
+      renderSRS();
+    }
+
+    // ================= TAB 4: READING (LUTE-STYLE) =================
+    function getSortedReadings() {
+      const sp = state.profile.sphere || 'general';
+      return [...ES_DATA.readings].sort((a, b) => {
+        const aMatch = a.spheres.includes(sp) ? 0 : 1;
+        const bMatch = b.spheres.includes(sp) ? 0 : 1;
+        return aMatch - bMatch;
+      });
+    }
+
+    function renderReadingView() {
+      const list = getSortedReadings();
+      if (!currentReadingId) currentReadingId = list[0].id;
+      const strip = document.getElementById('readingStrip');
+      strip.innerHTML = list.map(r => {
+        const done = state.readCompleted.includes(r.id);
+        return `<button class="lesson-pill ${r.id === currentReadingId ? 'active' : ''} ${done ? 'done' : ''}" onclick="openReading('${r.id}')">
+          ${done ? '✅ ' : ''}[${r.level}] ${esc(r.title)}
+        </button>`;
+      }).join('');
+
+      const r = list.find(x => x.id === currentReadingId) || list[0];
+      const savedSet = new Set(state.cards.map(c => c.en.toLowerCase()));
+      const isRead = state.readCompleted.includes(r.id);
+
+      const parasHtml = r.paragraphs.map((p, idx) => {
+        const tokenized = p.replace(/[A-Za-z][A-Za-z'-]*/g, word => {
+          const low = word.toLowerCase();
+          const hasDict = !!ES_DATA.dict[low];
+          const isSaved = savedSet.has(low);
+          const cls = ['r-word'];
+          if (hasDict) cls.push('known-dict');
+          if (isSaved) cls.push('saved-word');
+          return `<span class="${cls.join(' ')}" onclick="clickReadingWord(${jsAttr(word)})">${esc(word)}</span>`;
+        });
+        return `
+          <div class="reading-para">
+            <div style="margin-bottom:8px;">${tokenized}</div>
+            <div class="flex-gap">
+              <button class="btn-audio" onclick="speak(${jsAttr(p)})">🔊 Прослушать абзац</button>
+              <button class="btn-audio" onclick="speak(${jsAttr(p)}, 0.72)">🐢 Медленно</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('readingContent').innerHTML = `
+        <div class="flex-between" style="margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;">${esc(r.title)}</h3>
+            <span class="badge mt-8">Уровень ${r.level}</span>
+          </div>
+          <button class="btn ${isRead ? 'btn-soft' : 'btn-success'} btn-sm" onclick="markReadingDone('${r.id}')">
+            ${isRead ? '✅ Прочитано' : '✅ Отметить прочитанным (+20 XP)'}
+          </button>
+        </div>
+        ${parasHtml}
+      `;
+    }
+
+    function openReading(id) {
+      currentReadingId = id;
+      closeWordPopup();
+      renderReadingView();
+    }
+
+    function clickReadingWord(word) {
+      const low = word.toLowerCase().replace(/^['-]+|['-]+$/g, '');
+      currentPopupWord = low;
+      currentPopupTrans = ES_DATA.dict[low] || 'Нажми «+ В карточки» и добавь свой перевод (или посмотри в контексте)';
+      document.getElementById('wpWord').textContent = word;
+      document.getElementById('wpTrans').textContent = currentPopupTrans;
+      document.getElementById('wordPopup').style.display = 'flex';
+      speak(word, 0.88);
+    }
+
+    function closeWordPopup() {
+      document.getElementById('wordPopup').style.display = 'none';
+    }
+
+    function savePopupWordToSRS() {
+      if (!currentPopupWord) return;
+      let tr = ES_DATA.dict[currentPopupWord];
+      if (!tr) {
+        tr = prompt(`Введи перевод для слова "${currentPopupWord}":`, '');
+        if (!tr) return;
+      }
+      if (!state.cards.some(c => c.en.toLowerCase() === currentPopupWord)) {
+        state.cards.unshift({
+          id: 'c_' + Math.random().toString(36).slice(2, 9),
+          en: currentPopupWord, ru: tr, exEn: '', exRu: '',
+          interval: 0, ease: 2.5, due: Date.now(), reps: 0, source: 'Из чтения'
+        });
+        saveState();
+        renderHeader();
+        renderReadingView();
+        showToast(`✅ «${currentPopupWord}» добавлено в карточки!`);
+      } else {
+        showToast('Это слово уже есть в твоих карточках');
+      }
+    }
+
+    function markReadingDone(id) {
+      if (!state.readCompleted.includes(id)) {
+        state.readCompleted.push(id);
+        addXP(20);
+      }
+      markDaily('reading');
+      saveState();
+      renderReadingView();
+      showToast('📖 Отлично! Текст отмечен как прочитанный!');
+    }
+
+    // ================= TAB 5: LISTENING & IRREGULAR VERBS =================
+    function getFilteredListening() {
+      const f = document.getElementById('listenLevelFilter') ? document.getElementById('listenLevelFilter').value : 'ALL';
+      return f === 'ALL' ? ES_DATA.listening : ES_DATA.listening.filter(x => x.level === f);
+    }
+
+    function initListeningItem(idx) {
+      const list = getFilteredListening();
+      if (!list.length) return;
+      listenIdx = ((idx % list.length) + list.length) % list.length;
+      const item = list[listenIdx];
+      const words = item.en.replace(/[.,?!]/g, '').split(/\s+/).filter(Boolean);
+      const shuffled = [...words].sort((a, b) => a.localeCompare(b));
+
+      document.getElementById('listeningBox').innerHTML = `
+        <div class="hw-item">
+          <div class="flex-between">
+            <span class="badge">Фраза ${listenIdx + 1} из ${list.length} • ${item.level}</span>
+            <div class="flex-gap">
+              <button class="btn btn-primary btn-sm" onclick="speak(${jsAttr(item.en)}, 0.92)">🔊 Слушать (1x)</button>
+              <button class="btn btn-soft btn-sm" onclick="speak(${jsAttr(item.en)}, 0.72)">🐢 Медленно (0.72x)</button>
+            </div>
+          </div>
+
+          <input type="text" id="listenInput" class="mt-12" placeholder="Напечатай услышанную фразу или собери словами ниже..." autocomplete="off" spellcheck="false"
+            onkeydown="if(event.key==='Enter') checkListening()" />
+
+          <div class="word-bank">
+            ${shuffled.map(w => `<span class="wb-chip" onclick="appendListenWord(${jsAttr(w)})">${esc(w)}</span>`).join('')}
+            <span class="wb-chip" style="color:var(--danger);" onclick="document.getElementById('listenInput').value=''">⌫</span>
+          </div>
+
+          <div class="flex-gap mt-12">
+            <button class="btn btn-success btn-sm" onclick="checkListening()">✅ Проверить</button>
+            <button class="btn btn-ghost btn-sm" onclick="revealListening()">👁️ Показать (Shadowing)</button>
+            <button class="btn btn-soft btn-sm" onclick="initListeningItem(listenIdx + 1)">Следующая →</button>
+          </div>
+          <div id="listenFb" class="hw-feedback"></div>
+        </div>
+      `;
+    }
+
+    function appendListenWord(w) {
+      const inp = document.getElementById('listenInput');
+      inp.value = (inp.value.trim() ? inp.value.trim() + ' ' : '') + w;
+    }
+
+    function checkListening() {
+      const list = getFilteredListening();
+      const item = list[listenIdx];
+      const val = document.getElementById('listenInput').value.trim();
+      const fb = document.getElementById('listenFb');
+      if (normalizeEn(val) === normalizeEn(item.en)) {
+        fb.className = 'hw-feedback ok';
+        fb.innerHTML = `✅ <b>Идеально!</b> ${esc(item.en)}<br/><span class="muted">${esc(item.ru)}</span> — теперь повтори фразу вслух 2 раза!`;
+        addXP(10);
+        markDaily('practice');
+      } else {
+        fb.className = 'hw-feedback near';
+        fb.innerHTML = `🟡 Сравни с оригиналом: <b>${esc(item.en)}</b><br/><span class="muted">${esc(item.ru)}</span>`;
+      }
+    }
+
+    function revealListening() {
+      const list = getFilteredListening();
+      const item = list[listenIdx];
+      const fb = document.getElementById('listenFb');
+      fb.className = 'hw-feedback ok';
+      fb.innerHTML = `🗣️ <b>Shadowing:</b> <b>${esc(item.en)}</b><br/><span class="muted">${esc(item.ru)}</span><br/>Нажми 🔊 и повтори вслух с такой же интонацией!`;
+      markDaily('practice');
+    }
+
+    // Irregular verbs quiz
+    function initVerbQuiz() {
+      const v = ES_DATA.irregularVerbs[verbIdx];
+      document.getElementById('verbQuizBox').innerHTML = `
+        <div class="hw-item">
+          <div class="flex-between">
+            <div>
+              <span class="badge badge-purple">Глагол ${verbIdx + 1} из ${ES_DATA.irregularVerbs.length}</span>
+              <div style="font-size:1.3rem;font-weight:700;margin-top:6px;">${esc(v.v1)} <span class="muted" style="font-weight:400;">— ${esc(v.ru)}</span></div>
+            </div>
+            <button class="btn-audio" onclick="speak(${jsAttr(v.v1 + ', ' + v.v2 + ', ' + v.v3)}, 0.85)">🔊 3 формы</button>
+          </div>
+          <div class="grid-2 mt-12">
+            <input type="text" id="vqV2" placeholder="2-я форма (Past Simple)..." autocomplete="off" spellcheck="false" />
+            <input type="text" id="vqV3" placeholder="3-я форма (Present Perfect / Passive)..." autocomplete="off" spellcheck="false"
+              onkeydown="if(event.key==='Enter') checkVerbQuiz()" />
+          </div>
+          <div class="flex-gap mt-12">
+            <button class="btn btn-primary btn-sm" onclick="checkVerbQuiz()">Проверить</button>
+            <button class="btn btn-soft btn-sm" onclick="nextVerbQuiz()">Следующий глагол →</button>
+          </div>
+          <div id="vqFb" class="hw-feedback"></div>
+        </div>
+      `;
+
+      document.getElementById('verbTableBox').innerHTML = `
+        <table class="v-table">
+          <thead><tr><th>V1</th><th>V2 (Прошлое)</th><th>V3 (Perfect / Passive)</th><th>Перевод</th><th></th></tr></thead>
+          <tbody>
+            ${ES_DATA.irregularVerbs.map(x => `
+              <tr>
+                <td><b>${esc(x.v1)}</b></td>
+                <td>${esc(x.v2)}</td>
+                <td>${esc(x.v3)}</td>
+                <td class="muted">${esc(x.ru)}</td>
+                <td><button class="btn-audio" onclick="speak(${jsAttr(x.v1 + ', ' + x.v2 + ', ' + x.v3)}, 0.85)">🔊</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function checkVerbQuiz() {
+      const v = ES_DATA.irregularVerbs[verbIdx];
+      const u2 = normalizeEn(document.getElementById('vqV2').value);
+      const u3 = normalizeEn(document.getElementById('vqV3').value);
+      const ok2 = v.v2.toLowerCase().split('/').map(s => s.trim()).includes(u2) || normalizeEn(v.v2) === u2;
+      const ok3 = normalizeEn(v.v3) === u3;
+      const fb = document.getElementById('vqFb');
+      if (ok2 && ok3) {
+        fb.className = 'hw-feedback ok';
+        fb.innerHTML = `✅ <b>Точно!</b> ${esc(v.v1)} → ${esc(v.v2)} → ${esc(v.v3)}`;
+        addXP(5);
+        markDaily('practice');
+      } else {
+        fb.className = 'hw-feedback err';
+        fb.innerHTML = `❌ Правильно: <b>${esc(v.v1)} → ${esc(v.v2)} → ${esc(v.v3)}</b>`;
+      }
+    }
+
+    function nextVerbQuiz() {
+      verbIdx = (verbIdx + 1) % ES_DATA.irregularVerbs.length;
+      initVerbQuiz();
+    }
+
+    function toggleVerbTable() {
+      document.getElementById('verbTableBox').classList.toggle('hidden');
+    }
+
+    // ================= TAB 6: CHEATSHEET & SETTINGS =================
+    function renderCheatsheetAndSettings() {
+      document.getElementById('cheatsheetGrid').innerHTML = ES_DATA.cheatsheet.map(c => `
+        <div class="hw-item" style="border-top:3px solid ${c.color};margin-bottom:0;">
+          <div style="font-weight:700;color:${c.color};margin-bottom:4px;">${esc(c.badge)}</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;">Маркеры: ${esc(c.triggers)}</div>
+          <div style="white-space:pre-line;font-size:0.87rem;background:var(--bg-card);padding:9px 11px;border-radius:8px;margin-bottom:8px;">${esc(c.formula)}</div>
+          <div class="flex-between">
+            <div style="font-size:0.86rem;">
+              <div style="color:#e0f2fe;font-weight:600;">${esc(c.exampleEn)}</div>
+              <div class="muted">${esc(c.exampleRu)}</div>
+            </div>
+            <button class="btn-audio" onclick="speak(${jsAttr(c.exampleEn)})">🔊</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('setName').value = state.profile.name || '';
+      const spSel = document.getElementById('setSphere');
+      spSel.innerHTML = Object.values(ES_DATA.spheres).map(s =>
+        `<option value="${s.id}">${s.icon} ${esc(s.short)}</option>`
+      ).join('');
+      spSel.value = state.profile.sphere || 'general';
+      document.getElementById('setSpeechRate').value = String(state.settings.speechRate || 0.92);
+      loadVoices();
+    }
+
+    function saveProfileSettings() {
+      const oldSphere = state.profile.sphere;
+      state.profile.name = document.getElementById('setName').value.trim() || state.profile.name;
+      state.profile.sphere = document.getElementById('setSphere').value;
+      state.settings.speechRate = Number(document.getElementById('setSpeechRate').value) || 0.92;
+      state.settings.voiceName = document.getElementById('setVoice').value || '';
+
+      if (oldSphere !== state.profile.sphere) {
+        seedInitialCards(state.profile.sphere, []);
+      }
+      saveState();
+      renderHeader();
+      renderToday();
+      renderReadingView();
+      renderSRS();
+      showToast('✅ Настройки сохранены!');
+    }
+
+    function exportProgress() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `english_studio_backup_${todayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('⬇️ Резервная копия сохранена');
+    }
+
+    function importProgress(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && parsed.profile) {
+            state = Object.assign(defaultState(), parsed);
+            saveState();
+            openAppView();
+            showToast('✅ Прогресс восстановлен!');
+          } else {
+            showToast('❌ Неверный формат файла');
+          }
+        } catch (e) {
+          showToast('❌ Ошибка чтения файла');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ================= BOOT =================
+    loadState();
+    if (state.onboarded) {
+      openAppView();
+    } else {
+      initOnboarding();
+    }
+  </script>
+</body>
+</html>
