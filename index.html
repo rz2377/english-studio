@@ -832,6 +832,25 @@
       </div>
 
       <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <h3 style="margin:0;">📚 Все твои карточки (Словарь)</h3>
+          <button class="btn btn-sm btn-primary" id="toggleCardListBtn" onclick="toggleCardList()">👁️ Показать список</button>
+        </div>
+        <div id="cardListWrap" style="display:none;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <input type="text" id="cardSearchInput" placeholder="Поиск по слову или переводу..." style="flex:1; min-width:200px;" oninput="renderCardList()" />
+            <select id="cardListFilter" onchange="renderCardList()">
+              <option value="all">Все карточки</option>
+              <option value="custom">Только мои добавленные</option>
+              <option value="hard">Сложные (повторить)</option>
+              <option value="learned">Уже выученные</option>
+            </select>
+          </div>
+          <div id="cardListBody" style="max-height:420px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
         <h3>➕ Добавить свою фразу в карточки</h3>
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
           <input type="text" id="newCardRu" placeholder="По-русски (напр.: Я проверил фильтр)" />
@@ -1691,6 +1710,7 @@
         <div class="stat-pill">В очереди сейчас: <strong style="color:var(--warn)">${due.length}</strong></div>
         <div class="stat-pill">Уже запомнил: <strong style="color:var(--accent-2)">${learned}</strong></div>
       `;
+      renderCardList();
 
       const stage = document.getElementById("fcStage");
       if (due.length === 0) {
@@ -1822,6 +1842,87 @@
       a.click();
       URL.revokeObjectURL(url);
       showToast("Колода anki_deck.tsv скачана!");
+    }
+
+    function toggleCardList() {
+      const wrap = document.getElementById("cardListWrap");
+      const btn = document.getElementById("toggleCardListBtn");
+      const isOpen = wrap.style.display === "block";
+      wrap.style.display = isOpen ? "none" : "block";
+      btn.textContent = isOpen ? "👁️ Показать список" : "🙈 Скрыть список";
+      if (!isOpen) renderCardList();
+    }
+
+    function deleteCustomCard(cardId) {
+      let custom = [];
+      try { custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.customCards) || "[]"); }
+      catch { custom = []; }
+      custom = custom.filter(c => c.id !== cardId);
+      localStorage.setItem(STORAGE_KEYS.customCards, JSON.stringify(custom));
+      markSaved();
+      renderFlashcards();
+      showToast("Карточка удалена.");
+    }
+
+    function renderCardList() {
+      const body = document.getElementById("cardListBody");
+      const btn = document.getElementById("toggleCardListBtn");
+      const all = getAllCards();
+      const srs = getSRS();
+      let customIds = new Set();
+      try {
+        (JSON.parse(localStorage.getItem(STORAGE_KEYS.customCards) || "[]")).forEach(c => customIds.add(c.id));
+      } catch {}
+
+      if (btn) {
+        const isOpen = document.getElementById("cardListWrap")?.style.display === "block";
+        btn.textContent = isOpen ? `🙈 Скрыть список (${all.length})` : `👁️ Показать список (${all.length})`;
+      }
+      if (!body) return;
+
+      const q = (document.getElementById("cardSearchInput")?.value || "").toLowerCase().trim();
+      const filter = document.getElementById("cardListFilter")?.value || "all";
+
+      const filtered = all.filter(c => {
+        const isCustom = customIds.has(c.id);
+        const st = srs[c.id];
+        if (filter === "custom" && !isCustom) return false;
+        if (filter === "hard" && !(st && (st.lastQuality === "again" || st.lastQuality === "hard"))) return false;
+        if (filter === "learned" && !(st && st.intervalDays >= 1)) return false;
+        if (q && !c.en.toLowerCase().includes(q) && !c.ru.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        body.innerHTML = `<div class="muted" style="padding:12px; text-align:center;">По этому фильтру карточек пока нет.</div>`;
+        return;
+      }
+
+      body.innerHTML = filtered.slice().reverse().map(c => {
+        const isCustom = customIds.has(c.id);
+        const st = srs[c.id];
+        let tag = `<span class="badge">Новое</span>`;
+        if (st && st.intervalDays >= 1) tag = `<span class="badge badge-ok">Выучено</span>`;
+        else if (st && (st.lastQuality === "again" || st.lastQuality === "hard")) tag = `<span class="badge badge-warn">Сложное</span>`;
+
+        return `
+          <div class="vocab-item" style="align-items:flex-start;">
+            <div style="flex:1;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:2px;">
+                <span class="example-en">${esc(c.en)}</span>
+                ${tag}
+                ${isCustom ? `<span class="badge" style="background:rgba(167,139,250,0.16); color:#c4b5fd; border-color:rgba(167,139,250,0.35);">Моё</span>` : ""}
+              </div>
+              <div class="example-ru">${esc(c.ru)}</div>
+              ${c.note ? `<div class="muted" style="font-size:0.78rem; margin-top:2px;">${esc(c.note)}</div>` : ""}
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="btn btn-sm" title="Послушать" onclick="speak('${jsArg(c.en)}', 0.92)">🔊</button>
+              ${isCustom ? `<button class="btn btn-sm btn-danger" title="Удалить свою карточку" onclick="deleteCustomCard('${jsArg(c.id)}')">🗑️</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     // --- STEP 4: READER ---
