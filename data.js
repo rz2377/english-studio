@@ -8,15 +8,15 @@ window.COURSE_DATA = {
   },
 
   roadmap: [
-    { week: "Неделя 1", topic: "Past Simple (did + V1 vs was/were) + предлоги", status: "done" },
-    { week: "Неделя 2", topic: "Present Simple vs Present Continuous (рутина vs сейчас)", status: "done" },
-    { week: "Неделя 3", topic: "Будущее (will / going to) и 1-е условное (If...)", status: "active" },
-    { week: "Неделя 4", topic: "Модальные глаголы (can, must, have to, should)", status: "pending" },
-    { week: "Неделя 5", topic: "Present Perfect (опыт и результат работы)", status: "pending" },
-    { week: "Неделя 6", topic: "Все типы вопросов (поддержка, аэропорт, отель)", status: "pending" },
-    { week: "Неделя 7", topic: "Страдательный залог (Passive Voice для мануалов)", status: "pending" },
-    { week: "Неделя 8", topic: "Техническая переписка и сервисные отчёты", status: "pending" },
-    { week: "Недели 9–12", topic: "Связки, фразовые глаголы, фильмы и симуляции B1", status: "pending" }
+    { week: "Неделя 1", topic: "Past Simple (did/was) + Present Simple vs Continuous — Уроки 1–2 + закрепление (до зачёта!)", status: "active" },
+    { week: "Неделя 2", topic: "Будущее (will / going to), Условия (If...) и Топ-20 неправильных глаголов — Урок 3+", status: "active" },
+    { week: "Неделя 3", topic: "Вопросы всех типов (аэропорт, отель, кафе, техподдержка)", status: "pending" },
+    { week: "Неделя 4", topic: "Модальные глаголы (can, must, have to, should) + контрольный тест Этапа 1", status: "pending" },
+    { week: "Неделя 5", topic: "Present Perfect (опыт за жизнь и результат работы)", status: "pending" },
+    { week: "Неделя 6", topic: "Артикли, предлоги и сравнение (bigger / the best / too / enough)", status: "pending" },
+    { week: "Неделя 7", topic: "Страдательный залог (Passive Voice для мануалов и новостей)", status: "pending" },
+    { week: "Неделя 8", topic: "Живые диалоги, переписка и отчёты (работа + путешествия)", status: "pending" },
+    { week: "Недели 9–12", topic: "Связки, фразовые глаголы, фильмы без русских субтитров и выход на B1", status: "pending" }
   ],
 
   lessons: [
