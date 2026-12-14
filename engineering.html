@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10253b">
+<title>English Studio · Отчёт после остановки</title>
+<style>
+:root{color-scheme:light;--ink:#142d44;--muted:#466075;--accent:#12594f;--line:#c9d9dc;--surface:#fff;--bg:#eff5f5;font:16px/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{background:#10253b;color:#fff;padding:1.25rem max(1rem,calc((100% - 48rem)/2));border-bottom:4px solid #47b5a1}header a{color:#a4e8dc}main{max-width:50rem;margin:auto;padding:1rem}
+h1,h2,p{margin-top:0}h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.1;margin:.85rem 0}h2{font-size:1.35rem;line-height:1.3}.kicker{letter-spacing:.065em;text-transform:uppercase;font-size:.8rem;font-weight:750;margin-bottom:0}.card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,4vw,1.5rem);margin:1rem 0}.note{color:var(--muted)}dt{font-weight:750}dd{margin:0 0 .6rem 0}button{font:inherit;color:white;background:var(--accent);border:0;border-radius:.55rem;padding:.65rem 1rem;cursor:pointer}button.secondary{background:#e4f4ef;color:#153d36}button:disabled{opacity:.65;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #036bbb;outline-offset:3px}
+fieldset{border:1px solid var(--line);border-radius:.6rem;margin:0 0 .8rem;padding:.65rem 1rem}legend{font-weight:650}label.option{display:block;padding:.35rem 0;cursor:pointer}textarea{display:block;width:100%;font:inherit;color:inherit;background:white;border:1px solid #768f9b;border-radius:.5rem;padding:.65rem;margin:.4rem 0 1rem;resize:vertical}.sample{border-left:4px solid #78b7ac;padding-left:1rem}.feedback{min-height:1.6em;font-weight:700;margin:.65rem 0 0}.row{display:flex;gap:.5rem;flex-wrap:wrap}summary{cursor:pointer;font-weight:700}footer{color:var(--muted);font-size:.9rem}
+</style>
+<script defer src="./engineering.js"></script>
+</head>
+<body>
+<header><a href="./index.html">← English Studio</a><h1>Отчёт после остановки</h1><p class="kicker">Инженерный английский · A2–B1 · 15 минут</p></header>
+<main>
+<section class="card" aria-labelledby="goal"><h2 id="goal">01 / Задача смены</h2><p>Представь, что газовый двигатель остановился в 14:20. Перед остановкой появился сигнал о низком давлении масла. Причина пока неизвестна. Следующей смене нужен короткий отчёт на английском.</p><p class="note">Сценарий вымышленный. Это языковое упражнение, не руководство по диагностике или запуску оборудования.</p>
+<dl><dt lang="en">shut down</dt><dd>остановился, прекратил работу</dd><dt lang="en">low oil pressure alarm</dt><dd>сигнал о низком давлении масла</dd><dt lang="en">the cause is not yet known</dt><dd>причина пока неизвестна</dd><dt lang="en">hand over to the next shift</dt><dd>передать информацию следующей смене</dd></dl></section>
+<section class="card" aria-labelledby="listen"><h2 id="listen">02 / Прослушай и повтори</h2><p>Сначала послушай, потом перескажи своими словами: когда, какой сигнал, что известно о причине.</p><div class="row"><button id="speak" type="button">▶ Озвучить по-английски</button><button id="stop" class="secondary" type="button" disabled>Остановить</button></div><p id="audio-status" class="feedback" role="status"></p>
+<details><summary>Показать текст</summary><p id="report" class="sample" lang="en">The engine shut down at 14:20. A low oil pressure alarm appeared just before the shutdown. The cause is not yet known.</p></details></section>
+<section class="card" aria-labelledby="grammar"><h2 id="grammar">03 / Отдели факт от догадки</h2><form id="quiz">
+<fieldset data-answer="a"><legend>Когда остановился двигатель?</legend>
+<label class="option"><input required type="radio" name="time" value="a"> <span lang="en">The engine shut down at 14:20.</span></label>
+<label class="option"><input type="radio" name="time" value="b"> <span lang="en">The engine has shut down at 14:20.</span></label><p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b"><legend>Какая фраза не выдаёт предположение за факт?</legend>
+<label class="option"><input required type="radio" name="cause" value="a"> <span lang="en">The oil pump caused the shutdown.</span></label>
+<label class="option"><input type="radio" name="cause" value="b"> <span lang="en">We saw a low oil pressure alarm. The cause is not yet known.</span></label><p class="feedback" aria-live="polite"></p></fieldset>
+<button type="submit">Проверить ответы</button><p id="quiz-status" class="feedback" role="status"></p></form></section>
+<section class="card" aria-labelledby="write"><h2 id="write">04 / Напиши передачу смены</h2><p>Три фразы на английском: время остановки, сигнал и статус причины. Не добавляй фактов, которых нет в условии.</p>
+<label for="draft">Твой отчёт</label><textarea id="draft" rows="5" maxlength="1800" lang="en" spellcheck="true" aria-describedby="draft-status"></textarea><p id="draft-status" class="note" role="status"></p><details><summary>Сравнить с примером</summary><p class="sample" lang="en">At 14:20, the engine shut down. Just before it stopped, we saw a low oil pressure alarm. We don't know the cause yet.</p></details></section>
+<footer>English Studio · Самостоятельный урок технического английского</footer>
+</main>
+</body>
+</html>

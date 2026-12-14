@@ -1,8 +1,10 @@
-const CACHE_NAME = "english-studio-v3";
+const CACHE_NAME = "english-studio-v4";
 const ASSETS = [
   "./",
   "./index.html",
   "./data.js",
+  "./engineering.html",
+  "./engineering.js",
   "./manifest.json",
   "./icon-180.png",
   "./icon-192.png",
