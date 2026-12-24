@@ -6,6 +6,10 @@
 
 const APP_URL = "https://rz2377.github.io/english-studio/";
 
+// true = тап по виджету открывает тренажёр на ВЕСЬ экран (без рамок Safari!)
+// false = открывает в обычном Safari
+const OPEN_FULLSCREEN_IN_APP = true;
+
 // НЕОБЯЗАТЕЛЬНО: вставь свой ключ GitHub (ghp_...) из кнопки «☁️ Облако»,
 // чтобы виджет в реальном времени знал, прошёл ли ты сегодняшний урок!
 // (Можно также вставить ключ в поле "Parameter" при настройке виджета на экране iPhone.)
@@ -91,7 +95,7 @@ async function buildWidget() {
   const isSmall = config.widgetFamily === "small";
 
   const w = new ListWidget();
-  w.url = APP_URL;
+  w.url = OPEN_FULLSCREEN_IN_APP ? (URLScheme.forRunningScript() + "?open=1") : APP_URL;
   w.setPadding(14, 16, 14, 16);
 
   // Mood & Dynamic Gradient (Duolingo-style urgency!)
@@ -201,10 +205,15 @@ async function buildWidget() {
   return w;
 }
 
-const widget = await buildWidget();
 if (config.runsInWidget) {
+  const widget = await buildWidget();
   Script.setWidget(widget);
+} else if (args.queryParameters && args.queryParameters.open === "1") {
+  const wv = new WebView();
+  await wv.loadURL(APP_URL);
+  await wv.present(true);
 } else {
+  const widget = await buildWidget();
   await widget.presentMedium();
 }
 Script.complete();
