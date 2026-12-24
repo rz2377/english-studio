@@ -435,6 +435,58 @@
       background: linear-gradient(135deg, #ef4444, #f97316);
       animation: pulseMic 1.2s infinite;
     }
+    .audio-channel {
+      max-width: 440px; margin: 12px auto 14px; padding: 12px 14px;
+      border-radius: 16px; background: var(--bg-soft); border: 1.5px solid var(--border);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .audio-channel.active {
+      border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.16);
+    }
+    .audio-channel.hearing {
+      border-color: var(--accent);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.25);
+    }
+    .ac-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .ac-status { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); }
+    .ac-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #64748b; display: inline-block;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+    .audio-channel.active .ac-dot { background: #10b981; box-shadow: 0 0 10px #10b981; }
+    .audio-channel.hearing .ac-dot { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
+    .ac-bars {
+      display: flex; align-items: flex-end; justify-content: center; gap: 4px;
+      height: 52px; padding: 4px 6px; border-radius: 10px; background: rgba(2, 6, 23, 0.35);
+    }
+    .ac-bar {
+      flex: 1; max-width: 14px; min-height: 5px; height: 6px; border-radius: 999px;
+      background: linear-gradient(180deg, #38bdf8 0%, #10b981 100%);
+      opacity: 0.32; transition: height 0.07s ease-out, opacity 0.12s;
+    }
+    .audio-channel.active .ac-bar { opacity: 0.92; }
+    .ac-bar.peak { background: linear-gradient(180deg, #f59e0b 0%, #10b981 100%); }
+    .ac-meter-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 9px; font-size: 0.75rem; color: var(--text-muted);
+    }
+    .ac-meter-track {
+      flex: 1; height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden;
+    }
+    .ac-meter-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #38bdf8, #f59e0b);
+      transition: width 0.08s linear;
+    }
+    .live-transcript {
+      margin-top: 10px; min-height: 26px; padding: 7px 11px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.45); border: 1px dashed var(--border);
+      font-size: 0.92rem; color: var(--accent); font-weight: 600; display: none;
+    }
+    .live-transcript.show { display: block; }
     .speak-word { display: inline-block; padding: 3px 8px; margin: 3px; border-radius: 9px; font-weight: 800; font-size: 1.08rem; }
     .speak-word.ok { background: rgba(16, 185, 129, 0.2); color: var(--accent-2); border: 1px solid rgba(16, 185, 129, 0.45); }
     .speak-word.miss { background: rgba(239, 68, 68, 0.18); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.4); }
@@ -729,6 +781,7 @@
     let builderShuffled = [];
     let builderPicked = [];
     let builderDoneSet = new Set();
+    let builderAutoTimer = null;
     let trainerSubMode = "choice";
     let allTrVisible = false;
     let cardListOpen = false;
@@ -1053,6 +1106,7 @@
         return;
       }
       currentStage = stageNum;
+      stopSpeakSession();
       if (stageNum === 2) resetDayInteractiveState();
       renderShell();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1089,6 +1143,15 @@
     let activeRecognition = null;
     let isRecording = false;
     let lastSpeakResultHtml = "";
+    let speakLiveTranscript = "";
+    let speakResultHandled = false;
+    let micStream = null;
+    let micAudioCtx = null;
+    let micAnalyser = null;
+    let micRafId = null;
+    let micSimTimer = null;
+    let micSimEnergy = 0;
+    let speakStartTimeout = null;
 
     function initMatchGame(dayObj) {
       matchPairs = (dayObj.vocab || []).slice(0, 6).map((v, i) => ({
@@ -1221,8 +1284,9 @@
     function renderStage2Trainer(main, dayObj, st) {
       const totalDrills = dayObj.drills.length;
       const totalBuilders = dayObj.builders.length;
+      const buildersRequired = Math.min(5, totalBuilders);
       const drillsFinished = drillQueue.length === 0;
-      const buildersFinished = builderDoneSet.size >= Math.min(2, totalBuilders);
+      const buildersFinished = builderDoneSet.size >= buildersRequired;
       const prog = getDayProg(st, viewingDayNum);
       const canAdvance = prog.s2 || (drillsFinished && buildersFinished);
 
@@ -1236,7 +1300,7 @@
           </div>
           <h2>⚡ Интерактив Дня ${dayObj.day}</h2>
           <p class="muted" style="margin-top:0;">
-            Обязательно: <strong>${totalDrills} быстрых кликов</strong> + <strong>2 пазла</strong>. Бонус: игра <strong>🔗 Найди пары</strong> (+25 XP) и <strong>🎙️ Говори вслух</strong> (+20 XP)!
+            Обязательно: <strong>${totalDrills} быстрых кликов</strong> + <strong>минимум ${buildersRequired} пазлов</strong> (всего ${totalBuilders}). Дальше — <strong>🔗 Найди пары</strong> (+25 XP) и <strong>🎙️ Скажи вслух</strong> (+20 XP)!
           </p>
 
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
@@ -1250,7 +1314,7 @@
               🔗 Найди пары ${matchDoneFlag ? "✅" : ""}
             </button>
             <button class="btn btn-sm ${trainerSubMode === "speak" ? "btn-primary" : ""}" onclick="setTrainerMode('speak')">
-              🎙️ Скажи вслух (${speakDoneSet.size})
+              🎙️ Скажи вслух (${speakDoneSet.size}/${(dayObj.cards || []).length})
             </button>
           </div>
 
@@ -1259,7 +1323,7 @@
           <div class="next-bar">
             <button class="btn" onclick="selectStage(1)">← Назад к правилу</button>
             <button class="btn btn-success btn-lg" ${canAdvance ? "" : "disabled"} onclick="completeStage(2)">
-              ${canAdvance ? "✅ Тренажёр пройден → Этап 3: Карточки" : "🔒 Заверши Выбор и 2 Пазла выше"}
+              ${canAdvance ? "✅ Тренажёр пройден → Этап 3: Карточки" : `🔒 Заверши Выбор и ${buildersRequired} Пазлов выше`}
             </button>
           </div>
         </div>
@@ -1273,10 +1337,15 @@
 
     function setTrainerMode(m) {
       sfx("pop");
+      stopSpeakSession();
+      if (builderAutoTimer) { clearTimeout(builderAutoTimer); builderAutoTimer = null; }
       trainerSubMode = m;
       const dayObj = DATA.days.find(d => d.day === viewingDayNum) || DATA.days[0];
-      if (m === "builder") initBuilderItem();
-      if (m === "match" && matchSolved.size === matchPairs.length) initMatchGame(dayObj);
+      if (m === "builder") {
+        pickNextUnsolvedBuilder(dayObj);
+        initBuilderItem();
+      }
+      if (m === "match" && matchSolved.size === matchPairs.length && !matchDoneFlag) initMatchGame(dayObj);
       if (m === "speak") lastSpeakResultHtml = "";
       renderActiveStage();
     }
@@ -1291,7 +1360,10 @@
           <div class="stage-box">
             <div style="font-size:1.35rem; font-weight:800; color:var(--accent-2); margin-bottom:8px;">🎉 Все пары найдены!</div>
             <p class="muted">Отличная скорость: <strong>${secs} сек</strong> • +25 XP ⚡</p>
-            <button class="btn btn-primary" onclick="initMatchGame(DATA.days.find(d=>d.day===viewingDayNum)); renderActiveStage();">🔄 Сыграть ещё раз</button>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:12px;">
+              <button class="btn btn-primary" onclick="setTrainerMode('speak')">🎙️ Перейти к «Скажи вслух» →</button>
+              <button class="btn btn-sm" onclick="matchDoneFlag=false; initMatchGame(DATA.days.find(d=>d.day===viewingDayNum)); renderActiveStage();">🔄 Сыграть ещё раз</button>
+            </div>
           </div>`;
         return;
       }
@@ -1352,33 +1424,53 @@
       }
     }
 
-    // --- VOICE SPEAKING TRAINER (Speak AI Style) ---
+    // --- VOICE SPEAKING TRAINER (Speak AI Style + Live Audio Channel) ---
     function renderSpeakInner(dayObj) {
       const box = document.getElementById("trainerStageBody");
       const cards = dayObj.cards || [];
       if (cards.length === 0) return;
       const item = cards[speakIdx % cards.length];
       const hasSR = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+      const barsHtml = Array.from({ length: 18 }, () => `<span class="ac-bar"></span>`).join("");
+      const st = getState();
+      const prog = getDayProg(st, viewingDayNum);
+      const buildersRequired = Math.min(5, dayObj.builders.length);
+      const canAdvance = prog.s2 || (drillQueue.length === 0 && builderDoneSet.size >= buildersRequired);
 
       box.innerHTML = `
         <div class="stage-box">
-          <div class="muted" style="font-size:0.86rem; margin-bottom:6px;">Фраза ${(speakIdx % cards.length) + 1} из ${cards.length} • Послушай и скажи вслух в микрофон:</div>
+          <div class="muted" style="font-size:0.86rem; margin-bottom:6px;">
+            Фраза ${(speakIdx % cards.length) + 1} из ${cards.length} • Произнесено: <strong>${speakDoneSet.size}/${cards.length}</strong>
+          </div>
           <div class="big-prompt" style="margin-bottom:6px;">${esc(item.en)}</div>
-          <div class="muted" style="margin-bottom:16px;">${esc(item.ru)}</div>
+          <div class="muted" style="margin-bottom:14px;">${esc(item.ru)}</div>
 
-          <div style="display:flex; justify-content:center; gap:8px; margin-bottom:18px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:16px;">
             <button class="btn btn-sm" onclick="speak('${jsArg(item.en)}', 0.92)">🔊 Послушать (1.0x)</button>
             <button class="btn btn-sm" onclick="speak('${jsArg(item.en)}', 0.62)">🐢 Медленно (0.6x)</button>
           </div>
 
           ${hasSR ? `
-            <div style="margin-bottom:14px;">
+            <div style="margin-bottom:10px;">
               <button class="mic-btn ${isRecording ? "recording" : ""}" id="micBtn" onclick="toggleSpeakRec()">
                 ${isRecording ? "⏹️" : "🎙️"}
               </button>
-              <div class="muted" style="font-size:0.84rem; margin-top:8px;">
-                ${isRecording ? "🔴 Слушаю... говори фразу по-английски!" : "Нажми на микрофон и произнеси фразу вслух"}
+              <div class="muted" id="micHintText" style="font-size:0.84rem; margin-top:8px;">
+                ${isRecording ? "🔴 Слушаю... говори фразу по-английски!" : "Нажми на микрофон, посмотри на полоски аудиоканала и произнеси фразу"}
               </div>
+            </div>
+
+            <div class="audio-channel ${isRecording ? "active" : ""}" id="audioChannel">
+              <div class="ac-head">
+                <span class="ac-status"><span class="ac-dot" id="acDot"></span><span id="acStatusText">${isRecording ? "Микрофон активен" : "Аудиоканал: ожидание"}</span></span>
+                <span class="muted" id="acLevelText">0%</span>
+              </div>
+              <div class="ac-bars" id="acBars">${barsHtml}</div>
+              <div class="ac-meter-row">
+                <span>Уровень голоса</span>
+                <div class="ac-meter-track"><div class="ac-meter-fill" id="acMeterFill"></div></div>
+              </div>
+              <div class="live-transcript" id="liveTranscript"></div>
             </div>
           ` : `
             <div class="muted" style="margin-bottom:14px; font-size:0.9rem;">
@@ -1389,87 +1481,373 @@
 
           <div id="speakResultArea">${lastSpeakResultHtml}</div>
 
-          <div style="margin-top:14px;">
-            <button class="btn btn-sm" onclick="speakIdx++; lastSpeakResultHtml=''; renderActiveStage();">⏭️ Следующая фраза</button>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px;">
+            <button class="btn btn-sm" onclick="stopSpeakSession(); speakIdx++; lastSpeakResultHtml=''; renderActiveStage();">⏭️ Следующая фраза</button>
+            ${hasSR ? `<button class="btn btn-sm" onclick="stopSpeakSession(); speakDoneSet.add('${item.id}'); addXP(10); sfx('ok'); speakIdx++; lastSpeakResultHtml=''; renderActiveStage();">✅ Повторил вслух (без микрофона)</button>` : ""}
+            ${canAdvance ? `<button class="btn btn-success btn-sm" onclick="stopSpeakSession(); completeStage(2);">✅ Перейти к Этапу 3: Карточки →</button>` : ""}
           </div>
         </div>`;
+    }
+
+    function stopMicVisualizer() {
+      if (micRafId) { cancelAnimationFrame(micRafId); micRafId = null; }
+      if (micSimTimer) { clearInterval(micSimTimer); micSimTimer = null; }
+      micSimEnergy = 0;
+      if (micStream) {
+        try { micStream.getTracks().forEach(t => t.stop()); } catch {}
+        micStream = null;
+      }
+      if (micAudioCtx) {
+        try { micAudioCtx.close(); } catch {}
+        micAudioCtx = null;
+        micAnalyser = null;
+      }
+      const ch = document.getElementById("audioChannel");
+      if (ch) ch.classList.remove("active", "hearing");
+      const bars = document.querySelectorAll("#acBars .ac-bar");
+      bars.forEach(b => { b.style.height = "6px"; b.classList.remove("peak"); });
+      const fill = document.getElementById("acMeterFill");
+      if (fill) fill.style.width = "0%";
+      const lvl = document.getElementById("acLevelText");
+      if (lvl) lvl.textContent = "0%";
+    }
+
+    function stopSpeakSession() {
+      if (speakStartTimeout) { clearTimeout(speakStartTimeout); speakStartTimeout = null; }
+      isRecording = false;
+      if (activeRecognition) {
+        try { activeRecognition.onend = null; activeRecognition.onerror = null; activeRecognition.onresult = null; activeRecognition.abort(); } catch {}
+        activeRecognition = null;
+      }
+      stopMicVisualizer();
+    }
+
+    function startSimulatedMicVisualizer() {
+      if (micSimTimer) clearInterval(micSimTimer);
+      micSimEnergy = 0.18;
+      micSimTimer = setInterval(() => {
+        if (!isRecording) return;
+        const bars = document.querySelectorAll("#acBars .ac-bar");
+        if (!bars.length) return;
+        micSimEnergy = Math.max(0.16, micSimEnergy * 0.9);
+        const energy = micSimEnergy;
+        let avg = 0;
+        bars.forEach((bar, i) => {
+          const wave = Math.sin(Date.now() / 110 + i * 0.65) * 0.25 + 0.75;
+          const rand = 0.55 + Math.random() * 0.45;
+          const val = Math.min(1, energy * wave * rand);
+          avg += val;
+          const h = Math.max(6, Math.round(val * 44));
+          bar.style.height = h + "px";
+          bar.classList.toggle("peak", val > 0.72);
+        });
+        const pct = Math.min(100, Math.round((avg / bars.length) * 115));
+        const fill = document.getElementById("acMeterFill");
+        if (fill) fill.style.width = pct + "%";
+        const lvl = document.getElementById("acLevelText");
+        if (lvl) lvl.textContent = pct + "%";
+      }, 85);
+    }
+
+    async function startMicVisualizer() {
+      stopMicVisualizer();
+      const ch = document.getElementById("audioChannel");
+      if (ch) ch.classList.add("active");
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (isIOS || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        startSimulatedMicVisualizer();
+        return;
+      }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+        if (!isRecording) { stopMicVisualizer(); return; }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        micAudioCtx = new AC();
+        if (micAudioCtx.state === "suspended") await micAudioCtx.resume();
+        const src = micAudioCtx.createMediaStreamSource(micStream);
+        micAnalyser = micAudioCtx.createAnalyser();
+        micAnalyser.fftSize = 64;
+        micAnalyser.smoothingTimeConstant = 0.72;
+        src.connect(micAnalyser);
+
+        const freqData = new Uint8Array(micAnalyser.frequencyBinCount);
+        const timeData = new Uint8Array(micAnalyser.fftSize);
+
+        const tick = () => {
+          if (!isRecording || !micAnalyser) return;
+          micAnalyser.getByteFrequencyData(freqData);
+          micAnalyser.getByteTimeDomainData(timeData);
+
+          let sumSq = 0;
+          for (let i = 0; i < timeData.length; i++) {
+            const n = (timeData[i] - 128) / 128;
+            sumSq += n * n;
+          }
+          const rms = Math.sqrt(sumSq / timeData.length);
+          const pct = Math.min(100, Math.round(rms * 380));
+
+          const bars = document.querySelectorAll("#acBars .ac-bar");
+          bars.forEach((bar, i) => {
+            const bin = freqData[Math.min(freqData.length - 1, i + 1)] || 0;
+            const norm = Math.min(1, (bin / 210) + rms * 0.9);
+            const h = Math.max(6, Math.round(norm * 44));
+            bar.style.height = h + "px";
+            bar.classList.toggle("peak", norm > 0.72);
+          });
+
+          const fill = document.getElementById("acMeterFill");
+          if (fill) fill.style.width = pct + "%";
+          const lvl = document.getElementById("acLevelText");
+          if (lvl) lvl.textContent = pct + "%";
+
+          const channelEl = document.getElementById("audioChannel");
+          const stEl = document.getElementById("acStatusText");
+          if (channelEl) channelEl.classList.toggle("hearing", pct >= 14);
+          if (stEl && pct >= 14) stEl.textContent = "🗣️ Голос слышно — говори!";
+
+          micRafId = requestAnimationFrame(tick);
+        };
+        tick();
+      } catch (err) {
+        startSimulatedMicVisualizer();
+      }
+    }
+
+    function editDistance(a, b) {
+      if (a === b) return 0;
+      const m = a.length, n = b.length;
+      if (Math.abs(m - n) > 2) return 99;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function normalizeSpokenEn(str) {
+      return normalizeEn(str)
+        .replace(/\b7\b/g, "seven").replace(/\b6\b/g, "six").replace(/\b8\b/g, "eight")
+        .replace(/\b5\b/g, "five").replace(/\b2\b/g, "two").replace(/\b14\b/g, "fourteen")
+        .replace(/\ba m\b/g, "am").replace(/\bp m\b/g, "pm")
+        .replace(/\s+/g, " ").trim();
+    }
+
+    function gradeSpeakResult(item, candidates) {
+      const targetWords = normalizeSpokenEn(item.en).split(" ").filter(Boolean);
+      let bestSaid = candidates[0] || "";
+      let bestPct = -1;
+      let bestHtmlWords = "";
+
+      candidates.forEach(cand => {
+        const saidWords = normalizeSpokenEn(cand).split(" ").filter(Boolean);
+        let hits = 0;
+        const htmlWords = targetWords.map(w => {
+          const ok = saidWords.some(sw => sw === w || (w.length >= 4 && editDistance(sw, w) <= 1));
+          if (ok) hits++;
+          return `<span class="speak-word ${ok ? "ok" : "miss"}">${esc(w)}</span>`;
+        }).join("");
+        const pct = Math.round((hits / Math.max(1, targetWords.length)) * 100);
+        if (pct > bestPct) {
+          bestPct = pct;
+          bestSaid = cand;
+          bestHtmlWords = htmlWords;
+        }
+      });
+
+      if (bestPct >= 70) {
+        speakDoneSet.add(item.id);
+        addXP(20);
+        sfx("win");
+        lastSpeakResultHtml = `
+          <div class="fb-box ok" style="display:block; text-align:center;">
+            <div style="font-weight:800; font-size:1.05rem; margin-bottom:6px;">🔥 Отличное произношение: ${bestPct}% (+20 XP!)</div>
+            <div>${bestHtmlWords}</div>
+            <div class="muted" style="font-size:0.84rem; margin-top:6px;">Распознано: «${esc(bestSaid)}»</div>
+            <div style="margin-top:10px;">
+              <button class="btn btn-primary btn-sm" onclick="speakIdx++; lastSpeakResultHtml=''; renderActiveStage();">Следующая фраза →</button>
+            </div>
+          </div>`;
+      } else {
+        sfx("err");
+        lastSpeakResultHtml = `
+          <div class="fb-box err" style="display:block; text-align:center;">
+            <div style="font-weight:800; margin-bottom:6px;">Точность: ${Math.max(0, bestPct)}% — попробуй ещё раз (красные слова скажи чётче!)</div>
+            <div>${bestHtmlWords}</div>
+            <div class="muted" style="font-size:0.84rem; margin-top:6px;">Распознано: «${esc(bestSaid)}»</div>
+          </div>`;
+      }
+      renderActiveStage();
     }
 
     function toggleSpeakRec() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return showToast("Распознавание речи не поддерживается этим браузером.");
-      if (isRecording && activeRecognition) {
-        try { activeRecognition.stop(); } catch {}
-        isRecording = false;
-        renderActiveStage();
+
+      // Second tap while recording: gracefully finish and grade what was spoken!
+      if (isRecording) {
+        const stEl = document.getElementById("acStatusText");
+        if (stEl) stEl.textContent = "⏳ Проверяю произношение...";
+        if (activeRecognition) {
+          try { activeRecognition.stop(); } catch { stopSpeakSession(); renderActiveStage(); }
+        } else {
+          stopSpeakSession();
+          renderActiveStage();
+        }
         return;
       }
 
       const dayObj = DATA.days.find(d => d.day === viewingDayNum) || DATA.days[0];
       const item = dayObj.cards[speakIdx % dayObj.cards.length];
+      stopSpeakSession();
       stopAudio();
 
-      const rec = new SR();
-      activeRecognition = rec;
-      rec.lang = "en-US";
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
       isRecording = true;
+      speakLiveTranscript = "";
+      speakResultHandled = false;
       lastSpeakResultHtml = "";
-      renderActiveStage();
 
-      rec.onresult = (ev) => {
-        isRecording = false;
-        const said = ev.results[0][0].transcript || "";
-        const targetWords = normalizeEn(item.en).split(" ").filter(Boolean);
-        const saidWords = normalizeEn(said).split(" ").filter(Boolean);
-        let hits = 0;
-        const htmlWords = targetWords.map(w => {
-          const ok = saidWords.includes(w);
-          if (ok) hits++;
-          return `<span class="speak-word ${ok ? "ok" : "miss"}">${esc(w)}</span>`;
-        }).join("");
-        const pct = Math.round((hits / Math.max(1, targetWords.length)) * 100);
-        if (pct >= 75) {
-          speakDoneSet.add(item.id);
-          addXP(20);
-          sfx("win");
-          lastSpeakResultHtml = `
-            <div class="fb-box ok" style="display:block; text-align:center;">
-              <div style="font-weight:800; font-size:1.05rem; margin-bottom:6px;">🔥 Отличное произношение: ${pct}% (+20 XP!)</div>
-              <div>${htmlWords}</div>
-              <div class="muted" style="font-size:0.84rem; margin-top:6px;">Распознано: «${esc(said)}»</div>
-            </div>`;
-        } else {
-          sfx("err");
-          lastSpeakResultHtml = `
-            <div class="fb-box err" style="display:block; text-align:center;">
-              <div style="font-weight:800; margin-bottom:6px;">Точность: ${pct}% — попробуй ещё раз (красные слова скажи чётче!)</div>
-              <div>${htmlWords}</div>
-              <div class="muted" style="font-size:0.84rem; margin-top:6px;">Распознано: «${esc(said)}»</div>
-            </div>`;
+      const micBtn = document.getElementById("micBtn");
+      const hintEl = document.getElementById("micHintText");
+      const stEl = document.getElementById("acStatusText");
+      const liveEl = document.getElementById("liveTranscript");
+      const resEl = document.getElementById("speakResultArea");
+      if (micBtn) { micBtn.classList.add("recording"); micBtn.textContent = "⏹️"; }
+      if (hintEl) hintEl.textContent = "🔴 Слушаю... говори фразу по-английски! (нажми ⏹️, чтобы завершить)";
+      if (stEl) stEl.textContent = "🟡 Подключаю микрофон...";
+      if (liveEl) { liveEl.textContent = ""; liveEl.classList.remove("show"); }
+      if (resEl) resEl.innerHTML = "";
+
+      startMicVisualizer();
+
+      speakStartTimeout = setTimeout(() => {
+        if (!isRecording) return;
+        const rec = new SR();
+        activeRecognition = rec;
+        rec.lang = "en-US";
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 3;
+
+        rec.onaudiostart = () => {
+          micSimEnergy = 0.28;
+          const s = document.getElementById("acStatusText");
+          if (s) s.textContent = "🟢 Канал открыт — говори!";
+        };
+        rec.onsoundstart = () => {
+          micSimEnergy = 0.72;
+          document.getElementById("audioChannel")?.classList.add("hearing");
+          const s = document.getElementById("acStatusText");
+          if (s) s.textContent = "🗣️ Улавливаю звук...";
+        };
+        rec.onspeechstart = () => {
+          micSimEnergy = 0.92;
+          document.getElementById("audioChannel")?.classList.add("hearing");
+          const s = document.getElementById("acStatusText");
+          if (s) s.textContent = "🗣️ Слышу речь!";
+        };
+
+        rec.onresult = (ev) => {
+          micSimEnergy = 0.96;
+          let interimText = "";
+          let finalAlts = [];
+          for (let i = 0; i < ev.results.length; i++) {
+            const r = ev.results[i];
+            if (r.isFinal) {
+              for (let k = 0; k < r.length; k++) {
+                if (r[k]?.transcript) finalAlts.push(r[k].transcript.trim());
+              }
+            } else if (r[0]?.transcript) {
+              interimText += r[0].transcript + " ";
+            }
+          }
+
+          const preview = (finalAlts[0] || interimText).trim();
+          if (preview) {
+            speakLiveTranscript = preview;
+            const liveBox = document.getElementById("liveTranscript");
+            if (liveBox) {
+              liveBox.textContent = `🗣️ Слышу: «${preview}»`;
+              liveBox.classList.add("show");
+            }
+          }
+
+          if (finalAlts.length && !speakResultHandled) {
+            speakResultHandled = true;
+            isRecording = false;
+            activeRecognition = null;
+            stopMicVisualizer();
+            gradeSpeakResult(item, finalAlts);
+          }
+        };
+
+        rec.onerror = (e) => {
+          if (speakResultHandled) return;
+          isRecording = false;
+          activeRecognition = null;
+          stopMicVisualizer();
+          if (speakLiveTranscript.trim()) {
+            speakResultHandled = true;
+            gradeSpeakResult(item, [speakLiveTranscript.trim()]);
+            return;
+          }
+          const errMap = {
+            "not-allowed": "Доступ к микрофону запрещён. Разреши микрофон в настройках браузера!",
+            "service-not-allowed": "Браузер заблокировал распознавание речи. Проверь разрешения микрофона.",
+            "no-speech": "Микрофон не услышал речь. Посмотри, прыгают ли полоски канала, и скажи чуть громче!",
+            "audio-capture": "Микрофон не найден или занят другим приложением.",
+            "network": "Для распознавания речи нужен интернет (ошибка сети)."
+          };
+          if (e.error !== "aborted") {
+            lastSpeakResultHtml = `<div class="fb-box err" style="display:block;">${esc(errMap[e.error] || ("Ошибка микрофона: " + e.error))}</div>`;
+          }
+          renderActiveStage();
+        };
+
+        rec.onend = () => {
+          const wasRecording = isRecording;
+          isRecording = false;
+          activeRecognition = null;
+          stopMicVisualizer();
+          if (!speakResultHandled) {
+            if (speakLiveTranscript.trim()) {
+              speakResultHandled = true;
+              gradeSpeakResult(item, [speakLiveTranscript.trim()]);
+              return;
+            }
+            if (wasRecording && !lastSpeakResultHtml) {
+              lastSpeakResultHtml = `<div class="fb-box err" style="display:block;">Речь не уловилась — нажми на микрофон ещё раз и проверь, двигаются ли полоски аудиоканала.</div>`;
+            }
+            renderActiveStage();
+          }
+        };
+
+        try {
+          rec.start();
+        } catch (err) {
+          isRecording = false;
+          activeRecognition = null;
+          stopMicVisualizer();
+          lastSpeakResultHtml = `<div class="fb-box err" style="display:block;">Не удалось запустить микрофон. Нажми ещё раз!</div>`;
+          renderActiveStage();
         }
-        renderActiveStage();
-      };
-
-      rec.onerror = (e) => {
-        isRecording = false;
-        lastSpeakResultHtml = `<div class="fb-box err" style="display:block;">Микрофон не услышал речь (${esc(e.error)}). Разреши доступ к микрофону или попробуй чуть громче!</div>`;
-        renderActiveStage();
-      };
-      rec.onend = () => {
-        if (isRecording) { isRecording = false; renderActiveStage(); }
-      };
-      try { rec.start(); } catch { isRecording = false; renderActiveStage(); }
+      }, 120);
     }
 
     function renderChoiceInner(dayObj) {
       const box = document.getElementById("trainerStageBody");
       if (drillQueue.length === 0) {
+        const buildersRequired = Math.min(5, dayObj.builders.length);
         box.innerHTML = `
           <div class="stage-box">
             <div style="font-size:1.25rem; font-weight:800; color:var(--accent-2); margin-bottom:10px;">✅ Все ${dayObj.drills.length} вопросов пройдены!</div>
-            <p class="muted">Теперь переключись на <strong>🧩 Собери фразу</strong> выше (достаточно собрать 2 фразы)!</p>
+            <p class="muted">Теперь переключись на <strong>🧩 Пазлы</strong> (всего ${dayObj.builders.length} фраз, для перехода дальше достаточно ${buildersRequired})!</p>
             <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
               <button class="btn btn-primary" onclick="setTrainerMode('builder')">🧩 Перейти к пазлам →</button>
               <button class="btn btn-sm" onclick="drillQueue=[...DATA.days.find(d=>d.day===viewingDayNum).drills]; drillDoneCount=0; renderActiveStage();">🔄 Пройти ещё раз</button>
@@ -1521,6 +1899,29 @@
       document.getElementById("drillNextBtn").style.display = "block";
     }
 
+    function pickNextUnsolvedBuilder(dayObj) {
+      const list = dayObj.builders || [];
+      if (!list.length) return;
+      for (let offset = 0; offset < list.length; offset++) {
+        const candidateIdx = (builderIdx + offset) % list.length;
+        if (!builderDoneSet.has(list[candidateIdx].id)) {
+          builderIdx = candidateIdx;
+          return;
+        }
+      }
+    }
+
+    function goNextBuilder(dayObj) {
+      if (builderAutoTimer) { clearTimeout(builderAutoTimer); builderAutoTimer = null; }
+      const d = dayObj || DATA.days.find(x => x.day === viewingDayNum) || DATA.days[0];
+      const total = d.builders.length;
+      if (builderDoneSet.size >= total) { renderActiveStage(); return; }
+      builderIdx = (builderIdx + 1) % total;
+      pickNextUnsolvedBuilder(d);
+      initBuilderItem();
+      renderActiveStage();
+    }
+
     function initBuilderItem() {
       const dayObj = DATA.days.find(d => d.day === viewingDayNum) || DATA.days[0];
       const item = dayObj.builders[builderIdx % dayObj.builders.length];
@@ -1534,7 +1935,23 @@
 
     function renderBuilderInner(dayObj) {
       const box = document.getElementById("trainerStageBody");
-      const item = dayObj.builders[builderIdx % dayObj.builders.length];
+      const total = dayObj.builders.length;
+      const buildersRequired = Math.min(5, total);
+
+      if (builderDoneSet.size >= total) {
+        box.innerHTML = `
+          <div class="stage-box">
+            <div style="font-size:1.35rem; font-weight:800; color:var(--accent-2); margin-bottom:8px;">🎉 Все ${total} пазлов собраны!</div>
+            <p class="muted">Крутой результат! Теперь закрепи слова в игре <strong>🔗 Найди пары</strong> (+25 XP).</p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:12px;">
+              <button class="btn btn-primary" onclick="setTrainerMode('match')">🔗 Перейти к «Найди пары» →</button>
+              <button class="btn btn-sm" onclick="builderDoneSet.clear(); builderIdx=0; initBuilderItem(); renderActiveStage();">🔄 Пройти пазлы ещё раз</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const item = dayObj.builders[builderIdx % total];
       const pickedHtml = builderPicked.length
         ? builderPicked.map((sIdx, pos) => `<button class="tile-btn picked" onclick="builderPicked.splice(${pos},1); renderActiveStage();">${esc(builderShuffled[sIdx].text)}</button>`).join("")
         : `<span class="muted" style="font-size:0.9rem;">Нажимай на слова ниже в правильном порядке...</span>`;
@@ -1545,14 +1962,17 @@
 
       box.innerHTML = `
         <div class="stage-box">
-          <div class="muted" style="font-size:0.84rem; margin-bottom:6px;">Пазл ${(builderIdx % dayObj.builders.length) + 1} из ${dayObj.builders.length}</div>
+          <div class="muted" style="font-size:0.84rem; margin-bottom:6px;">
+            Пазл ${(builderIdx % total) + 1} из ${total} • Собрано: <strong>${builderDoneSet.size}/${total}</strong>
+          </div>
           <div class="big-prompt" style="font-size:1.22rem;">${esc(item.ru)}</div>
           <div class="builder-answer">${pickedHtml}</div>
           <div class="builder-bank">${bankHtml}</div>
           <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
             <button class="btn btn-primary" onclick="checkBuilder()">✓ Проверить</button>
             <button class="btn btn-sm" onclick="builderPicked=[]; renderActiveStage();">↺ Сбросить</button>
-            <button class="btn btn-sm" onclick="builderIdx++; initBuilderItem(); renderActiveStage();">⏭️ Другая фраза</button>
+            <button class="btn btn-sm" onclick="goNextBuilder()">⏭️ Другая фраза</button>
+            ${builderDoneSet.size >= buildersRequired ? `<button class="btn btn-success btn-sm" onclick="setTrainerMode('match')">🔗 К «Найди пары» →</button>` : ""}
           </div>
           <div class="fb-box" id="builderFb"></div>
         </div>`;
@@ -1560,14 +1980,18 @@
 
     function normalizeEn(str) {
       return String(str || "").toLowerCase()
-        .replace(/i'm/g, "i am").replace(/don't/g, "do not").replace(/doesn't/g, "does not")
-        .replace(/didn't/g, "did not").replace(/wasn't/g, "was not").replace(/weren't/g, "were not")
-        .replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
+        .replace(/[’`]/g, "'")
+        .replace(/\bi'm\b/g, "i am").replace(/\bdon't\b/g, "do not").replace(/\bdoesn't\b/g, "does not")
+        .replace(/\bdidn't\b/g, "did not").replace(/\bwasn't\b/g, "was not").replace(/\bweren't\b/g, "were not")
+        .replace(/\bisn't\b/g, "is not").replace(/\baren't\b/g, "are not").replace(/\bwe're\b/g, "we are")
+        .replace(/\bit's\b/g, "it is")
+        .replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
     }
 
     function checkBuilder() {
       const dayObj = DATA.days.find(d => d.day === viewingDayNum) || DATA.days[0];
-      const item = dayObj.builders[builderIdx % dayObj.builders.length];
+      const total = dayObj.builders.length;
+      const item = dayObj.builders[builderIdx % total];
       const user = builderPicked.map(i => builderShuffled[i].text).join(" ");
       const fb = document.getElementById("builderFb");
       if (!user) { fb.className = "fb-box err"; fb.textContent = "Сначала нажми на слова выше!"; return; }
@@ -1576,11 +2000,21 @@
         addXP(15);
         sfx("ok");
         speak(item.answer, 0.94);
+        const allDone = builderDoneSet.size >= total;
         fb.className = "fb-box ok";
-        fb.innerHTML = `✅ <strong>Идеально! (+15 XP)</strong> ${esc(item.answer)} <button class="btn btn-sm" style="margin-left:8px;" onclick="builderIdx++; initBuilderItem(); renderActiveStage();">Дальше →</button>`;
-        const canUnlock = drillQueue.length === 0 && builderDoneSet.size >= Math.min(2, dayObj.builders.length);
-        if (canUnlock) {
-          setTimeout(() => { builderIdx++; initBuilderItem(); renderActiveStage(); }, 1300);
+        fb.innerHTML = allDone
+          ? `🎉 <strong>Идеально! Все ${total} пазлов собраны! (+15 XP)</strong> <button class="btn btn-primary btn-sm" style="margin-left:8px;" onclick="setTrainerMode('match')">🔗 Перейти к «Найди пары» →</button>`
+          : `✅ <strong>Идеально! (+15 XP)</strong> ${esc(item.answer)} <button class="btn btn-sm" style="margin-left:8px;" onclick="goNextBuilder()">Следующий пазл →</button>`;
+        if (builderAutoTimer) clearTimeout(builderAutoTimer);
+        if (allDone) {
+          sfx("win");
+          launchConfetti();
+          builderAutoTimer = setTimeout(() => { builderAutoTimer = null; if (trainerSubMode === "builder") renderActiveStage(); }, 1200);
+        } else {
+          builderAutoTimer = setTimeout(() => {
+            builderAutoTimer = null;
+            if (trainerSubMode === "builder") goNextBuilder(dayObj);
+          }, 1250);
         }
       } else {
         sfx("err");

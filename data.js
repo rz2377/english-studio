@@ -93,7 +93,13 @@ window.COURSE_DATA = {
         { id: "b1_1", ru: "Вчера я был на работе.", answer: "Yesterday I was at work", chunks: ["Yesterday", "I", "was", "at work"] },
         { id: "b1_2", ru: "Я не устал вчера.", answer: "I wasn't tired yesterday", chunks: ["I", "wasn't", "tired", "yesterday"] },
         { id: "b1_3", ru: "Сегодня мы готовы к поездке.", answer: "Today we are ready for the trip", chunks: ["Today", "we", "are", "ready", "for the trip"] },
-        { id: "b1_4", ru: "Ты был дома вчера?", answer: "Were you at home yesterday", chunks: ["Were", "you", "at home", "yesterday"] }
+        { id: "b1_4", ru: "Ты был дома вчера?", answer: "Were you at home yesterday", chunks: ["Were", "you", "at home", "yesterday"] },
+        { id: "b1_5", ru: "Сегодня я дома.", answer: "Today I am at home", chunks: ["Today", "I", "am", "at home"] },
+        { id: "b1_6", ru: "Отель был тихим и чистым.", answer: "The hotel was quiet and clean", chunks: ["The hotel", "was", "quiet", "and clean"] },
+        { id: "b1_7", ru: "Номера не были дорогими.", answer: "The rooms weren't expensive", chunks: ["The rooms", "weren't", "expensive"] },
+        { id: "b1_8", ru: "Давление масла было нормальным.", answer: "The oil pressure was normal", chunks: ["The oil pressure", "was", "normal"] },
+        { id: "b1_9", ru: "Ты был занят вчера?", answer: "Were you busy yesterday", chunks: ["Were", "you", "busy", "yesterday"] },
+        { id: "b1_10", ru: "Моя работа очень интересная.", answer: "My job is very interesting", chunks: ["My job", "is", "very", "interesting"] }
       ],
       cards: [
         { id: "w1d1_c1", ru: "Вчера я был на работе.", en: "Yesterday I was at work.", note: "Состояние/где в прошлом: I was + at work" },
@@ -194,7 +200,13 @@ window.COURSE_DATA = {
         { id: "b2_1", ru: "Я посмотрел отличный фильм вчера вечером.", answer: "I watched a great movie last night", chunks: ["I", "watched", "a great movie", "last night"] },
         { id: "b2_2", ru: "Датчик не работал вчера.", answer: "The sensor didn't work yesterday", chunks: ["The sensor", "didn't", "work", "yesterday"] },
         { id: "b2_3", ru: "Тебе понравился фильм?", answer: "Did you like the movie", chunks: ["Did", "you", "like", "the movie"] },
-        { id: "b2_4", ru: "Мы заменили фильтр на прошлой неделе.", answer: "We replaced the filter last week", chunks: ["We", "replaced", "the filter", "last week"] }
+        { id: "b2_4", ru: "Мы заменили фильтр на прошлой неделе.", answer: "We replaced the filter last week", chunks: ["We", "replaced", "the filter", "last week"] },
+        { id: "b2_5", ru: "Мне не понравился этот отель.", answer: "I didn't like this hotel", chunks: ["I", "didn't", "like", "this hotel"] },
+        { id: "b2_6", ru: "Ты проверил давление масла?", answer: "Did you check the oil pressure", chunks: ["Did", "you", "check", "the oil pressure"] },
+        { id: "b2_7", ru: "Двигатель остановился вчера.", answer: "The engine stopped yesterday", chunks: ["The engine", "stopped", "yesterday"] },
+        { id: "b2_8", ru: "Двигатель не остановился.", answer: "The engine didn't stop", chunks: ["The engine", "didn't", "stop"] },
+        { id: "b2_9", ru: "Вчера вечером я остался дома.", answer: "Last night I stayed at home", chunks: ["Last night", "I", "stayed", "at home"] },
+        { id: "b2_10", ru: "Я проверил пять новых слов.", answer: "I checked five new words", chunks: ["I", "checked", "five", "new words"] }
       ],
       cards: [
         { id: "w1d2_c1", ru: "Я посмотрел отличный фильм вчера вечером.", en: "I watched a great movie last night.", note: "last night = вчера вечером" },
@@ -296,7 +308,13 @@ window.COURSE_DATA = {
         { id: "b3_1", ru: "Я обычно пью кофе утром.", answer: "I usually drink coffee in the morning", chunks: ["I", "usually", "drink", "coffee", "in the morning"] },
         { id: "b3_2", ru: "Сегодня я пью чай.", answer: "Today I am drinking tea", chunks: ["Today", "I", "am", "drinking", "tea"] },
         { id: "b3_3", ru: "Он проверяет давление масла каждое утро.", answer: "He checks the oil pressure every morning", chunks: ["He", "checks", "the oil pressure", "every morning"] },
-        { id: "b3_4", ru: "Прямо сейчас мы ждём запчасть.", answer: "Right now we are waiting for a spare part", chunks: ["Right now", "we", "are", "waiting for", "a spare part"] }
+        { id: "b3_4", ru: "Прямо сейчас мы ждём запчасть.", answer: "Right now we are waiting for a spare part", chunks: ["Right now", "we", "are", "waiting for", "a spare part"] },
+        { id: "b3_5", ru: "Двигатель обычно работает плавно.", answer: "The engine usually runs smoothly", chunks: ["The engine", "usually", "runs", "smoothly"] },
+        { id: "b3_6", ru: "Прямо сейчас я проверяю журнал ошибок.", answer: "Right now I am checking the error log", chunks: ["Right now", "I", "am", "checking", "the error log"] },
+        { id: "b3_7", ru: "Обычно я не работаю дома.", answer: "Usually I don't work at home", chunks: ["Usually", "I", "don't", "work", "at home"] },
+        { id: "b3_8", ru: "Двигатель сейчас работает?", answer: "Is the engine running now", chunks: ["Is", "the engine", "running", "now"] },
+        { id: "b3_9", ru: "Мой коллега проверяет датчик сейчас.", answer: "My colleague is testing the sensor now", chunks: ["My colleague", "is", "testing", "the sensor", "now"] },
+        { id: "b3_10", ru: "Он обычно не пьёт чай вечером.", answer: "He doesn't usually drink tea in the evening", chunks: ["He", "doesn't", "usually", "drink tea", "in the evening"] }
       ],
       cards: [
         { id: "w1d3_c1", ru: "Я обычно пью кофе утром, но сегодня пью чай.", en: "I usually drink coffee in the morning, but today I am drinking tea.", note: "usually → drink; today → am drinking" },
@@ -402,7 +420,13 @@ window.COURSE_DATA = {
         { id: "b4_1", ru: "Вчера я купил билет на самолёт.", answer: "Yesterday I bought a plane ticket", chunks: ["Yesterday", "I", "bought", "a plane ticket"] },
         { id: "b4_2", ru: "Он взял такси до отеля.", answer: "He took a taxi to the hotel", chunks: ["He", "took", "a taxi", "to the hotel"] },
         { id: "b4_3", ru: "Мы быстро нашли проблему.", answer: "We found the problem quickly", chunks: ["We", "found", "the problem", "quickly"] },
-        { id: "b4_4", ru: "Вчера я не пошёл на работу.", answer: "Yesterday I didn't go to work", chunks: ["Yesterday", "I", "didn't", "go", "to work"] }
+        { id: "b4_4", ru: "Вчера я не пошёл на работу.", answer: "Yesterday I didn't go to work", chunks: ["Yesterday", "I", "didn't", "go", "to work"] },
+        { id: "b4_5", ru: "Мы видели красивое озеро.", answer: "We saw a beautiful lake", chunks: ["We", "saw", "a beautiful", "lake"] },
+        { id: "b4_6", ru: "Я написал короткий отчёт вчера.", answer: "I wrote a short report yesterday", chunks: ["I", "wrote", "a short report", "yesterday"] },
+        { id: "b4_7", ru: "Мы поужинали в небольшом кафе.", answer: "We had dinner at a small cafe", chunks: ["We", "had dinner", "at a small", "cafe"] },
+        { id: "b4_8", ru: "На прошлых выходных мы поехали в горы.", answer: "Last weekend we went to the mountains", chunks: ["Last weekend", "we", "went", "to the mountains"] },
+        { id: "b4_9", ru: "Ты купил кофе утром?", answer: "Did you buy coffee in the morning", chunks: ["Did", "you", "buy", "coffee", "in the morning"] },
+        { id: "b4_10", ru: "Мы выпили горячий чай и съели суп.", answer: "We drank hot tea and ate soup", chunks: ["We", "drank", "hot tea", "and ate", "soup"] }
       ],
       cards: [
         { id: "w1d4_c1", ru: "Вчера я купил билет на самолёт.", en: "Yesterday I bought a plane ticket.", note: "buy → bought" },
@@ -509,7 +533,13 @@ window.COURSE_DATA = {
         { id: "b5_1", ru: "В пятницу я был в командировке.", answer: "On Friday I was on a business trip", chunks: ["On Friday", "I", "was", "on a business trip"] },
         { id: "b5_2", ru: "Мой рейс вылетел в 7 утра.", answer: "My flight left at 7 a.m.", chunks: ["My flight", "left", "at 7 a.m."] },
         { id: "b5_3", ru: "Утром я был в аэропорту.", answer: "In the morning I was at the airport", chunks: ["In the morning", "I", "was", "at the airport"] },
-        { id: "b5_4", ru: "У меня есть бронь в отеле.", answer: "I have a reservation at the hotel", chunks: ["I", "have", "a reservation", "at the hotel"] }
+        { id: "b5_4", ru: "У меня есть бронь в отеле.", answer: "I have a reservation at the hotel", chunks: ["I", "have", "a reservation", "at the hotel"] },
+        { id: "b5_5", ru: "В понедельник я обычно на работе.", answer: "On Monday I am usually at work", chunks: ["On Monday", "I", "am usually", "at work"] },
+        { id: "b5_6", ru: "Я добрался до отеля вечером.", answer: "I got to the hotel in the evening", chunks: ["I", "got", "to the hotel", "in the evening"] },
+        { id: "b5_7", ru: "Мы встретились в аэропорту.", answer: "We met at the airport", chunks: ["We", "met", "at", "the airport"] },
+        { id: "b5_8", ru: "Вчера вечером я был дома.", answer: "Yesterday evening I was at home", chunks: ["Yesterday evening", "I", "was", "at home"] },
+        { id: "b5_9", ru: "Я приехал на работу в 8 утра.", answer: "I arrived at work at 8 a.m.", chunks: ["I", "arrived", "at work", "at 8 a.m."] },
+        { id: "b5_10", ru: "В пятницу я лечу домой.", answer: "On Friday I am flying home", chunks: ["On Friday", "I", "am flying", "home"] }
       ],
       cards: [
         { id: "w1d5_c1", ru: "В пятницу я был в командировке.", en: "On Friday I was on a business trip.", note: "on Friday; on a business trip" },
@@ -603,7 +633,13 @@ window.COURSE_DATA = {
         { id: "b6_1", ru: "Что ты делаешь прямо сейчас?", answer: "What are you doing right now", chunks: ["What", "are", "you", "doing", "right now"] },
         { id: "b6_2", ru: "Когда ты приехал в Алматы?", answer: "When did you arrive in Almaty", chunks: ["When", "did", "you", "arrive", "in Almaty"] },
         { id: "b6_3", ru: "Сколько стоит этот кофе?", answer: "How much does this coffee cost", chunks: ["How much", "does", "this coffee", "cost"] },
-        { id: "b6_4", ru: "Ты был дома вчера вечером?", answer: "Were you at home last night", chunks: ["Were", "you", "at home", "last night"] }
+        { id: "b6_4", ru: "Ты был дома вчера вечером?", answer: "Were you at home last night", chunks: ["Were", "you", "at home", "last night"] },
+        { id: "b6_5", ru: "Где ты живёшь?", answer: "Where do you live", chunks: ["Where", "do", "you", "live"] },
+        { id: "b6_6", ru: "Ты говоришь по-английски?", answer: "Do you speak English", chunks: ["Do", "you", "speak", "English"] },
+        { id: "b6_7", ru: "Эта квартира рядом с метро?", answer: "Is this apartment near the subway", chunks: ["Is", "this apartment", "near", "the subway"] },
+        { id: "b6_8", ru: "Сколько стоит эта квартира в месяц?", answer: "How much does this apartment cost per month", chunks: ["How much", "does", "this apartment", "cost", "per month"] },
+        { id: "b6_9", ru: "Почему ты не пошёл на работу?", answer: "Why didn't you go to work", chunks: ["Why", "didn't", "you", "go", "to work"] },
+        { id: "b6_10", ru: "Ты проверил почту сегодня утром?", answer: "Did you check your email this morning", chunks: ["Did", "you", "check", "your email", "this morning"] }
       ],
       cards: [
         { id: "w1d6_c1", ru: "Ты говоришь по-английски?", en: "Do you speak English?", note: "Do + you + V1" },
@@ -692,7 +728,13 @@ window.COURSE_DATA = {
         { id: "b7_1", ru: "Вчера я купил кофе в аэропорту.", answer: "Yesterday I bought coffee at the airport", chunks: ["Yesterday", "I", "bought", "coffee", "at the airport"] },
         { id: "b7_2", ru: "Я обычно смотрю фильмы дома.", answer: "I usually watch movies at home", chunks: ["I", "usually", "watch", "movies", "at home"] },
         { id: "b7_3", ru: "Прямо сейчас мы ждём поезд.", answer: "Right now we are waiting for the train", chunks: ["Right now", "we", "are", "waiting for", "the train"] },
-        { id: "b7_4", ru: "Вчера двигатель остановился, но мы нашли проблему.", answer: "Yesterday the engine stopped but we found the problem", chunks: ["Yesterday", "the engine", "stopped", "but", "we found", "the problem"] }
+        { id: "b7_4", ru: "Вчера двигатель остановился, но мы нашли проблему.", answer: "Yesterday the engine stopped but we found the problem", chunks: ["Yesterday", "the engine", "stopped", "but", "we found", "the problem"] },
+        { id: "b7_5", ru: "Эта деталь есть на складе?", answer: "Is this part in stock", chunks: ["Is", "this part", "in stock"] },
+        { id: "b7_6", ru: "Где ты был вчера вечером?", answer: "Where were you last night", chunks: ["Where", "were", "you", "last night"] },
+        { id: "b7_7", ru: "Он проверяет почту каждое утро.", answer: "He checks his email every morning", chunks: ["He", "checks", "his email", "every morning"] },
+        { id: "b7_8", ru: "Отель не был дорогим.", answer: "The hotel wasn't expensive", chunks: ["The hotel", "wasn't", "expensive"] },
+        { id: "b7_9", ru: "Я учу английский шаг за шагом.", answer: "I am learning English step by step", chunks: ["I", "am learning", "English", "step by step"] },
+        { id: "b7_10", ru: "Вчера я не поехал в офис.", answer: "Yesterday I didn't go to the office", chunks: ["Yesterday", "I", "didn't", "go", "to the office"] }
       ],
       cards: [
         { id: "w1d7_c1", ru: "Эта деталь есть на складе?", en: "Is this part in stock?", note: "in stock = в наличии / на складе" },
