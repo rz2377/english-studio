@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,60 +7,56 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="English Studio" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#070b14" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <title>English Studio — Занятие шаг за шагом (A1 → B1)</title>
+  <title>English Studio — Неделя 1 (Пошагово: 1 день = 1 урок)</title>
   <style>
     :root {
       --bg: #070b14;
       --bg-mesh: radial-gradient(900px 520px at 12% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
                  radial-gradient(760px 480px at 92% 0%, rgba(99, 102, 241, 0.16), transparent 58%),
                  radial-gradient(640px 440px at 50% 100%, rgba(16, 185, 129, 0.08), transparent 60%);
-      --bg-card: rgba(17, 24, 39, 0.84);
-      --bg-elevated: rgba(24, 34, 54, 0.92);
+      --bg-card: rgba(17, 24, 39, 0.86);
+      --bg-elevated: rgba(24, 34, 54, 0.94);
       --bg-soft: rgba(30, 41, 59, 0.88);
       --bg-input: #0b1120;
       --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.38);
+      --border-strong: rgba(56, 189, 248, 0.4);
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-indigo: #6366f1;
       --accent-grad: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
       --accent-2: #10b981;
       --accent-2-grad: linear-gradient(135deg, #10b981 0%, #059669 100%);
       --warn: #f59e0b;
       --danger: #ef4444;
       --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
-      --shadow-glow: 0 10px 28px -8px rgba(56, 189, 248, 0.38);
+      --shadow-glow: 0 10px 26px -8px rgba(56, 189, 248, 0.36);
       --radius: 20px;
-      --radius-sm: 13px;
     }
 
     html[data-theme="light"] {
       --bg: #f3f6fb;
       --bg-mesh: radial-gradient(880px 460px at 10% -8%, rgba(56, 189, 248, 0.16), transparent 60%),
-                 radial-gradient(760px 440px at 95% -5%, rgba(99, 102, 241, 0.13), transparent 58%),
-                 radial-gradient(640px 420px at 50% 100%, rgba(16, 185, 129, 0.08), transparent 60%);
-      --bg-card: rgba(255, 255, 255, 0.94);
+                 radial-gradient(760px 440px at 95% -5%, rgba(99, 102, 241, 0.13), transparent 58%);
+      --bg-card: rgba(255, 255, 255, 0.95);
       --bg-elevated: #ffffff;
       --bg-soft: #eef2f8;
       --bg-input: #f8fafc;
       --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(37, 99, 235, 0.35);
+      --border-strong: rgba(37, 99, 235, 0.36);
       --text: #0f172a;
       --text-muted: #52627a;
       --accent: #0284c7;
-      --accent-indigo: #4f46e5;
       --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%);
       --accent-2: #059669;
       --accent-2-grad: linear-gradient(135deg, #10b981 0%, #059669 100%);
       --warn: #d97706;
       --danger: #dc2626;
       --shadow-card: 0 12px 30px -14px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.05);
-      --shadow-glow: 0 10px 24px -8px rgba(79, 70, 229, 0.32);
+      --shadow-glow: 0 10px 24px -8px rgba(79, 70, 229, 0.3);
     }
 
     * { box-sizing: border-box; }
@@ -85,11 +81,7 @@
       margin: 0 0.04em;
       pointer-events: none;
       user-select: none;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
-    }
-    .sticker-lg img.apple-emoji, .sticker-lg {
-      font-size: 2.35rem;
-      line-height: 1;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
     }
 
     @keyframes fadeSlideUp {
@@ -98,18 +90,18 @@
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 20px 18px 72px;
+      padding: 18px 18px 72px;
     }
 
-    /* Top Navigation Bar */
+    /* Header */
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       padding: 14px 18px;
       background: var(--bg-card);
       backdrop-filter: blur(18px);
@@ -117,893 +109,357 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       box-shadow: var(--shadow-card);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+      width: 44px; height: 44px; border-radius: 13px;
       background: var(--accent-grad);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      box-shadow: var(--shadow-glow);
-      position: relative;
-      flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; font-weight: 900; box-shadow: var(--shadow-glow);
+      position: relative; flex-shrink: 0;
     }
-    .brand-logo span { font-size: 1.15rem; line-height: 1; }
-    .brand-logo small { font-size: 0.48rem; letter-spacing: 0.12em; opacity: 0.9; margin-top: 1px; }
+    .brand-logo span { font-size: 1.12rem; line-height: 1; }
+    .brand-logo small { font-size: 0.46rem; letter-spacing: 0.12em; opacity: 0.9; margin-top: 1px; }
     .brand-logo::after {
-      content: "";
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.35);
+      content: ""; position: absolute; top: 5px; right: 5px; width: 8px; height: 8px;
+      border-radius: 50%; background: #34d399;
     }
-
     .brand-text h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      margin: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      margin-top: 2px;
-    }
+    .subtitle { color: var(--text-muted); font-size: 0.83rem; margin-top: 2px; }
 
     .badge {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
+      font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      letter-spacing: 0.01em;
     }
+    .badge-ok { background: rgba(16, 185, 129, 0.14); color: var(--accent-2); border-color: rgba(16, 185, 129, 0.32); }
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); border-color: rgba(245, 158, 11, 0.34); }
+    .badge-lock { background: rgba(148, 163, 184, 0.14); color: var(--text-muted); border-color: var(--border); }
 
-    .badge-ok {
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--accent-2);
-      border-color: rgba(16, 185, 129, 0.32);
-    }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 
-    .badge-warn {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--warn);
-      border-color: rgba(245, 158, 11, 0.34);
-    }
-
-    .audio-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.84rem;
-    }
-
-    /* Hero Progress Dashboard */
-    .hero-dash {
+    /* Week 1 Day Map (Strict 1-Day Lock) */
+    .week-map-card {
       background: var(--bg-card);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 18px 20px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-card);
       position: relative;
       overflow: hidden;
     }
-    .hero-dash::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
+    .week-map-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
       background: var(--accent-grad);
     }
-
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
+    .week-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
       margin-bottom: 14px;
     }
+    .week-top h2 { margin: 0; font-size: 1.1rem; font-weight: 800; }
 
-    .hero-greeting {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .hero-greeting h2 {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-    }
-    .hero-greeting p {
-      margin: 2px 0 0;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .kpi-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .kpi-pill {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 7px 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-    .kpi-pill strong { font-weight: 800; color: var(--text); }
-
-    .progress-track-wrap {
-      margin-bottom: 14px;
-    }
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-    .progress-track {
-      height: 9px;
-      background: var(--bg-soft);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #38bdf8, #6366f1, #10b981);
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Guided Stepper */
-    .stepper {
+    .days-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 8px;
     }
 
-    .step-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: left;
-      transition: all 0.18s ease;
+    .day-node {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 10px 6px; border-radius: 15px; border: 1.5px solid var(--border);
+      background: var(--bg-soft); color: var(--text-muted);
+      cursor: pointer; font-family: inherit; transition: all 0.16s ease;
+      text-align: center; gap: 3px;
     }
+    .day-node .d-ico { font-size: 1.25rem; line-height: 1; }
+    .day-node .d-lbl { font-size: 0.78rem; font-weight: 800; }
+    .day-node .d-sub { font-size: 0.68rem; opacity: 0.8; }
 
-    .step-pill:hover {
-      border-color: var(--accent);
-      color: var(--text);
-      transform: translateY(-1px);
-    }
-    .step-pill.active {
-      background: var(--accent-grad);
-      color: #ffffff;
-      border-color: transparent;
+    .day-node.current {
+      background: var(--accent-grad); color: #fff; border-color: transparent;
       box-shadow: var(--shadow-glow);
     }
-    .step-pill.done:not(.active) {
+    .day-node.done {
       border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
       color: var(--accent-2);
-      background: rgba(16, 185, 129, 0.1);
+    }
+    .day-node.done.viewing {
+      box-shadow: 0 0 0 2px var(--accent-2);
+    }
+    .day-node.locked {
+      opacity: 0.52;
+      cursor: not-allowed;
     }
 
-    .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.76rem;
-      font-weight: 800;
-      background: rgba(148, 163, 184, 0.18);
-      flex-shrink: 0;
+    /* Stage Gate Bar (4 Stages Inside Current Day) */
+    .stage-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
     }
-    .step-pill.active .step-num { background: rgba(255, 255, 255, 0.24); color: #fff; }
-    .step-pill.done:not(.active) .step-num { background: rgba(16, 185, 129, 0.2); color: var(--accent-2); }
+    .stage-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 13px; border: 1.5px solid var(--border);
+      background: var(--bg-soft); color: var(--text-muted);
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: all 0.15s;
+    }
+    .stage-btn.active { background: var(--accent-grad); color: #fff; border-color: transparent; box-shadow: var(--shadow-glow); }
+    .stage-btn.done:not(.active) { border-color: rgba(16, 185, 129, 0.45); color: var(--accent-2); background: rgba(16, 185, 129, 0.1); }
+    .stage-btn.locked { opacity: 0.45; cursor: not-allowed; }
 
-    .step-guide {
-      background: var(--bg-card);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-left: 4px solid var(--accent-2);
-      border-radius: 16px;
-      padding: 13px 16px;
+    /* Done-for-Today Lock Banner */
+    .lock-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      border-radius: 20px;
+      padding: 20px 22px;
       margin-bottom: 16px;
-      font-size: 0.92rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      box-shadow: var(--shadow-card);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      animation: fadeSlideUp 0.25s ease;
     }
+    .lock-banner h3 { margin: 0 0 4px; font-size: 1.15rem; }
+    .countdown-pill {
+      background: var(--bg-elevated); border: 1.5px solid var(--border-strong);
+      border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 195px;
+    }
+    .countdown-pill strong { display: block; font-size: 1.25rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .countdown-pill small { color: var(--text-muted); font-size: 0.78rem; }
 
-    .panel { display: none; }
-    .panel.active { display: block; animation: fadeSlideUp 0.24s ease; }
-
-    /* Premium Cards */
+    /* Cards & Controls */
     .card {
       background: var(--bg-card);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-card);
+      animation: fadeSlideUp 0.2s ease;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.22rem; font-weight: 800; letter-spacing: -0.015em; }
+    .card h3 { margin: 0 0 10px; font-size: 1.03rem; font-weight: 700; }
+
+    select, input[type="text"], input[type="password"] {
+      background: var(--bg-input); color: var(--text);
+      border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; font-size: 0.95rem; font-family: inherit; outline: none;
+    }
+    select:focus, input[type="text"]:focus, input[type="password"]:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
-    .card h2 {
-      margin: 0 0 14px;
-      font-size: 1.24rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .card h3 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    /* Form Controls */
-    select, input[type="text"], input[type="password"], textarea {
-      background: var(--bg-input);
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.16s, box-shadow 0.16s;
-    }
-
-    select:focus, input[type="text"]:focus, input[type="password"]:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-    }
-
-    /* Tactile Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 16px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.9rem;
-      font-family: inherit;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text);
+      font-weight: 700; font-size: 0.9rem; font-family: inherit;
+      cursor: pointer; text-decoration: none; transition: all 0.14s ease;
     }
-
     .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
     .btn:active { transform: translateY(1px); }
-
-    .btn-primary {
-      background: var(--accent-grad);
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 4px 0 rgba(30, 58, 138, 0.45), var(--shadow-glow);
-    }
-    .btn-primary:hover { filter: brightness(1.06); }
-
-    .btn-success {
-      background: var(--accent-2-grad);
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 4px 0 rgba(6, 78, 59, 0.45), 0 8px 22px -8px rgba(16, 185, 129, 0.45);
-    }
-    .btn-success:hover { filter: brightness(1.06); }
-
-    .btn-warn {
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--warn);
-      border-color: rgba(245, 158, 11, 0.38);
-    }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: var(--danger);
-      border-color: rgba(239, 68, 68, 0.38);
-    }
-
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--accent-grad); color: #fff; border: none; box-shadow: 0 4px 0 rgba(30, 58, 138, 0.42), var(--shadow-glow); }
+    .btn-success { background: var(--accent-2-grad); color: #fff; border: none; box-shadow: 0 4px 0 rgba(6, 78, 59, 0.42), 0 8px 22px -8px rgba(16, 185, 129, 0.45); }
+    .btn-warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); border-color: rgba(245, 158, 11, 0.38); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: var(--danger); border-color: rgba(239, 68, 68, 0.38); }
     .btn-lg { padding: 13px 22px; font-size: 0.98rem; border-radius: 14px; }
     .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 10px; box-shadow: none; }
 
-    .lesson-switcher {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
     .rule-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 15px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 15px;
+      padding: 15px 17px; margin-bottom: 14px;
     }
-
-    .rule-box h3 {
-      margin: 0 0 8px;
-      font-size: 1.03rem;
-      color: var(--accent);
-    }
+    .rule-box h3 { margin: 0 0 8px; color: var(--accent); }
 
     .example-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 13px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      margin-top: 9px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 13px; border-radius: 12px;
+      background: var(--bg-elevated); border: 1px solid var(--border); margin-top: 8px;
     }
-
-    .example-en { font-weight: 700; color: var(--text); font-size: 0.98rem; }
+    .example-en { font-weight: 700; font-size: 0.98rem; }
     .example-ru { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; }
 
-    .vocab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 10px;
-    }
-
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
     .vocab-item {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      transition: border-color 0.15s;
-    }
-    .vocab-item:hover { border-color: var(--border-strong); }
-
-    .hw-item {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 16px;
-      margin-bottom: 12px;
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
 
-    .hw-prompt {
-      font-weight: 700;
-      margin-bottom: 10px;
-      font-size: 1.01rem;
+    /* Stage Boxes (Drill, Builder, Flashcards) */
+    .stage-box {
+      text-align: center; padding: 28px 20px;
+      background: var(--bg-elevated); border: 1.5px solid var(--border);
+      border-radius: 20px; margin-bottom: 16px; position: relative; overflow: hidden;
     }
+    .stage-box::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent-grad); }
 
-    .hw-input-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .big-prompt { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .big-answer { font-size: 1.4rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
 
-    .hw-input-row input {
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .hw-hint, .hw-check {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      padding: 10px 13px;
-      border-radius: 11px;
-      display: none;
-    }
-
-    .hw-hint { background: rgba(245, 158, 11, 0.12); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.3); }
-    .hw-check.ok { display: block; background: rgba(16, 185, 129, 0.14); color: var(--accent-2); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .hw-check.review { display: block; background: rgba(56, 189, 248, 0.13); color: var(--text); border: 1px solid rgba(56, 189, 248, 0.35); }
-
-    .actions-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-      align-items: center;
-    }
-
-    .next-step-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--accent-2-grad);
-      color: #ffffff;
-      font-weight: 700;
-      padding: 13px 18px;
-      border-radius: 14px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(14px);
-      transition: all 0.22s ease;
-      z-index: 1200;
-      max-width: 400px;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    /* Flashcard Stage */
-    .fc-stage {
-      text-align: center;
-      padding: 34px 22px;
-      background: var(--bg-elevated);
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      margin-bottom: 16px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-    }
-    .fc-stage::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--accent-grad);
-    }
-
-    .fc-front {
-      font-size: 1.48rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
-      color: var(--text);
-    }
-    .fc-back {
-      margin-top: 22px;
-      padding-top: 20px;
-      border-top: 1px dashed var(--border);
-      display: none;
-    }
-    .fc-back.visible { display: block; animation: fadeSlideUp 0.22s ease; }
-    .fc-en {
-      font-size: 1.46rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 8px;
-      letter-spacing: -0.015em;
-    }
-    .fc-note { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px; }
-
-    .rate-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .rate-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 12px 10px;
-      border-radius: 14px;
-      cursor: pointer;
-      border: 1.5px solid var(--border);
-      font-family: inherit;
-      transition: transform 0.14s, filter 0.14s;
-    }
-    .rate-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
-    .rate-btn:active { transform: translateY(1px); }
-    .rate-btn strong { font-size: 0.94rem; }
-    .rate-btn small { font-size: 0.76rem; opacity: 0.88; margin-top: 3px; }
-
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .stat-pill {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 0.87rem;
-      font-weight: 600;
-    }
-
-    /* Reader */
-    .reader-sentence {
-      padding: 14px 16px;
-      border-radius: 15px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-      transition: border-color 0.15s;
-    }
-    .reader-sentence:hover { border-color: var(--border-strong); }
-    .reader-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .reader-en {
-      font-size: 1.12rem;
-      line-height: 1.82;
-      font-weight: 500;
-    }
-    .word-token {
-      cursor: pointer;
-      padding: 2px 4px;
-      border-radius: 7px;
-      transition: background 0.12s, color 0.12s;
-    }
-    .word-token:hover {
-      background: rgba(56, 189, 248, 0.24);
-      color: var(--accent);
-    }
-    .word-token.has-def {
-      border-bottom: 2px dotted rgba(56, 189, 248, 0.55);
-    }
-    .reader-ru {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      color: var(--accent);
-      font-size: 0.96rem;
-      display: none;
-    }
-    .reader-ru.visible { display: block; animation: fadeSlideUp 0.18s ease; }
-
-    .word-inspector {
-      position: sticky;
-      top: 12px;
-      background: var(--bg-elevated);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1.5px solid var(--accent);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      z-index: 20;
-      box-shadow: var(--shadow-card);
-    }
-
-    .roadmap-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 15px;
-      border-radius: 14px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 9px;
-    }
-
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 12px;
-    }
-
-    .link-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .feedback-banner {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.38);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-
-    .info-box {
-      background: rgba(56, 189, 248, 0.09);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 14px;
-      padding: 13px 16px;
-      margin-bottom: 16px;
-      font-size: 0.91rem;
-    }
-
-    .muted { color: var(--text-muted); }
-
-    /* Rapid Drills & Sentence Builder */
-    .drill-box {
-      background: var(--bg-elevated);
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 20px;
-      text-align: center;
-      box-shadow: var(--shadow-card);
-    }
-    .drill-ru { font-size: 1.06rem; color: var(--text-muted); margin-bottom: 8px; }
-    .drill-en { font-size: 1.4rem; font-weight: 800; color: var(--text); margin-bottom: 20px; letter-spacing: -0.015em; }
     .drill-options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-      max-width: 640px;
-      margin: 0 auto 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; max-width: 620px; margin: 0 auto 12px;
     }
     .drill-opt {
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      border-bottom-width: 3px;
-      background: var(--bg-soft);
-      color: var(--text);
-      font-size: 1.04rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.14s;
+      padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--border); border-bottom-width: 3px;
+      background: var(--bg-soft); color: var(--text); font-size: 1.02rem; font-weight: 700; cursor: pointer;
     }
     .drill-opt:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .drill-opt:active { transform: translateY(1px); }
     .drill-opt.correct { background: rgba(16, 185, 129, 0.22); border-color: var(--accent-2); color: var(--accent-2); }
     .drill-opt.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: var(--danger); }
 
-    .drill-feedback {
-      margin-top: 14px;
-      padding: 13px 15px;
-      border-radius: 13px;
-      font-size: 0.94rem;
-      display: none;
-      text-align: left;
+    .fb-box {
+      margin-top: 12px; padding: 12px 15px; border-radius: 13px; font-size: 0.94rem;
+      display: none; text-align: left;
     }
-    .drill-feedback.ok { display: block; animation: fadeSlideUp 0.18s ease; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); }
-    .drill-feedback.err { display: block; animation: fadeSlideUp 0.18s ease; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .fb-box.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .fb-box.err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); }
 
     .builder-answer {
-      min-height: 62px;
-      padding: 12px;
-      border-radius: 15px;
-      border: 2px dashed var(--border-strong);
-      background: var(--bg-input);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
+      min-height: 60px; padding: 12px; border-radius: 15px; border: 2px dashed var(--border-strong);
+      background: var(--bg-input); display: flex; flex-wrap: wrap; gap: 8px;
+      align-items: center; justify-content: center; margin-bottom: 14px;
     }
-    .builder-bank {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
+    .builder-bank { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin-bottom: 14px; }
     .tile-btn {
-      padding: 11px 16px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border-strong);
-      border-bottom-width: 3px;
-      background: var(--bg-soft);
-      color: var(--text);
-      font-size: 0.99rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s, opacity 0.12s;
+      padding: 10px 15px; border-radius: 12px; border: 1.5px solid var(--border-strong); border-bottom-width: 3px;
+      background: var(--bg-soft); color: var(--text); font-size: 0.98rem; font-weight: 700; cursor: pointer;
     }
-    .tile-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .tile-btn:active { transform: translateY(1px); }
-    .tile-btn.picked { background: var(--accent-grad); color: #ffffff; border-color: transparent; box-shadow: var(--shadow-glow); }
+    .tile-btn.picked { background: var(--accent-grad); color: #fff; border-color: transparent; }
     .tile-btn.used { opacity: 0.22; pointer-events: none; }
 
-    /* Modals */
+    .rate-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 9px; max-width: 740px; margin: 14px auto 0;
+    }
+    .rate-btn {
+      display: flex; flex-direction: column; align-items: center; padding: 11px 10px;
+      border-radius: 13px; cursor: pointer; border: 1.5px solid var(--border); font-family: inherit;
+    }
+    .rate-btn strong { font-size: 0.92rem; }
+    .rate-btn small { font-size: 0.74rem; opacity: 0.86; margin-top: 2px; }
+
+    /* Reader */
+    .reader-sentence {
+      padding: 13px 15px; border-radius: 14px; background: var(--bg-soft);
+      border: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .reader-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .reader-en { font-size: 1.1rem; line-height: 1.8; font-weight: 500; }
+    .word-token { cursor: pointer; padding: 2px 4px; border-radius: 6px; }
+    .word-token:hover { background: rgba(56, 189, 248, 0.24); color: var(--accent); }
+    .word-token.has-def { border-bottom: 2px dotted rgba(56, 189, 248, 0.55); }
+    .reader-ru { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); color: var(--accent); font-size: 0.95rem; display: none; }
+    .reader-ru.visible { display: block; }
+
+    .word-inspector {
+      position: sticky; top: 10px; background: var(--bg-elevated);
+      border: 1.5px solid var(--accent); border-radius: 15px; padding: 12px 15px;
+      margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; z-index: 20; box-shadow: var(--shadow-card);
+    }
+
+    /* Homework */
+    .hw-item {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 10px;
+    }
+    .hw-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .hw-row input { flex: 1; min-width: 220px; }
+
+    .next-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border);
+    }
+
+    /* Modals & Toast */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      max-width: 780px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      animation: fadeSlideUp 0.2s ease;
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      border-radius: 22px; max-width: 720px; width: 100%; max-height: 86vh;
+      overflow-y: auto; padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
     .cheat-row {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--accent);
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-bottom: 10px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-left: 5px solid var(--accent); border-radius: 13px;
+      padding: 12px 14px; margin-bottom: 10px;
     }
 
-    /* iPhone 16 Pro Max & Mobile App Bottom Tab Bar */
+    .toast {
+      position: fixed; bottom: 22px; right: 22px;
+      background: var(--accent-2-grad); color: #fff; font-weight: 700;
+      padding: 13px 18px; border-radius: 14px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      opacity: 0; pointer-events: none; transform: translateY(14px);
+      transition: all 0.22s ease; z-index: 1200; max-width: 400px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .muted { color: var(--text-muted); }
+
+    /* Mobile Bottom Tab Bar (iPhone 16 Pro Max) */
     .mobile-tabbar { display: none; }
-
-    button, a, select, input {
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
+    button, a, select, input { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
     @media (max-width: 768px) {
-      .container {
-        padding: calc(12px + env(safe-area-inset-top)) 14px calc(98px + env(safe-area-inset-bottom));
-      }
-      header {
-        padding: 12px 14px;
-        border-radius: 18px;
-        gap: 10px;
-        margin-bottom: 14px;
-      }
-      .brand-logo { width: 40px; height: 40px; border-radius: 12px; }
-      .brand-text h1 { font-size: 1.12rem; }
+      .container { padding: calc(12px + env(safe-area-inset-top)) 14px calc(98px + env(safe-area-inset-bottom)); }
+      header { padding: 12px 14px; border-radius: 18px; }
+      .brand-logo { width: 38px; height: 38px; border-radius: 11px; }
+      .brand-text h1 { font-size: 1.08rem; }
       .subtitle { display: none; }
-      .audio-bar {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .hero-dash { padding: 14px; border-radius: 18px; margin-bottom: 14px; }
-      .stepper { display: none; }
-      .card { padding: 17px 15px; border-radius: 18px; }
+      .top-actions { width: 100%; justify-content: space-between; }
+      .days-grid { grid-template-columns: repeat(4, 1fr); }
+      .stage-bar { display: none; }
+      .card { padding: 16px 14px; border-radius: 18px; }
       .btn { min-height: 44px; }
       .btn-sm { min-height: 36px; }
-      .btn-lg { width: 100%; min-height: 48px; font-size: 1rem; }
-      select, input[type="text"], input[type="password"], textarea {
-        font-size: 16px !important;
-        min-height: 44px;
-      }
-      .fc-stage { padding: 24px 15px; }
-      .fc-front, .fc-en, .drill-en { font-size: 1.24rem; }
-      .rate-grid { grid-template-columns: 1fr 1fr; }
+      .btn-lg { width: 100%; min-height: 48px; }
+      select, input[type="text"], input[type="password"] { font-size: 16px !important; min-height: 44px; }
+      .big-prompt, .big-answer { font-size: 1.2rem; }
       .drill-options { grid-template-columns: 1fr; }
-      .drill-opt { min-height: 48px; }
+      .rate-grid { grid-template-columns: 1fr 1fr; }
       .reader-top { flex-direction: column; gap: 8px; }
       .word-inspector { top: calc(8px + env(safe-area-inset-top)); }
-      .toast {
-        left: 14px;
-        right: 14px;
-        bottom: calc(88px + env(safe-area-inset-bottom));
-        max-width: none;
-        text-align: center;
-      }
+      .toast { left: 14px; right: 14px; bottom: calc(88px + env(safe-area-inset-bottom)); max-width: none; text-align: center; }
 
       .mobile-tabbar {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: var(--bg-card);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        position: fixed; left: 0; right: 0; bottom: 0;
+        background: var(--bg-card); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
         border-top: 1px solid var(--border);
-        padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-        z-index: 500;
+        padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 500;
       }
       .mob-tab {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        background: transparent;
-        border: none;
-        color: var(--text-muted);
-        font-size: 0.72rem;
-        font-weight: 700;
-        padding: 5px 2px;
-        border-radius: 12px;
-        cursor: pointer;
-        position: relative;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        background: transparent; border: none; color: var(--text-muted);
+        font-size: 0.72rem; font-weight: 700; padding: 5px 2px; border-radius: 12px;
+        cursor: pointer; position: relative; font-family: inherit;
       }
-      .mob-tab .mob-ico { font-size: 1.3rem; line-height: 1; }
-      .mob-tab.active {
-        color: var(--accent);
-        background: rgba(56, 189, 248, 0.14);
-      }
+      .mob-tab .mob-ico { font-size: 1.28rem; line-height: 1; }
+      .mob-tab.active { color: var(--accent); background: rgba(56, 189, 248, 0.14); }
+      .mob-tab.locked { opacity: 0.38; }
       .mob-tab.done::after {
-        content: "";
-        position: absolute;
-        top: 4px;
-        right: 14px;
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--accent-2);
+        content: ""; position: absolute; top: 4px; right: 18px; width: 7px; height: 7px;
+        border-radius: 50%; background: var(--accent-2);
       }
     }
   </style>
@@ -1019,383 +475,167 @@
         <div class="brand-text">
           <h1>
             English Studio
-            <span class="badge">Неделя 1 • A1 → B1</span>
+            <span class="badge" id="headerWeekBadge">Неделя 1 • День 1</span>
             <span class="badge badge-ok" id="saveBadge">● Автосохранение</span>
           </h1>
-          <div class="subtitle">Персональная онлайн-школа английского для Ромы</div>
+          <div class="subtitle">Рома • Строгий режим: 1 день = 1 урок, без каши и перегруза</div>
         </div>
       </div>
 
-      <div class="audio-bar">
+      <div class="top-actions">
         <button class="btn btn-sm btn-warn" onclick="openCheatSheet()">📌 Шпаргалка</button>
-        <button class="btn btn-sm" id="cloudBtn" onclick="openBackupModal()">☁️ Облако</button>
-        <button class="btn btn-sm" id="themeBtn" title="Светлая / Тёмная тема" onclick="toggleTheme()">☀️ Тема</button>
-        <select id="audioMode" style="padding:5px 8px; font-size:0.82rem;" onchange="saveAudioMode()">
-          <option value="auto">Авто (офлайн)</option>
-          <option value="browser">Windows</option>
-          <option value="youdao">MP3 (Youdao)</option>
-          <option value="google">MP3 (Google)</option>
-        </select>
-        <select id="voiceSelect" style="max-width:155px; padding:5px 8px; font-size:0.82rem; display:none;"></select>
+        <button class="btn btn-sm" onclick="openRoadmapModal()">🗺️ План</button>
+        <button class="btn btn-sm" id="cloudBtn" onclick="openCloudModal()">☁️ Облако</button>
+        <button class="btn btn-sm" id="themeBtn" onclick="toggleTheme()">☀️ Светлая</button>
         <button class="btn btn-sm btn-primary" onclick="testAudio()">🔊 Тест</button>
       </div>
     </header>
 
-    <!-- HERO DASHBOARD & GUIDED STEPPER -->
-    <div class="hero-dash">
-      <div class="hero-top">
-        <div class="hero-greeting">
-          <div class="sticker-lg">🎯</div>
-          <div>
-            <h2>Привет, Рома! План занятия на сегодня</h2>
-            <p>Иди по шагам 1 → 5 (30–45 мин). Всё сохраняется автоматически.</p>
-          </div>
+    <!-- WEEK 1 STRICT MAP -->
+    <div class="week-map-card">
+      <div class="week-top">
+        <div>
+          <h2>🎯 Неделя 1: Железная база времён (7 дней по порядку)</h2>
+          <div class="muted" style="font-size:0.84rem;" id="weekSubtext">Сегодня открыт День 1. Новый день открывается только на следующий календарный день!</div>
         </div>
-        <div class="kpi-strip">
-          <div class="kpi-pill">🃏 Выучено: <strong id="kpiLearned">0</strong></div>
-          <div class="kpi-pill">📖 Текстов: <strong id="kpiRead">0</strong></div>
-          <div class="kpi-pill">🔥 Серия: <strong id="kpiStreak">0</strong></div>
-        </div>
+        <span class="badge badge-ok" id="weekProgressBadge">Пройдено: 0 / 7 дней</span>
       </div>
 
-      <div class="progress-track-wrap">
-        <div class="progress-meta">
-          <span>Прогресс занятия сегодня</span>
-          <span id="routeProgress">0 / 5 шагов (0%)</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="routeProgressFill"></div>
-        </div>
-      </div>
+      <div class="days-grid" id="daysGrid"></div>
 
-      <div class="stepper" id="stepperBar">
-        <button class="step-pill active" data-step="step1" onclick="goStep('step1')">
-          <span class="step-num">1</span>
-          <span>🃏 Карточки</span>
-        </button>
-        <button class="step-pill" data-step="step2" onclick="goStep('step2')">
-          <span class="step-num">2</span>
-          <span>⚡ Урок и Автомат</span>
-        </button>
-        <button class="step-pill" data-step="step3" onclick="goStep('step3')">
-          <span class="step-num">3</span>
-          <span>✍️ Домашка</span>
-        </button>
-        <button class="step-pill" data-step="step4" onclick="goStep('step4')">
-          <span class="step-num">4</span>
-          <span>📖 Читалка</span>
-        </button>
-        <button class="step-pill" data-step="step5" onclick="goStep('step5')">
-          <span class="step-num">5</span>
-          <span>🎧 Слух и План</span>
-        </button>
+      <div class="stage-bar" id="stageBar">
+        <button class="stage-btn" data-stage="1" onclick="selectStage(1)">1. 📚 Правило</button>
+        <button class="stage-btn" data-stage="2" onclick="selectStage(2)">2. ⚡ Тренажёр</button>
+        <button class="stage-btn" data-stage="3" onclick="selectStage(3)">3. 🃏 Карточки</button>
+        <button class="stage-btn" data-stage="4" onclick="selectStage(4)">4. 📖 Текст + ДЗ</button>
       </div>
     </div>
 
-    <!-- STEP 1: FLASHCARDS -->
-    <section id="panel-step1" class="panel active">
-      <div class="step-guide">
-        <div><strong>Шаг 1 из 5 — Разминка (5–10 минут):</strong> Повтори минимум 5 карточек ниже, затем жми зелёную кнопку «Перейти к Шагу 2».</div>
-        <span class="badge badge-ok" id="warmupCounter">Сегодня пройдено: 0 / 5</span>
-      </div>
+    <!-- LOCKED FOR TODAY CELEBRATION BANNER -->
+    <div id="todayDoneBanner" style="display:none;"></div>
 
-      <div class="card">
-        <h2>🃏 Карточки (Мини-Anki)</h2>
-        <div class="info-box">
-          <strong>Как пользоваться карточками (10 секунд на штуку):</strong><br>
-          1) Прочитай русскую фразу → попробуй сказать её по-английски вслух.<br>
-          2) Нажми <strong>«👁️ Показать ответ»</strong> и послушай озвучку 🔊.<br>
-          3) Выбери честно, как вспомнил — программа сама решит, <strong>когда показать эту карточку снова</strong> (сложные — чаще, лёгкие — реже, чтобы не тратить время зря!).
-        </div>
-
-        <div class="stats-row" id="fcStats"></div>
-        <div class="fc-stage" id="fcStage"></div>
-
-        <div class="actions-bar">
-          <button class="btn btn-sm" onclick="exportAnkiTSV()">⬇️ Скачать для Anki (.tsv)</button>
-          <button class="btn btn-sm" onclick="resetDueCards()">🔄 Начать колоду заново</button>
-        </div>
-
-        <div class="next-step-bar">
-          <span class="muted">Как сделаешь 5 карточек (или сколько успеешь), переходи к правилу:</span>
-          <button class="btn btn-success btn-lg" onclick="completeAndGo('step1', 'step2')">✅ Готово → Шаг 2: Урок (Правило)</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-          <h3 style="margin:0;">📚 Все твои карточки (Словарь)</h3>
-          <button class="btn btn-sm btn-primary" id="toggleCardListBtn" onclick="toggleCardList()">👁️ Показать список</button>
-        </div>
-        <div id="cardListWrap" style="display:none;">
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-            <input type="text" id="cardSearchInput" placeholder="Поиск по слову или переводу..." style="flex:1; min-width:200px;" oninput="renderCardList()" />
-            <select id="cardListFilter" onchange="renderCardList()">
-              <option value="all">Все карточки</option>
-              <option value="custom">Только мои добавленные</option>
-              <option value="hard">Сложные (повторить)</option>
-              <option value="learned">Уже выученные</option>
-            </select>
-          </div>
-          <div id="cardListBody" style="max-height:420px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>➕ Добавить свою фразу в карточки</h3>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
-          <input type="text" id="newCardRu" placeholder="По-русски (напр.: Я проверил фильтр)" />
-          <input type="text" id="newCardEn" placeholder="По-английски (напр.: I checked the filter.)" />
-          <input type="text" id="newCardNote" placeholder="Подсказка (необязательно)" />
-        </div>
-        <div class="actions-bar">
-          <button class="btn btn-primary btn-sm" onclick="addCustomCard()">Добавить карточку</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 2: LESSON THEORY + RAPID DRILLS -->
-    <section id="panel-step2" class="panel">
-      <div class="step-guide">
-        <div><strong>Шаг 2 из 5 — Правило + ⚡ Тренажёр-автомат:</strong> Не зубри правила наизусть! Пробеги глазами примеры → сразу прокликай 10 быстрых вопросов в тренажёре ниже (мозг запомнит сам!).</div>
-        <button class="btn btn-sm btn-warn" onclick="openCheatSheet()">📌 Открыть шпаргалку</button>
-      </div>
-      <div class="lesson-switcher" id="lessonSwitcherTheory"></div>
-      <div id="lessonTheoryContent"></div>
-
-      <div class="card" id="drillSection">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-          <h2 style="margin:0;">⚡ Тренажёр Недели 1 (Без зубрёжки!)</h2>
-          <span class="badge badge-ok" id="drillStreak">Серия: 0 🔥</span>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <button class="btn btn-sm btn-primary" id="modeChoiceBtn" onclick="switchTrainerMode('choice')">⚡ Быстрый выбор (26)</button>
-          <button class="btn btn-sm" id="modeBuilderBtn" onclick="switchTrainerMode('builder')">🧩 Собери фразу из слов (16)</button>
-        </div>
-
-        <div id="trainerChoiceWrap">
-          <p class="muted" style="margin-top:0;">
-            Выбирай 1 кнопку за 3–5 секунд! Ошибки сами вернутся позже.
-          </p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; align-items:center;">
-            <select id="drillFilter" onchange="resetDrillQueue()" style="font-size:0.86rem; padding:6px 10px;">
-              <option value="all">Все правила Недели 1 (26 вопросов)</option>
-              <option value="Неправильные глаголы">Неправильные глаголы (Урок 1.3)</option>
-              <option value="Обычно vs Сейчас">Обычно vs Сейчас (Урок 1.2)</option>
-              <option value="Прошлое (did vs was)">Прошлое: did vs was (Урок 1.1)</option>
-              <option value="Вопросы">Живые вопросы (Урок 1.4)</option>
-              <option value="Предлоги">Предлоги: in / at / on</option>
-            </select>
-            <span class="muted" id="drillRemaining" style="font-size:0.86rem;"></span>
-          </div>
-          <div class="drill-box" id="drillBox"></div>
-        </div>
-
-        <div id="trainerBuilderWrap" style="display:none;">
-          <p class="muted" style="margin-top:0;">
-            Нажимай на плитки слов в правильном порядке, чтобы собрать английскую фразу — идеально тренирует грамматику без клавиатуры!
-          </p>
-          <div class="drill-box" id="builderBox"></div>
-        </div>
-
-        <div class="next-step-bar">
-          <button class="btn" onclick="goStep('step1')">← Назад к карточкам</button>
-          <button class="btn btn-success btn-lg" onclick="completeAndGo('step2', 'step3')">✅ Правила отработаны → Шаг 3: Домашка</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 3: HOMEWORK -->
-    <section id="panel-step3" class="panel">
-      <div class="step-guide">
-        <div><strong>Шаг 3 из 5 — Домашнее задание (10 минут):</strong> Заполни поля ниже сам (без переводчика) → нажми «📋 Скопировать ДЗ для чата» и отправь мне на проверку!</div>
-      </div>
-      <div class="lesson-switcher" id="lessonSwitcherHW"></div>
-      <div id="lessonHWContent"></div>
-    </section>
-
-    <!-- STEP 4: READER -->
-    <section id="panel-step4" class="panel">
-      <div class="step-guide">
-        <div><strong>Шаг 4 из 5 — Читалка (10 минут):</strong> Прочитай 1 текст. Нажимай на незнакомые слова (сразу перевод + озвучка) или кнопку «Перевод» справа от предложения.</div>
-      </div>
-
-      <div class="card">
-        <h2>📖 Интерактивная читалка (Мини-Lute)</h2>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;">
-          <select id="readingSelect" onchange="renderReading()" style="flex:1; min-width:260px;"></select>
-          <button class="btn btn-sm" id="toggleReadDoneBtn" onclick="toggleCurrentReadingDone()">☑️ Отметить прочитанным</button>
-          <button class="btn btn-sm" id="toggleAllTrBtn" onclick="toggleAllTranslations()">👁️ Показать все переводы</button>
-        </div>
-
-        <div class="word-inspector" id="wordInspector">
-          <div class="muted">👆 Кликни на любое английское слово в тексте ниже — здесь появится перевод, озвучка и кнопка «+ В карточки».</div>
-        </div>
-
-        <div id="readingBody"></div>
-
-        <div class="next-step-bar">
-          <button class="btn" onclick="goStep('step3')">← Назад к ДЗ</button>
-          <button class="btn btn-success btn-lg" onclick="markCurrentReadingDoneAndGo()">✅ Текст прочитан → Шаг 5: Слух</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 5: LISTENING + PLAN -->
-    <section id="panel-step5" class="panel">
-      <div class="step-guide">
-        <div><strong>Шаг 5 из 5 — Финиш (5–10 минут):</strong> Послушай и повтори вслух 3–5 фраз ниже — на сегодня занятие будет полностью выполнено!</div>
-      </div>
-
-      <div class="card">
-        <h2>🎧 Тренажёр слуха и Shadowing (Повторение за диктором)</h2>
-        <p class="muted" style="margin-top:0;">
-          Нажми <strong>«🔊 Слушать»</strong> (или <strong>«🐢 Медленно»</strong>) → повтори фразу вслух → нажми «Показать текст и перевод», чтобы проверить себя.
-        </p>
-        <div class="fc-stage">
-          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:18px;">
-            <button class="btn btn-primary" onclick="playListen(1.0)">🔊 Слушать (1.0x)</button>
-            <button class="btn btn-warn" onclick="playListen(0.62)">🐢 Медленно (0.6x)</button>
-            <button class="btn" onclick="nextListen()">⏭️ Следующая фраза</button>
-          </div>
-          <div style="max-width:560px; margin:0 auto 14px;">
-            <input type="text" id="listenInput" style="width:100%;" placeholder="По желанию напиши по-английски, что услышал (можно просто говорить вслух)..." />
-          </div>
-          <button class="btn btn-success" onclick="revealListen()">👁️ Показать текст и перевод</button>
-          <div id="listenReveal" class="fc-back"></div>
-        </div>
-
-        <div class="next-step-bar">
-          <button class="btn" onclick="goStep('step4')">← Назад к читалке</button>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="btn btn-primary" onclick="copyProgressReport()">📤 Скопировать отчёт репетитору</button>
-            <button class="btn" onclick="downloadProgressJSON()">💾 Сохранить отчёт (.json)</button>
-            <button class="btn btn-success btn-lg" onclick="finishToday()">🎉 Завершить занятие!</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>🗺️ Твой план на 12 недель (A1 → B1)</h2>
-        <div id="roadmapList"></div>
-      </div>
-
-      <div class="card">
-        <h2>🚀 Полезные бесплатные сайты (если будет свободное время)</h2>
-        <div class="links-grid" id="linksGrid"></div>
-      </div>
-    </section>
+    <!-- MAIN ACTIVE STAGE CONTENT -->
+    <main id="mainStage"></main>
   </div>
 
-  <div class="modal-backdrop" id="cheatModal" onclick="if(event.target===this) closeCheatSheet()">
+  <!-- CHEAT SHEET MODAL (Only unlocked days!) -->
+  <div class="modal-backdrop" id="cheatModal" onclick="if(event.target===this) closeModal('cheatModal')">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-        <h2 style="margin:0;">📌 Шпаргалка: все правила на 1 экране</h2>
-        <button class="btn btn-sm" onclick="closeCheatSheet()">✕ Закрыть</button>
+        <h2 style="margin:0;">📌 Шпаргалка (только пройденные дни)</h2>
+        <button class="btn btn-sm" onclick="closeModal('cheatModal')">✕ Закрыть</button>
       </div>
-      <p class="muted" style="margin-top:0; font-size:0.9rem;">
-        Не учи названия времён — смотри на <strong>слово-маяк</strong> в предложении!
-      </p>
       <div id="cheatBody"></div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="backupModal" onclick="if(event.target===this) closeBackupModal()">
-    <div class="modal-card" style="max-width:600px;">
+  <!-- ROADMAP MODAL -->
+  <div class="modal-backdrop" id="roadmapModal" onclick="if(event.target===this) closeModal('roadmapModal')">
+    <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-        <h2 style="margin:0;">☁️ Авто-синхронизация (Ноутбук ↔ iPhone)</h2>
-        <button class="btn btn-sm" onclick="closeBackupModal()">✕ Закрыть</button>
+        <h2 style="margin:0;">🗺️ Весь курс: 12 недель (A1 → B1)</h2>
+        <button class="btn btn-sm" onclick="closeModal('roadmapModal')">✕ Закрыть</button>
+      </div>
+      <p class="muted" style="margin-top:0; font-size:0.9rem;">
+        Неделя 2 откроется автоматически только после завершения всех 7 дней Недели 1!
+      </p>
+      <div id="roadmapBody"></div>
+    </div>
+  </div>
+
+  <!-- CLOUD SYNC & AUDIO SETTINGS MODAL -->
+  <div class="modal-backdrop" id="cloudModal" onclick="if(event.target===this) closeModal('cloudModal')">
+    <div class="modal-card" style="max-width:580px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">☁️ Облако, Озвучка и Сброс</h2>
+        <button class="btn btn-sm" onclick="closeModal('cloudModal')">✕ Закрыть</button>
       </div>
 
-      <div class="rule-box" style="margin-bottom:16px;">
-        <h3>1. Облако через твой приватный GitHub Gist (настроить 1 раз)</h3>
-        <p style="margin:0 0 10px; font-size:0.9rem;">
-          Все твои карточки, выученные слова, ДЗ и прочитанные тексты будут <strong>сами синхронизироваться</strong> между ноутбуком и iPhone 16 Pro Max! Никто кроме тебя их не видит (приватный Gist).
-        </p>
+      <div class="rule-box">
+        <h3>☁️ Авто-синхронизация (Ноутбук ↔ iPhone 16 Pro Max)</h3>
         <div id="cloudStatusBox" class="muted" style="font-size:0.88rem; margin-bottom:10px;">Статус: не подключено</div>
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <a class="btn btn-sm btn-warn" href="https://github.com/settings/tokens/new?scopes=gist&description=EnglishStudioSync" target="_blank" rel="noopener">🔑 Шаг 1: Получить бесплатный ключ на GitHub (уже отмечен только gist) ↗</a>
-          <input type="password" id="cloudTokenInput" placeholder="Шаг 2: Вставь сюда ключ (ghp_...) — один и тот же на ПК и iPhone" />
+          <a class="btn btn-sm btn-warn" href="https://github.com/settings/tokens/new?scopes=gist&description=EnglishStudioSync" target="_blank" rel="noopener">🔑 Получить ключ GitHub (только gist) ↗</a>
+          <input type="password" id="cloudTokenInput" placeholder="Вставь ключ GitHub (ghp_...)" />
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="btn btn-success" onclick="connectCloudSync()">☁️ Подключить и синхронизировать</button>
-            <button class="btn btn-primary" id="syncNowBtn" style="display:none;" onclick="cloudSync(false)">🔄 Синхронизировать сейчас</button>
+            <button class="btn btn-success btn-sm" onclick="connectCloudSync()">☁️ Подключить</button>
+            <button class="btn btn-primary btn-sm" id="syncNowBtn" style="display:none;" onclick="cloudSync(false)">🔄 Синхронизировать</button>
             <button class="btn btn-danger btn-sm" id="disconnectCloudBtn" style="display:none;" onclick="disconnectCloud()">Отключить</button>
           </div>
         </div>
       </div>
 
-      <div style="border-top:1px solid var(--border); padding-top:14px;">
-        <h3 style="margin:0 0 8px; font-size:0.98rem;">2. Ручной бэкап в файл (на всякий случай)</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn btn-sm" onclick="exportFullBackup()">⬇️ Скачать файл (.json)</button>
-          <label class="btn btn-sm" style="cursor:pointer;">
-            ⬆️ Загрузить файл (.json)
-            <input type="file" id="backupFileInput" accept=".json" style="display:none;" onchange="importFullBackup(event)" />
-          </label>
+      <div class="rule-box" style="border-left-color:var(--accent-2);">
+        <h3>🔊 Настройка голоса</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="audioMode" onchange="saveAudioMode()">
+            <option value="auto">Авто (сначала офлайн Windows/iPhone)</option>
+            <option value="browser">Только офлайн (Windows/iPhone)</option>
+            <option value="youdao">Онлайн MP3 (Youdao)</option>
+            <option value="google">Онлайн MP3 (Google)</option>
+          </select>
+          <select id="voiceSelect" style="max-width:210px; display:none;"></select>
+          <button class="btn btn-sm btn-primary" onclick="testAudio()">🔊 Проверить</button>
         </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px solid var(--border);">
+        <button class="btn btn-sm" onclick="exportAnkiTSV()">⬇️ Экспорт карточек в Anki (.tsv)</button>
+        <button class="btn btn-sm btn-danger" onclick="confirmFullReset()">🔄 Начать Неделю 1 с Дня 1 заново</button>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast">Готово!</div>
 
-  <!-- iPhone 16 Pro Max Native-Style Bottom Tab Bar -->
-  <nav class="mobile-tabbar" aria-label="Навигация">
-    <button class="mob-tab active" data-step="step1" onclick="goStep('step1')">
-      <span class="mob-ico">🃏</span>
-      <span>Карточки</span>
-    </button>
-    <button class="mob-tab" data-step="step2" onclick="goStep('step2')">
-      <span class="mob-ico">⚡</span>
-      <span>Урок</span>
-    </button>
-    <button class="mob-tab" data-step="step3" onclick="goStep('step3')">
-      <span class="mob-ico">✍️</span>
-      <span>ДЗ</span>
-    </button>
-    <button class="mob-tab" data-step="step4" onclick="goStep('step4')">
-      <span class="mob-ico">📖</span>
-      <span>Текст</span>
-    </button>
-    <button class="mob-tab" data-step="step5" onclick="goStep('step5')">
-      <span class="mob-ico">🎧</span>
-      <span>Слух</span>
-    </button>
+  <!-- iPhone 16 Pro Max Bottom Tab Bar -->
+  <nav class="mobile-tabbar" aria-label="Этапы дня">
+    <button class="mob-tab" data-stage="1" onclick="selectStage(1)"><span class="mob-ico">📚</span><span>Правило</span></button>
+    <button class="mob-tab" data-stage="2" onclick="selectStage(2)"><span class="mob-ico">⚡</span><span>Тренажёр</span></button>
+    <button class="mob-tab" data-stage="3" onclick="selectStage(3)"><span class="mob-ico">🃏</span><span>Карточки</span></button>
+    <button class="mob-tab" data-stage="4" onclick="selectStage(4)"><span class="mob-ico">📖</span><span>Текст+ДЗ</span></button>
   </nav>
 
   <script src="./data.js"></script>
   <script>
     const DATA = window.COURSE_DATA;
-    const STORAGE_KEYS = {
-      hw: "eng_studio_hw_v1",
-      srs: "eng_studio_srs_v1",
-      customCards: "eng_studio_custom_cards_v1",
-      route: "eng_studio_route_v2",
-      audioMode: "eng_studio_audio_mode_v2",
-      drillStats: "eng_studio_drills_v1",
-      readDone: "eng_studio_read_done_v1"
-    };
+    const STATE_KEY = "eng_studio_v2_state";
+    const CLOUD_CFG_KEY = "eng_studio_cloud_cfg_v1";
+    const CLOUD_FILE_NAME = "english_studio_v2_sync.json";
 
-    function markSaved() {
-      const b = document.getElementById("saveBadge");
-      if (b) {
-        b.textContent = "✓ Сохранено";
-        clearTimeout(b._t);
-        b._t = setTimeout(() => {
-          b.textContent = getCloudConfig().token ? "☁️ Облако активно" : "● Автосохранение";
-        }, 1800);
-      }
-      scheduleCloudPush();
+    let viewingDayNum = 1;
+    let currentStage = 1;
+    let drillQueue = [];
+    let drillDoneCount = 0;
+    let drillLocked = false;
+    let builderIdx = 0;
+    let builderShuffled = [];
+    let builderPicked = [];
+    let builderDoneSet = new Set();
+    let trainerSubMode = "choice";
+    let allTrVisible = false;
+    let cardListOpen = false;
+    let voices = [];
+    let currentAudioEl = null;
+    let cloudPushTimer = null;
+
+    // --- Local Calendar Date (Kazakhstan / device timezone, NOT UTC!) ---
+    function getLocalDateStr(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
-    let currentLessonId = (DATA.lessons.find(l => l.status === "current") || DATA.lessons[DATA.lessons.length - 1]).id;
-    let voices = [];
-    let allTranslationsVisible = false;
-    let listenIndex = 0;
-    let currentAudioEl = null;
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function jsArg(str) {
+      return esc(String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+    }
 
-    // --- Toast ---
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1405,419 +645,283 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
-    // --- Escape HTML & JS string ---
-    function esc(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function closeModal(id) {
+      document.getElementById(id)?.classList.remove("open");
     }
 
-    function jsArg(str) {
-      return esc(String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+    // --- State Management (Strict 1-Day Lock) ---
+    function defaultState() {
+      return {
+        completedDays: {},      // { "1": "2026-12-24" }
+        lastCompletedDate: "",  // "2026-12-24"
+        dayStageProgress: {},   // { "1": { s1: true, s2: false, s3: false, s4: false } }
+        srs: {},                // { cardId: { due, intervalDays, reps, lastQuality } }
+        customCards: [],        // user-added words from reader
+        hw: {}                  // { hwId: "text" }
+      };
     }
 
-    // --- Daily Route Progress ---
-    function getTodayKey() {
-      return new Date().toISOString().slice(0, 10);
-    }
-
-    function getRouteState() {
-      const today = getTodayKey();
+    function getState() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.route) || "{}");
-        if (saved.date === today) return saved;
-      } catch {}
-      return { date: today, done: {}, warmupCount: 0 };
+        const raw = localStorage.getItem(STATE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
+      }
     }
 
-    function saveRouteState(st) {
-      localStorage.setItem(STORAGE_KEYS.route, JSON.stringify(st));
-      markSaved();
-      updateStepperUI();
+    function saveState(st, skipCloud = false) {
+      localStorage.setItem(STATE_KEY, JSON.stringify(st));
+      const b = document.getElementById("saveBadge");
+      if (b) {
+        b.textContent = "✓ Сохранено";
+        clearTimeout(b._t);
+        b._t = setTimeout(() => {
+          b.textContent = getCloudConfig().token ? "☁️ Облако активно" : "● Автосохранение";
+        }, 1600);
+      }
+      if (!skipCloud) scheduleCloudPush();
     }
 
-    function updateStepperUI() {
-      const st = getRouteState();
-      const steps = ["step1", "step2", "step3", "step4", "step5"];
-      let doneCount = 0;
-      steps.forEach(s => {
-        const pills = document.querySelectorAll(`.step-pill[data-step="${s}"], .mob-tab[data-step="${s}"]`);
-        if (st.done[s]) {
-          pills.forEach(p => p.classList.add("done"));
-          doneCount++;
-        } else {
-          pills.forEach(p => p.classList.remove("done"));
-        }
+    // Strict calculation: which day is unlocked TODAY?
+    function getLockStatus(st = getState()) {
+      const today = getLocalDateStr();
+      const completedCount = Object.keys(st.completedDays || {}).length;
+      const doneToday = st.lastCompletedDate === today && completedCount > 0;
+      const maxUnlockedDay = doneToday
+        ? Math.min(DATA.days.length, completedCount) // Already finished today's lesson -> next day locked until tomorrow!
+        : Math.min(DATA.days.length, completedCount + 1);
+      const nextDayToUnlock = Math.min(DATA.days.length, completedCount + 1);
+      const allWeekDone = completedCount >= DATA.days.length;
+      return { today, completedCount, doneToday, maxUnlockedDay, nextDayToUnlock, allWeekDone };
+    }
+
+    function getDayProg(st, dayNum) {
+      const key = String(dayNum);
+      if (st.completedDays[key]) return { s1: true, s2: true, s3: true, s4: true };
+      return st.dayStageProgress[key] || { s1: false, s2: false, s3: false, s4: false };
+    }
+
+    function getMaxStageForDay(st, dayNum) {
+      const p = getDayProg(st, dayNum);
+      if (p.s3) return 4;
+      if (p.s2) return 3;
+      if (p.s1) return 2;
+      return 1;
+    }
+
+    function getUnlockedCards(st = getState()) {
+      const { maxUnlockedDay } = getLockStatus(st);
+      const base = [];
+      DATA.days.forEach(d => {
+        if (d.day <= maxUnlockedDay) base.push(...d.cards);
       });
-      const pct = Math.round((doneCount / 5) * 100);
-      const pr = document.getElementById("routeProgress");
-      if (pr) pr.textContent = `${doneCount} / 5 шагов (${pct}%)`;
-      const fill = document.getElementById("routeProgressFill");
-      if (fill) fill.style.width = `${pct}%`;
+      return [...base, ...(st.customCards || [])];
+    }
 
-      const wc = document.getElementById("warmupCounter");
-      if (wc) {
-        wc.textContent = `Сегодня повторено карточек: ${st.warmupCount || 0} / 5`;
+    // --- Countdown to local midnight (next day unlock) ---
+    function getTimeUntilTomorrow() {
+      const now = new Date();
+      const tmr = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+      const diff = Math.max(0, tmr - now);
+      const hrs = Math.floor(diff / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    setInterval(() => {
+      const el = document.getElementById("lockCountdown");
+      if (el) el.textContent = getTimeUntilTomorrow();
+    }, 1000);
+
+    // --- Render Top Week Map & Stage Gate ---
+    function renderShell() {
+      const st = getState();
+      const lock = getLockStatus(st);
+
+      if (viewingDayNum > lock.maxUnlockedDay) viewingDayNum = lock.maxUnlockedDay;
+      if (viewingDayNum < 1) viewingDayNum = 1;
+
+      const maxSt = getMaxStageForDay(st, viewingDayNum);
+      if (currentStage > maxSt) currentStage = maxSt;
+
+      document.getElementById("headerWeekBadge").textContent = `Неделя 1 • День ${viewingDayNum}`;
+      document.getElementById("weekProgressBadge").textContent = `Пройдено: ${lock.completedCount} / 7 дней`;
+
+      const sub = document.getElementById("weekSubtext");
+      if (lock.allWeekDone) {
+        sub.textContent = "🏆 Неделя 1 полностью пройдена! Напиши репетитору в чат, чтобы открыть Неделю 2.";
+      } else if (lock.doneToday) {
+        sub.textContent = `✅ Норма на сегодня выполнена! День ${lock.nextDayToUnlock} откроется автоматически завтра в 00:00.`;
+      } else {
+        sub.textContent = `🔥 Сегодня твой урок — День ${lock.maxUnlockedDay}. Пройди все 4 этапа по порядку (1 → 2 → 3 → 4).`;
       }
 
-      // Update Hero KPI strip
-      try {
-        const allCards = getAllCards();
-        const srs = getSRS();
-        const learned = allCards.filter(c => srs[c.id] && srs[c.id].intervalDays >= 1).length;
-        const kL = document.getElementById("kpiLearned");
-        if (kL) kL.textContent = `${learned} / ${allCards.length}`;
+      // Render 7-Day Map
+      const grid = document.getElementById("daysGrid");
+      grid.innerHTML = DATA.days.map(d => {
+        const isDone = Boolean(st.completedDays[String(d.day)]);
+        const isLocked = d.day > lock.maxUnlockedDay;
+        const isViewing = d.day === viewingDayNum;
+        let cls = "day-node";
+        let ico = "🔒";
+        let subLbl = "Закрыт";
+        if (isDone) {
+          cls += " done" + (isViewing ? " viewing" : "");
+          ico = "✅";
+          subLbl = "Пройден";
+        } else if (!isLocked) {
+          cls += isViewing ? " current" : "";
+          ico = "🔥";
+          subLbl = "Сегодня";
+        } else if (d.day === lock.nextDayToUnlock && lock.doneToday) {
+          cls += " locked";
+          ico = "⏳";
+          subLbl = "Завтра";
+        } else {
+          cls += " locked";
+        }
+        return `
+          <button class="${cls}" onclick="selectDay(${d.day})">
+            <span class="d-ico">${ico}</span>
+            <span class="d-lbl">День ${d.day}</span>
+            <span class="d-sub">${subLbl}</span>
+          </button>
+        `;
+      }).join("");
 
-        const readDone = getReadDone();
-        const readCnt = Object.values(readDone).filter(Boolean).length;
-        const kR = document.getElementById("kpiRead");
-        if (kR) kR.textContent = `${readCnt} / ${(DATA.readings || []).length}`;
+      // Render Today-Done Banner
+      const banner = document.getElementById("todayDoneBanner");
+      if (lock.doneToday && !lock.allWeekDone) {
+        banner.style.display = "block";
+        banner.innerHTML = `
+          <div class="lock-banner">
+            <div>
+              <h3>🎉 Отлично, Рома! Норма на сегодня выполнена!</h3>
+              <div class="muted" style="font-size:0.92rem;">
+                Мозгу нужен сон, чтобы перевести сегодняшние фразы в долгую память.<br>
+                Сейчас ты можешь повторять уже пройденные дни, а <strong>День ${lock.nextDayToUnlock}</strong> откроется завтра!
+              </div>
+            </div>
+            <div class="countdown-pill">
+              <small>День ${lock.nextDayToUnlock} откроется через</small>
+              <strong id="lockCountdown">${getTimeUntilTomorrow()}</strong>
+              <small>ровно в 00:00</small>
+            </div>
+          </div>
+        `;
+      } else if (lock.allWeekDone) {
+        banner.style.display = "block";
+        banner.innerHTML = `
+          <div class="lock-banner">
+            <div>
+              <h3>🏆 Поздравляю! Вся Неделя 1 пройдена на 100%!</h3>
+              <div class="muted">Отправь репетитору ДЗ 7-го дня в чат — я проверю и сразу открою для тебя Неделю 2 (Будущее время и Условия If...).</div>
+            </div>
+          </div>
+        `;
+      } else {
+        banner.style.display = "none";
+      }
 
-        const kS = document.getElementById("kpiStreak");
-        if (kS) kS.textContent = String(drillStreak || 0);
-      } catch {}
+      // Render 4-Stage Gate (Desktop + Mobile Bottom Bar)
+      const prog = getDayProg(st, viewingDayNum);
+      const stagesDone = { 1: prog.s1, 2: prog.s2, 3: prog.s3, 4: prog.s4 };
+      document.querySelectorAll(".stage-btn, .mob-tab").forEach(btn => {
+        const sNum = Number(btn.dataset.stage);
+        btn.classList.remove("active", "done", "locked");
+        if (sNum === currentStage) btn.classList.add("active");
+        else if (stagesDone[sNum]) btn.classList.add("done");
+        if (sNum > maxSt) btn.classList.add("locked");
+      });
+
+      renderActiveStage();
     }
 
-    function goStep(stepId) {
-      document.querySelectorAll(".step-pill, .mob-tab").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(`.step-pill[data-step="${stepId}"], .mob-tab[data-step="${stepId}"]`).forEach(el => el.classList.add("active"));
-      document.getElementById("panel-" + stepId)?.classList.add("active");
+    function selectDay(dayNum) {
+      const st = getState();
+      const lock = getLockStatus(st);
+      if (dayNum > lock.maxUnlockedDay) {
+        if (lock.doneToday && dayNum === lock.nextDayToUnlock) {
+          showToast(`⏳ День ${dayNum} откроется завтра в 00:00! Сегодня норма уже выполнена.`);
+        } else {
+          showToast(`🔒 Сначала закончи предыдущие дни по порядку — 1 день = 1 урок!`);
+        }
+        return;
+      }
+      viewingDayNum = dayNum;
+      currentStage = 1;
+      resetDayInteractiveState();
+      renderShell();
+    }
+
+    function selectStage(stageNum) {
+      const st = getState();
+      const maxSt = getMaxStageForDay(st, viewingDayNum);
+      if (stageNum > maxSt) {
+        showToast(`🔒 Сначала заверши Этап ${maxSt}, чтобы открыть Этап ${stageNum}!`);
+        return;
+      }
+      currentStage = stageNum;
+      if (stageNum === 2) resetDayInteractiveState();
+      renderShell();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function completeAndGo(currentStep, nextStep) {
-      const st = getRouteState();
-      st.done[currentStep] = true;
-      saveRouteState(st);
-      goStep(nextStep);
-    }
-
-    function finishToday() {
-      const st = getRouteState();
-      st.done.step5 = true;
-      saveRouteState(st);
-      showToast("🎉 Отличная работа! Все шаги на сегодня выполнены!");
-    }
-
-    // --- BULLETPROOF MULTI-ENGINE AUDIO ---
-    function loadVoices() {
-      if (!("speechSynthesis" in window)) return;
-      const all = window.speechSynthesis.getVoices() || [];
-      // Prefer LOCAL English voices first (avoid broken remote Google voices on Windows file://)
-      const localEn = all.filter(v => /^en/i.test(v.lang) && v.localService);
-      const remoteEn = all.filter(v => /^en/i.test(v.lang) && !v.localService);
-      voices = [...localEn, ...remoteEn];
-      const sel = document.getElementById("voiceSelect");
-      if (!sel) return;
-      sel.innerHTML = "";
-      if (voices.length === 0) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "Нет англ. голоса Windows";
-        sel.appendChild(opt);
-      } else {
-        voices.forEach((v, idx) => {
-          const opt = document.createElement("option");
-          opt.value = idx;
-          opt.textContent = `${v.name}${v.localService ? " (офлайн)" : ""}`;
-          sel.appendChild(opt);
-        });
+    function completeStage(stageNum) {
+      const st = getState();
+      const k = String(viewingDayNum);
+      st.dayStageProgress[k] = getDayProg(st, viewingDayNum);
+      st.dayStageProgress[k]["s" + stageNum] = true;
+      saveState(st);
+      if (stageNum < 4) {
+        currentStage = stageNum + 1;
+        if (currentStage === 2) resetDayInteractiveState();
+        renderShell();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
 
-    if ("speechSynthesis" in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
+    function resetDayInteractiveState() {
+      const dayObj = DATA.days.find(d => d.day === viewingDayNum) || DATA.days[0];
+      drillQueue = [...dayObj.drills];
+      drillDoneCount = 0;
+      drillLocked = false;
+      builderIdx = 0;
+      builderDoneSet = new Set();
+      trainerSubMode = "choice";
+      initBuilderItem();
     }
 
-    function initAudioMode() {
-      const saved = localStorage.getItem(STORAGE_KEYS.audioMode) || "auto";
-      const sel = document.getElementById("audioMode");
-      if (sel) sel.value = saved;
-      toggleVoiceDropdown();
+    // --- Render Active Stage Content ---
+    function renderActiveStage() {
+      const dayObj = DATA.days.find(d => d.day === viewingDayNum) || DATA.days[0];
+      const st = getState();
+      const main = document.getElementById("mainStage");
+
+      if (currentStage === 1) renderStage1Rule(main, dayObj, st);
+      else if (currentStage === 2) renderStage2Trainer(main, dayObj, st);
+      else if (currentStage === 3) renderStage3Cards(main, dayObj, st);
+      else if (currentStage === 4) renderStage4ReadAndHW(main, dayObj, st);
     }
 
-    function saveAudioMode() {
-      const mode = document.getElementById("audioMode").value;
-      localStorage.setItem(STORAGE_KEYS.audioMode, mode);
-      toggleVoiceDropdown();
-    }
-
-    function toggleVoiceDropdown() {
-      const mode = document.getElementById("audioMode")?.value || "auto";
-      const vSel = document.getElementById("voiceSelect");
-      if (vSel) vSel.style.display = mode === "browser" ? "inline-block" : "none";
-    }
-
-    function stopAllAudio() {
-      if (currentAudioEl) {
-        try {
-          currentAudioEl.pause();
-          currentAudioEl.src = "";
-        } catch {}
-        currentAudioEl = null;
-      }
-      if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch {}
-      }
-    }
-
-    function playMp3Url(url, rate) {
-      return new Promise((resolve, reject) => {
-        const audio = new Audio();
-        currentAudioEl = audio;
-        const targetRate = Math.max(0.5, Math.min(1.5, rate || 1.0));
-        audio.preload = "auto";
-        audio.defaultPlaybackRate = targetRate;
-        audio.playbackRate = targetRate;
-        audio.preservesPitch = true;
-        audio.onloadedmetadata = () => {
-          audio.playbackRate = targetRate;
-        };
-        let settled = false;
-        const timer = setTimeout(() => {
-          if (!settled) {
-            settled = true;
-            reject(new Error("timeout"));
-          }
-        }, 2500);
-
-        audio.onplaying = () => {
-          audio.playbackRate = targetRate;
-          if (!settled) {
-            settled = true;
-            clearTimeout(timer);
-            resolve(true);
-          }
-        };
-        audio.onerror = () => {
-          if (!settled) {
-            settled = true;
-            clearTimeout(timer);
-            reject(new Error("audio error"));
-          }
-        };
-        audio.src = url;
-        const p = audio.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(err => {
-            if (!settled) {
-              settled = true;
-              clearTimeout(timer);
-              reject(err);
-            }
-          });
-        }
-      });
-    }
-
-    function getLocalEnglishVoice() {
-      loadVoices();
-      return voices.find(v => /^en/i.test(v.lang) && v.localService) || null;
-    }
-
-    function playBrowserTTS(text, rate, requireLocalOnly = false) {
-      return new Promise((resolve, reject) => {
-        if (!("speechSynthesis" in window)) {
-          reject(new Error("no speechSynthesis"));
-          return;
-        }
-        loadVoices();
-        const localEn = voices.find(v => /^en/i.test(v.lang) && v.localService);
-        if (requireLocalOnly && !localEn) {
-          reject(new Error("no local english voice"));
-          return;
-        }
-        try { window.speechSynthesis.resume(); } catch {}
-
-        // Fix Chromium bug: delay slightly after cancel()
-        setTimeout(() => {
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = "en-US";
-          u.rate = rate || 0.95;
-          u.volume = 1.0;
-
-          const sel = document.getElementById("voiceSelect");
-          if (requireLocalOnly && localEn) {
-            u.voice = localEn;
-            u.lang = localEn.lang;
-          } else if (voices.length > 0) {
-            const chosen = (sel && voices[sel.value]) ? voices[sel.value] : voices[0];
-            u.voice = chosen;
-            u.lang = chosen.lang;
-          } else {
-            reject(new Error("no english voices installed"));
-            return;
-          }
-
-          let started = false;
-          const watchdog = setTimeout(() => {
-            if (!started) reject(new Error("tts did not start"));
-          }, 1200);
-
-          u.onstart = () => {
-            started = true;
-            clearTimeout(watchdog);
-            resolve(u.voice ? u.voice.name : "Windows TTS");
-          };
-          u.onerror = () => {
-            clearTimeout(watchdog);
-            reject(new Error("tts error"));
-          };
-
-          window.speechSynthesis.speak(u);
-          try { window.speechSynthesis.resume(); } catch {}
-        }, 70);
-      });
-    }
-
-    async function speak(text, rate = 0.95, showStatus = false) {
-      const cleanText = String(text || "").trim();
-      if (!cleanText) return;
-      stopAllAudio();
-
-      const mode = document.getElementById("audioMode")?.value || "auto";
-      const q = encodeURIComponent(cleanText.slice(0, 180));
-      const youdaoUrl = `https://dict.youdao.com/dictvoice?audio=${q}&type=2`;
-      const googleUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${q}`;
-
-      if (mode === "browser") {
-        try {
-          const name = await playBrowserTTS(cleanText, rate, false);
-          if (showStatus) showToast(`🔊 Работает офлайн-голос: ${name}`);
-          return;
-        } catch {
-          showToast("В Windows не установлен английский офлайн-голос (Параметры → Время и язык → Речь → Добавить Английский).");
-          return;
-        }
-      }
-      if (mode === "youdao") {
-        try {
-          await playMp3Url(youdaoUrl, rate);
-          if (showStatus) showToast("🔊 Работает онлайн MP3 (Youdao)");
-          return;
-        } catch { showToast("Слабый интернет: Youdao MP3 не загрузился."); return; }
-      }
-      if (mode === "google") {
-        try {
-          await playMp3Url(googleUrl, rate);
-          if (showStatus) showToast("🔊 Работает онлайн MP3 (Google)");
-          return;
-        } catch { showToast("Слабый интернет: Google MP3 не загрузился."); return; }
-      }
-
-      // AUTO cascade (business-trip friendly!):
-      // 1) Instant OFFLINE local Windows English voice (0ms, no internet!)
-      try {
-        const name = await playBrowserTTS(cleanText, rate, true);
-        if (showStatus) showToast(`🔊 Офлайн-голос работает (интернет не нужен): ${name}`);
-        return;
-      } catch {}
-
-      // 2) Online MP3 (Youdao)
-      try {
-        await playMp3Url(youdaoUrl, rate);
-        if (showStatus) showToast("🔊 Работает онлайн MP3 (Youdao)");
-        return;
-      } catch {}
-
-      // 3) Online MP3 (Google)
-      try {
-        await playMp3Url(googleUrl, rate);
-        if (showStatus) showToast("🔊 Работает онлайн MP3 (Google)");
-        return;
-      } catch {}
-
-      // 4) Any browser voice left
-      try {
-        const name = await playBrowserTTS(cleanText, rate, false);
-        if (showStatus) showToast(`🔊 Работает голос: ${name}`);
-        return;
-      } catch {
-        const allCount = ("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []).length : 0;
-        showToast(`🔇 Нет интернета и в Windows нет английского офлайн-голоса (всего голосов: ${allCount}). Добавь English в Параметрах Windows → Речь!`);
-      }
-    }
-
-    function testAudio() {
-      speak("Hello! The engine is running smoothly.", 0.95, true);
-    }
-
-    // --- Storage helpers ---
-    function getSavedHW() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.hw) || "{}"); }
-      catch { return {}; }
-    }
-    function saveHWValue(itemId, val) {
-      const hw = getSavedHW();
-      hw[itemId] = val;
-      localStorage.setItem(STORAGE_KEYS.hw, JSON.stringify(hw));
-      markSaved();
-    }
-
-    function getAllCards() {
-      let custom = [];
-      try { custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.customCards) || "[]"); }
-      catch { custom = []; }
-      return [...DATA.flashcards, ...custom];
-    }
-
-    function getSRS() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.srs) || "{}"); }
-      catch { return {}; }
-    }
-    function saveSRS(srs) {
-      localStorage.setItem(STORAGE_KEYS.srs, JSON.stringify(srs));
-      markSaved();
-    }
-
-    // --- STEP 2 & 3: LESSONS (THEORY & HW) ---
-    function renderLessonSwitchers() {
-      ["lessonSwitcherTheory", "lessonSwitcherHW"].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.innerHTML = "";
-        DATA.lessons.forEach(l => {
-          const btn = document.createElement("button");
-          btn.className = "btn btn-sm " + (l.id === currentLessonId ? "btn-primary" : "");
-          const mark = l.status === "done" ? "✅" : (l.status === "current" ? "🔥" : "📌");
-          btn.textContent = `${mark} Урок ${l.number}: ${l.title.split(":")[0]}`;
-          btn.onclick = () => {
-            currentLessonId = l.id;
-            renderLessonSwitchers();
-            renderLessonTheory();
-            renderLessonHW();
-          };
-          el.appendChild(btn);
-        });
-      });
-    }
-
-    function renderLessonTheory() {
-      const lesson = DATA.lessons.find(l => l.id === currentLessonId) || DATA.lessons[0];
-      const container = document.getElementById("lessonTheoryContent");
-
+    // STAGE 1: RULE + VOCAB
+    function renderStage1Rule(main, dayObj, st) {
       let html = `
         <div class="card">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
-            <h2 style="margin:0;">Урок ${lesson.number}. ${esc(lesson.title)}</h2>
-            ${lesson.status === "done"
-              ? `<span class="badge badge-ok">Пройден • ${esc(lesson.score)}</span>`
-              : `<span class="badge badge-warn">Текущий урок</span>`}
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <span class="badge">Этап 1 из 4 • Теория (${esc(dayObj.duration)})</span>
+            <span class="badge badge-ok">День ${dayObj.day} из 7</span>
           </div>
-          ${lesson.feedback ? `<div class="feedback-banner"><strong>Разбор репетитора:</strong> ${esc(lesson.feedback)}</div>` : ""}
+          <h2>День ${dayObj.day}: ${esc(dayObj.title)}</h2>
+          <p class="muted" style="margin-top:0;">${esc(dayObj.subtitle)}</p>
       `;
 
-      lesson.rules.forEach(rule => {
-        html += `
-          <div class="rule-box">
-            <h3>${esc(rule.heading)}</h3>
-            <p style="margin:0 0 8px;">${esc(rule.text)}</p>
-        `;
-        rule.examples.forEach(ex => {
+      dayObj.rules.forEach(r => {
+        html += `<div class="rule-box"><h3>${esc(r.heading)}</h3><p style="margin:0 0 8px;">${esc(r.text)}</p>`;
+        r.examples.forEach(ex => {
           html += `
             <div class="example-row">
               <div>
@@ -1825,498 +929,320 @@
                 <div class="example-ru">${esc(ex.ru)}</div>
               </div>
               <div style="display:flex; gap:6px;">
-                <button class="btn btn-sm" title="Обычно" onclick="speak('${jsArg(ex.en)}', 0.95)">🔊</button>
-                <button class="btn btn-sm" title="Медленно" onclick="speak('${jsArg(ex.en)}', 0.62)">🐢</button>
+                <button class="btn btn-sm" onclick="speak('${jsArg(ex.en)}', 0.95)">🔊</button>
+                <button class="btn btn-sm" onclick="speak('${jsArg(ex.en)}', 0.62)">🐢</button>
               </div>
-            </div>
-          `;
+            </div>`;
         });
         html += `</div>`;
       });
 
-      html += `</div>`;
-
       html += `
-        <div class="card">
-          <h3>📝 Словарь урока (нажми 🔊 чтобы послушать и повторить вслух)</h3>
-          <div class="vocab-grid">
-      `;
-      lesson.vocab.forEach(v => {
-        const cleanEn = v.en.split("(")[0].split("/")[0].trim();
-        html += `
-          <div class="vocab-item">
-            <div>
-              <div class="example-en">${esc(v.en)}</div>
-              <div class="example-ru">${esc(v.ru)}</div>
-            </div>
-            <div style="display:flex; gap:5px;">
-              <button class="btn btn-sm" title="Послушать" onclick="speak('${jsArg(cleanEn)}', 0.9)">🔊</button>
-              <button class="btn btn-sm" title="Добавить в карточки" onclick="quickAddCard('${jsArg(v.ru)}', '${jsArg(v.en)}', 'Из урока ${lesson.number}')">+</button>
-            </div>
-          </div>
-        `;
-      });
-      html += `
-          </div>
-          <div class="next-step-bar">
-            <button class="btn" onclick="goStep('step1')">← Назад к карточкам</button>
-            <button class="btn btn-success btn-lg" onclick="completeAndGo('step2', 'step3')">✅ Правило понятно → Шаг 3: Домашка</button>
-          </div>
+        <h3 style="margin-top:18px;">📝 Слова сегодняшнего дня (нажми 🔊 и повтори вслух)</h3>
+        <div class="vocab-grid">
+          ${dayObj.vocab.map(v => {
+            const clean = v.en.split("(")[0].split("→")[0].split("/")[0].trim();
+            return `
+              <div class="vocab-item">
+                <div>
+                  <div class="example-en">${esc(v.en)}</div>
+                  <div class="example-ru">${esc(v.ru)}</div>
+                </div>
+                <button class="btn btn-sm" onclick="speak('${jsArg(clean)}', 0.9)">🔊</button>
+              </div>`;
+          }).join("")}
+        </div>
+        <div class="next-bar">
+          <span class="muted">Не зубри наизусть — сейчас сразу закрепим в быстрой кликалке!</span>
+          <button class="btn btn-success btn-lg" onclick="completeStage(1)">✅ Понял правило → Этап 2: Тренажёр</button>
+        </div>
         </div>
       `;
-
-      container.innerHTML = html;
+      main.innerHTML = html;
     }
 
-    function renderLessonHW() {
-      const lesson = DATA.lessons.find(l => l.id === currentLessonId) || DATA.lessons[0];
-      const savedHW = getSavedHW();
-      const container = document.getElementById("lessonHWContent");
+    // STAGE 2: RAPID DRILLS + SENTENCE BUILDER
+    function renderStage2Trainer(main, dayObj, st) {
+      const totalDrills = dayObj.drills.length;
+      const totalBuilders = dayObj.builders.length;
+      const drillsFinished = drillQueue.length === 0;
+      const buildersFinished = builderDoneSet.size >= Math.min(2, totalBuilders);
+      const prog = getDayProg(st, viewingDayNum);
+      const canAdvance = prog.s2 || (drillsFinished && buildersFinished);
 
-      let html = `
+      main.innerHTML = `
         <div class="card">
-          <h2>✍️ Домашнее задание — Урок ${lesson.number}</h2>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+            <span class="badge">Этап 2 из 4 • Закрепление на автомат</span>
+            <span class="badge ${canAdvance ? "badge-ok" : "badge-warn"}">
+              Выбор: ${drillDoneCount}/${totalDrills} • Пазлы: ${builderDoneSet.size}/${totalBuilders}
+            </span>
+          </div>
+          <h2>⚡ Тренажёр Дня ${dayObj.day}</h2>
           <p class="muted" style="margin-top:0;">
-            Переведи сам (если забыл правило — можно вернуться на «Шаг 2» сверху). Ответы сохраняются автоматически.
+            Пройди <strong>${totalDrills} быстрых кликов</strong> и собери минимум <strong>2 фразы из плиток</strong> — после этого откроется Этап 3 (Карточки)!
           </p>
-      `;
 
-      lesson.homework.forEach((item, idx) => {
-        const val = savedHW[item.id] !== undefined ? savedHW[item.id] : (item.userSaved || "");
-        html += `
-          <div class="hw-item">
-            <div class="hw-prompt">${idx + 1}. ${esc(item.prompt)}</div>
-            <div class="hw-input-row">
-              <input type="text" id="input_${item.id}" value="${esc(val)}" placeholder="Напиши перевод по-английски..." oninput="saveHWValue('${item.id}', this.value)" />
-              <button class="btn btn-sm" onclick="toggleHint('${item.id}')">💡 Подсказка</button>
-              <button class="btn btn-sm" onclick="selfCheckItem('${lesson.id}', '${item.id}')">✓ Сверить</button>
-            </div>
-            <div class="hw-hint" id="hint_${item.id}">Подсказка: ${esc(item.hint)}</div>
-            <div class="hw-check" id="check_${item.id}"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <button class="btn btn-sm ${trainerSubMode === "choice" ? "btn-primary" : ""}" onclick="setTrainerMode('choice')">
+              ⚡ Быстрый выбор (${drillDoneCount}/${totalDrills}) ${drillsFinished ? "✅" : ""}
+            </button>
+            <button class="btn btn-sm ${trainerSubMode === "builder" ? "btn-primary" : ""}" onclick="setTrainerMode('builder')">
+              🧩 Собери фразу (${builderDoneSet.size}/${totalBuilders}) ${buildersFinished ? "✅" : ""}
+            </button>
           </div>
-        `;
-      });
 
-      html += `
-          <div class="actions-bar">
-            <button class="btn btn-primary btn-lg" onclick="copyHomework('${lesson.id}')">📋 1. Скопировать ДЗ для чата</button>
-            <button class="btn" onclick="downloadHomeworkJSON('${lesson.id}')">💾 Сохранить файлом (.json)</button>
-            <button class="btn" onclick="checkAllHomework('${lesson.id}')">✓ Самопроверка всех</button>
-          </div>
-          <div class="next-step-bar">
-            <button class="btn" onclick="goStep('step2')">← Назад к правилу</button>
-            <button class="btn btn-success btn-lg" onclick="completeAndGo('step3', 'step4')">✅ ДЗ готово → Шаг 4: Читалка</button>
+          <div id="trainerStageBody"></div>
+
+          <div class="next-bar">
+            <button class="btn" onclick="selectStage(1)">← Назад к правилу</button>
+            <button class="btn btn-success btn-lg" ${canAdvance ? "" : "disabled"} onclick="completeStage(2)">
+              ${canAdvance ? "✅ Тренажёр пройден → Этап 3: Карточки" : "🔒 Заверши выбор и 2 пазла выше"}
+            </button>
           </div>
         </div>
       `;
 
-      container.innerHTML = html;
+      if (trainerSubMode === "choice") renderChoiceInner(dayObj);
+      else renderBuilderInner(dayObj);
     }
 
-    function toggleHint(itemId) {
-      const el = document.getElementById("hint_" + itemId);
-      el.style.display = el.style.display === "block" ? "none" : "block";
+    function setTrainerMode(m) {
+      trainerSubMode = m;
+      if (m === "builder") initBuilderItem();
+      renderActiveStage();
+    }
+
+    function renderChoiceInner(dayObj) {
+      const box = document.getElementById("trainerStageBody");
+      if (drillQueue.length === 0) {
+        box.innerHTML = `
+          <div class="stage-box">
+            <div style="font-size:1.25rem; font-weight:800; color:var(--accent-2); margin-bottom:10px;">✅ Все ${dayObj.drills.length} вопросов пройдены!</div>
+            <p class="muted">Теперь переключись на <strong>🧩 Собери фразу</strong> выше (достаточно собрать 2 фразы)!</p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+              <button class="btn btn-primary" onclick="setTrainerMode('builder')">🧩 Перейти к пазлам →</button>
+              <button class="btn btn-sm" onclick="drillQueue=[...DATA.days.find(d=>d.day===viewingDayNum).drills]; drillDoneCount=0; renderActiveStage();">🔄 Пройти ещё раз</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const item = drillQueue[0];
+      drillLocked = false;
+      box.innerHTML = `
+        <div class="stage-box">
+          <div class="muted" style="font-size:0.95rem; margin-bottom:6px;">${esc(item.ru)}</div>
+          <div class="big-prompt">${esc(item.sentence)}</div>
+          <div class="drill-options">
+            ${item.options.map((opt, idx) => `<button class="drill-opt" id="dopt_${idx}" onclick="answerDrill(${idx})">${esc(opt)}</button>`).join("")}
+          </div>
+          <div class="fb-box" id="drillFb"></div>
+          <div id="drillNextBtn" style="margin-top:12px; display:none;">
+            <button class="btn btn-primary" onclick="renderActiveStage()">Следующий вопрос →</button>
+          </div>
+        </div>`;
+    }
+
+    function answerDrill(idx) {
+      if (drillLocked || drillQueue.length === 0) return;
+      drillLocked = true;
+      const item = drillQueue[0];
+      const ok = idx === item.correct;
+      const full = item.sentence.replace("___", item.options[item.correct]);
+      document.getElementById("dopt_" + item.correct)?.classList.add("correct");
+      const fb = document.getElementById("drillFb");
+      if (ok) {
+        drillDoneCount++;
+        drillQueue.shift();
+        fb.className = "fb-box ok";
+        fb.innerHTML = `✅ <strong>Верно!</strong> ${esc(full)}<br><span class="muted">${esc(item.explain)}</span>`;
+      } else {
+        document.getElementById("dopt_" + idx)?.classList.add("wrong");
+        const missed = drillQueue.shift();
+        drillQueue.splice(Math.min(2, drillQueue.length), 0, missed);
+        fb.className = "fb-box err";
+        fb.innerHTML = `❌ <strong>Правильно: ${esc(item.options[item.correct])}</strong><br>${esc(item.explain)}<br><small>(Верну этот вопрос чуть позже!)</small>`;
+      }
+      speak(full, 0.94);
+      document.getElementById("drillNextBtn").style.display = "block";
+    }
+
+    function initBuilderItem() {
+      const dayObj = DATA.days.find(d => d.day === viewingDayNum) || DATA.days[0];
+      const item = dayObj.builders[builderIdx % dayObj.builders.length];
+      builderPicked = [];
+      builderShuffled = item.chunks.map((text, i) => ({ text, i }));
+      for (let i = builderShuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [builderShuffled[i], builderShuffled[j]] = [builderShuffled[j], builderShuffled[i]];
+      }
+    }
+
+    function renderBuilderInner(dayObj) {
+      const box = document.getElementById("trainerStageBody");
+      const item = dayObj.builders[builderIdx % dayObj.builders.length];
+      const pickedHtml = builderPicked.length
+        ? builderPicked.map((sIdx, pos) => `<button class="tile-btn picked" onclick="builderPicked.splice(${pos},1); renderActiveStage();">${esc(builderShuffled[sIdx].text)}</button>`).join("")
+        : `<span class="muted" style="font-size:0.9rem;">Нажимай на слова ниже в правильном порядке...</span>`;
+      const bankHtml = builderShuffled.map((t, sIdx) => {
+        const used = builderPicked.includes(sIdx);
+        return `<button class="tile-btn ${used ? "used" : ""}" onclick="if(!builderPicked.includes(${sIdx})){builderPicked.push(${sIdx}); renderActiveStage();}">${esc(t.text)}</button>`;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="stage-box">
+          <div class="muted" style="font-size:0.84rem; margin-bottom:6px;">Пазл ${(builderIdx % dayObj.builders.length) + 1} из ${dayObj.builders.length}</div>
+          <div class="big-prompt" style="font-size:1.22rem;">${esc(item.ru)}</div>
+          <div class="builder-answer">${pickedHtml}</div>
+          <div class="builder-bank">${bankHtml}</div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+            <button class="btn btn-primary" onclick="checkBuilder()">✓ Проверить</button>
+            <button class="btn btn-sm" onclick="builderPicked=[]; renderActiveStage();">↺ Сбросить</button>
+            <button class="btn btn-sm" onclick="builderIdx++; initBuilderItem(); renderActiveStage();">⏭️ Другая фраза</button>
+          </div>
+          <div class="fb-box" id="builderFb"></div>
+        </div>`;
     }
 
     function normalizeEn(str) {
-      return (str || "")
-        .toLowerCase()
-        .replace(/i'm/g, "i am")
-        .replace(/don't/g, "do not")
-        .replace(/doesn't/g, "does not")
-        .replace(/didn't/g, "did not")
-        .replace(/wasn't/g, "was not")
-        .replace(/weren't/g, "were not")
-        .replace(/i'll/g, "i will")
-        .replace(/[^a-z0-9\s]/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
+      return String(str || "").toLowerCase()
+        .replace(/i'm/g, "i am").replace(/don't/g, "do not").replace(/doesn't/g, "does not")
+        .replace(/didn't/g, "did not").replace(/wasn't/g, "was not").replace(/weren't/g, "were not")
+        .replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
     }
 
-    function selfCheckItem(lessonId, itemId) {
-      const lesson = DATA.lessons.find(l => l.id === lessonId);
-      const item = lesson.homework.find(h => h.id === itemId);
-      const userVal = (document.getElementById("input_" + itemId)?.value || "").trim();
-      const box = document.getElementById("check_" + itemId);
-      if (!userVal) {
-        box.className = "hw-check review";
-        box.innerHTML = `Сначала напиши свой вариант, а потом сверяй 🙂`;
-        return;
-      }
-      const isExact = normalizeEn(userVal) === normalizeEn(item.answer);
-      if (isExact) {
-        box.className = "hw-check ok";
-        box.innerHTML = `✅ Отлично! Эталон: <strong>${esc(item.answer)}</strong> <button class="btn btn-sm" style="margin-left:8px;" onclick="speak('${jsArg(item.answer)}', 0.92)">🔊 Послушать</button>`;
+    function checkBuilder() {
+      const dayObj = DATA.days.find(d => d.day === viewingDayNum) || DATA.days[0];
+      const item = dayObj.builders[builderIdx % dayObj.builders.length];
+      const user = builderPicked.map(i => builderShuffled[i].text).join(" ");
+      const fb = document.getElementById("builderFb");
+      if (!user) { fb.className = "fb-box err"; fb.textContent = "Сначала нажми на слова выше!"; return; }
+      if (normalizeEn(user) === normalizeEn(item.answer)) {
+        builderDoneSet.add(item.id);
+        speak(item.answer, 0.94);
+        fb.className = "fb-box ok";
+        fb.innerHTML = `✅ <strong>Идеально!</strong> ${esc(item.answer)} <button class="btn btn-sm" style="margin-left:8px;" onclick="builderIdx++; initBuilderItem(); renderActiveStage();">Дальше →</button>`;
+        // Re-check advance button cleanly after short pause if newly unlocked
+        const canUnlock = drillQueue.length === 0 && builderDoneSet.size >= Math.min(2, dayObj.builders.length);
+        if (canUnlock) {
+          setTimeout(() => { builderIdx++; initBuilderItem(); renderActiveStage(); }, 1300);
+        }
       } else {
-        box.className = "hw-check review";
-        box.innerHTML = `🔍 Эталон: <strong>${esc(item.answer)}</strong> <span class="muted">(если написал иначе — всё равно отправь мне в чат, я проверю!)</span> <button class="btn btn-sm" style="margin-left:8px;" onclick="speak('${jsArg(item.answer)}', 0.92)">🔊</button>`;
+        speak(item.answer, 0.9);
+        fb.className = "fb-box err";
+        fb.innerHTML = `❌ Порядок чуть другой. Правильно: <strong>${esc(item.answer)}</strong>`;
       }
     }
 
-    function checkAllHomework(lessonId) {
-      const lesson = DATA.lessons.find(l => l.id === lessonId);
-      lesson.homework.forEach(h => selfCheckItem(lessonId, h.id));
-    }
-
-    function buildHomeworkPayload(lessonId) {
-      const lesson = DATA.lessons.find(l => l.id === lessonId);
-      const savedHW = getSavedHW();
-      return {
-        lessonId: lesson.id,
-        lessonNumber: lesson.number,
-        lessonTitle: lesson.title,
-        submittedAt: new Date().toISOString(),
-        answers: lesson.homework.map((h, i) => ({
-          number: i + 1,
-          prompt_ru: h.prompt,
-          student_answer: (savedHW[h.id] !== undefined ? savedHW[h.id] : (h.userSaved || "")).trim()
-        }))
-      };
-    }
-
-    function copyHomework(lessonId) {
-      const payload = buildHomeworkPayload(lessonId);
-      const lines = [
-        `Проверь ДЗ — Урок ${payload.lessonNumber}: ${payload.lessonTitle}`,
-        ...payload.answers.map(a => `${a.number}. ${a.student_answer || "(не заполнено)"}  [Задание: ${a.prompt_ru}]`)
-      ];
-      const text = lines.join("\n");
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => showToast("📋 ДЗ скопировано! Вставь (Ctrl+V) в чат."));
-      } else {
-        prompt("Скопируй ответы (Ctrl+C):", text);
-      }
-    }
-
-    function downloadHomeworkJSON(lessonId) {
-      const payload = buildHomeworkPayload(lessonId);
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `homework_${lessonId}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast(`💾 Файл homework_${lessonId}.json сохранён!`);
-    }
-
-    // --- STEP 1: FLASHCARDS ---
+    // STAGE 3: FLASHCARDS (ONLY UNLOCKED DAYS!)
     let activeCard = null;
-
-    function getDueCards() {
-      const all = getAllCards();
-      const srs = getSRS();
+    function renderStage3Cards(main, dayObj, st) {
+      const allUnlocked = getUnlockedCards(st);
       const now = Date.now();
-      return all.filter(c => !srs[c.id] || srs[c.id].due <= now);
-    }
+      const due = allUnlocked.filter(c => !st.srs[c.id] || st.srs[c.id].due <= now);
+      const learned = allUnlocked.filter(c => st.srs[c.id] && st.srs[c.id].intervalDays >= 1).length;
+      const prog = getDayProg(st, viewingDayNum);
+      const canAdvance = prog.s3 || due.length === 0;
 
-    function renderFlashcards() {
-      const all = getAllCards();
-      const srs = getSRS();
-      const due = getDueCards();
-      const learned = all.filter(c => srs[c.id] && srs[c.id].intervalDays >= 1).length;
-
-      document.getElementById("fcStats").innerHTML = `
-        <div class="stat-pill">Всего карточек: <strong>${all.length}</strong></div>
-        <div class="stat-pill">В очереди сейчас: <strong style="color:var(--warn)">${due.length}</strong></div>
-        <div class="stat-pill">Уже запомнил: <strong style="color:var(--accent-2)">${learned}</strong></div>
-      `;
-      renderCardList();
-
-      const stage = document.getElementById("fcStage");
+      let stageHtml = "";
       if (due.length === 0) {
-        stage.innerHTML = `
-          <div style="font-size:1.25rem; font-weight:700; color:var(--accent-2); margin-bottom:10px;">🎉 Все карточки на сегодня повторены!</div>
-          <p class="muted">Жми зелёную кнопку «Перейти к Шагу 2» ниже.</p>
-        `;
-        return;
+        activeCard = null;
+        stageHtml = `
+          <div class="stage-box">
+            <div style="font-size:1.3rem; font-weight:800; color:var(--accent-2); margin-bottom:10px;">🎉 Все карточки на сегодня повторены!</div>
+            <p class="muted">Отличная память! Переходи к финальному Этапу 4 (Текст + ДЗ).</p>
+          </div>`;
+      } else {
+        activeCard = due[0];
+        stageHtml = `
+          <div class="stage-box">
+            <div class="muted" style="font-size:0.86rem; margin-bottom:8px;">Скажи эту фразу по-английски вслух (осталось сегодня: ${due.length}):</div>
+            <div class="big-prompt">${esc(activeCard.ru)}</div>
+            <button class="btn btn-primary btn-lg" id="showAnsBtn" onclick="revealCard()">👁️ Показать ответ и озвучить</button>
+            <div id="fcBack" style="display:none; margin-top:18px; padding-top:18px; border-top:1px dashed var(--border);">
+              <div class="big-answer">${esc(activeCard.en)}</div>
+              <div class="muted" style="font-size:0.92rem; margin-bottom:12px;">${esc(activeCard.note || "")}</div>
+              <div style="display:flex; justify-content:center; gap:8px; margin-bottom:12px;">
+                <button class="btn btn-sm" onclick="speak('${jsArg(activeCard.en)}', 0.95)">🔊 Обычно</button>
+                <button class="btn btn-sm" onclick="speak('${jsArg(activeCard.en)}', 0.62)">🐢 Медленно</button>
+              </div>
+              <div class="rate-grid">
+                <button class="rate-btn btn-danger" onclick="rateCard('again')"><strong>❌ Не вспомнил</strong><small>Через 15 сек</small></button>
+                <button class="rate-btn btn-warn" onclick="rateCard('hard')"><strong>😓 Еле вспомнил</strong><small>Через 10 мин</small></button>
+                <button class="rate-btn btn-primary" onclick="rateCard('good')"><strong>👍 Вспомнил</strong><small>Завтра</small></button>
+                <button class="rate-btn btn-success" onclick="rateCard('easy')"><strong>⚡ Легко!</strong><small>Через 4 дня</small></button>
+              </div>
+            </div>
+          </div>`;
       }
 
-      activeCard = due[0];
-      stage.innerHTML = `
-        <div class="muted" style="font-size:0.86rem; margin-bottom:8px;">Попробуй сказать по-английски вслух:</div>
-        <div class="fc-front">${esc(activeCard.ru)}</div>
-        <button class="btn btn-primary btn-lg" id="showAnsBtn" onclick="showCardAnswer()">👁️ Показать ответ и озвучить</button>
-        <div class="fc-back" id="fcBack">
-          <div class="fc-en">${esc(activeCard.en)}</div>
-          <div class="fc-note">${esc(activeCard.note || "")}</div>
-          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:18px;">
-            <button class="btn btn-sm" onclick="speak('${jsArg(activeCard.en)}', 0.95)">🔊 Ещё раз (обычно)</button>
-            <button class="btn btn-sm" onclick="speak('${jsArg(activeCard.en)}', 0.62)">🐢 Медленно</button>
+      const listRows = allUnlocked.slice().reverse().map(c => `
+        <div class="vocab-item">
+          <div>
+            <div class="example-en">${esc(c.en)}</div>
+            <div class="example-ru">${esc(c.ru)}</div>
           </div>
-          <div class="muted" style="font-size:0.84rem; margin-bottom:10px;">Выбери, как хорошо ты вспомнил — программа сама запланирует следующее повторение:</div>
-          <div class="rate-grid">
-            <button class="rate-btn btn-danger" onclick="rateCard('again')">
-              <strong>❌ Не вспомнил</strong>
-              <small>Покажу снова через 15 сек</small>
+          <button class="btn btn-sm" onclick="speak('${jsArg(c.en)}', 0.92)">🔊</button>
+        </div>`).join("");
+
+      main.innerHTML = `
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <span class="badge">Этап 3 из 4 • Умные карточки</span>
+            <span class="badge badge-ok">Открыто карточек: ${allUnlocked.length} • Выучено: ${learned}</span>
+          </div>
+          <h2>🃏 Карточки открытых дней (без лишней свалки)</h2>
+          ${stageHtml}
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-sm" onclick="cardListOpen=!cardListOpen; renderActiveStage();">
+              ${cardListOpen ? "🙈 Скрыть список карточек" : `📚 Показать все открытые карточки (${allUnlocked.length})`}
             </button>
-            <button class="rate-btn btn-warn" onclick="rateCard('hard')">
-              <strong>😓 Еле вспомнил</strong>
-              <small>Покажу через 10 минут</small>
-            </button>
-            <button class="rate-btn btn-primary" onclick="rateCard('good')">
-              <strong>👍 Вспомнил</strong>
-              <small>Повторим через 1–3 дня</small>
-            </button>
-            <button class="rate-btn btn-success" onclick="rateCard('easy')">
-              <strong>⚡ Очень легко</strong>
-              <small>Уберу на 4+ дня</small>
+            <button class="btn btn-sm" onclick="resetCardsQueue()">🔄 Повторить ещё раз</button>
+          </div>
+          <div style="display:${cardListOpen ? "flex" : "none"}; flex-direction:column; gap:8px; margin-top:14px; max-height:360px; overflow-y:auto;">
+            ${listRows}
+          </div>
+          <div class="next-bar">
+            <button class="btn" onclick="selectStage(2)">← Назад к тренажёру</button>
+            <button class="btn btn-success btn-lg" ${canAdvance ? "" : "disabled"} onclick="completeStage(3)">
+              ${canAdvance ? "✅ Карточки готовы → Этап 4: Текст и ДЗ" : `🔒 Повтори оставшиеся карточки (${due.length})`}
             </button>
           </div>
         </div>
       `;
     }
 
-    function showCardAnswer() {
+    function revealCard() {
       document.getElementById("showAnsBtn").style.display = "none";
-      document.getElementById("fcBack").classList.add("visible");
+      document.getElementById("fcBack").style.display = "block";
       if (activeCard) speak(activeCard.en, 0.92);
     }
 
     function rateCard(quality) {
       if (!activeCard) return;
-      const srs = getSRS();
-      const prev = srs[activeCard.id] || { intervalDays: 0, reps: 0 };
+      const st = getState();
+      const prev = st.srs[activeCard.id] || { intervalDays: 0, reps: 0 };
       const now = Date.now();
-      let nextDue = now;
-      let intervalDays = prev.intervalDays;
-
-      if (quality === "again") {
-        nextDue = now + 15 * 1000;
-        intervalDays = 0;
-      } else if (quality === "hard") {
-        nextDue = now + 10 * 60 * 1000;
-        intervalDays = 0.5;
-      } else if (quality === "good") {
-        intervalDays = prev.intervalDays < 1 ? 1 : Math.round(prev.intervalDays * 2.2);
-        nextDue = now + intervalDays * 24 * 3600 * 1000;
-      } else if (quality === "easy") {
-        intervalDays = prev.intervalDays < 1 ? 4 : Math.round(prev.intervalDays * 3);
-        nextDue = now + intervalDays * 24 * 3600 * 1000;
-      }
-
-      srs[activeCard.id] = { due: nextDue, intervalDays, reps: prev.reps + 1, lastQuality: quality };
-      saveSRS(srs);
-
-      const st = getRouteState();
-      st.warmupCount = (st.warmupCount || 0) + 1;
-      if (st.warmupCount >= 5) st.done.step1 = true;
-      saveRouteState(st);
-
-      renderFlashcards();
+      let nextDue = now, intervalDays = prev.intervalDays;
+      if (quality === "again") { nextDue = now + 15000; intervalDays = 0; }
+      else if (quality === "hard") { nextDue = now + 600000; intervalDays = 0.5; }
+      else if (quality === "good") { intervalDays = prev.intervalDays < 1 ? 1 : Math.round(prev.intervalDays * 2.2); nextDue = now + intervalDays * 86400000; }
+      else if (quality === "easy") { intervalDays = prev.intervalDays < 1 ? 4 : Math.round(prev.intervalDays * 3); nextDue = now + intervalDays * 86400000; }
+      st.srs[activeCard.id] = { due: nextDue, intervalDays, reps: prev.reps + 1, lastQuality: quality };
+      saveState(st);
+      renderActiveStage();
     }
 
-    function resetDueCards() {
-      localStorage.removeItem(STORAGE_KEYS.srs);
-      renderFlashcards();
-      showToast("Все карточки снова в очереди!");
+    function resetCardsQueue() {
+      const st = getState();
+      st.srs = {};
+      saveState(st);
+      renderActiveStage();
+      showToast("Карточки снова в очереди!");
     }
 
-    function quickAddCard(ru, en, note) {
-      let custom = [];
-      try { custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.customCards) || "[]"); }
-      catch { custom = []; }
-      if (getAllCards().some(c => c.en.toLowerCase() === en.toLowerCase())) {
-        showToast("Эта фраза уже есть в карточках!");
-        return;
-      }
-      custom.push({ id: "u_" + Date.now(), ru, en, note: note || "Добавлено вручную" });
-      localStorage.setItem(STORAGE_KEYS.customCards, JSON.stringify(custom));
-      markSaved();
-      renderFlashcards();
-      showToast(`Добавлено в карточки: ${en}`);
-    }
-
-    function addCustomCard() {
-      const ru = document.getElementById("newCardRu").value.trim();
-      const en = document.getElementById("newCardEn").value.trim();
-      const note = document.getElementById("newCardNote").value.trim();
-      if (!ru || !en) {
-        showToast("Заполни оба поля: по-русски и по-английски");
-        return;
-      }
-      quickAddCard(ru, en, note);
-      document.getElementById("newCardRu").value = "";
-      document.getElementById("newCardEn").value = "";
-      document.getElementById("newCardNote").value = "";
-    }
-
-    function exportAnkiTSV() {
-      const rows = getAllCards().map(c =>
-        `${c.ru.replace(/\t/g, " ")}\t${c.en.replace(/\t/g, " ")}\t${(c.note || "").replace(/\t/g, " ")}`
-      );
-      const blob = new Blob([rows.join("\n")], { type: "text/tab-separated-values;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "anki_deck.tsv";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Колода anki_deck.tsv скачана!");
-    }
-
-    function toggleCardList() {
-      const wrap = document.getElementById("cardListWrap");
-      const btn = document.getElementById("toggleCardListBtn");
-      const isOpen = wrap.style.display === "block";
-      wrap.style.display = isOpen ? "none" : "block";
-      btn.textContent = isOpen ? "👁️ Показать список" : "🙈 Скрыть список";
-      if (!isOpen) renderCardList();
-    }
-
-    function deleteCustomCard(cardId) {
-      let custom = [];
-      try { custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.customCards) || "[]"); }
-      catch { custom = []; }
-      custom = custom.filter(c => c.id !== cardId);
-      localStorage.setItem(STORAGE_KEYS.customCards, JSON.stringify(custom));
-      markSaved();
-      renderFlashcards();
-      showToast("Карточка удалена.");
-    }
-
-    function renderCardList() {
-      const body = document.getElementById("cardListBody");
-      const btn = document.getElementById("toggleCardListBtn");
-      const all = getAllCards();
-      const srs = getSRS();
-      let customIds = new Set();
-      try {
-        (JSON.parse(localStorage.getItem(STORAGE_KEYS.customCards) || "[]")).forEach(c => customIds.add(c.id));
-      } catch {}
-
-      if (btn) {
-        const isOpen = document.getElementById("cardListWrap")?.style.display === "block";
-        btn.textContent = isOpen ? `🙈 Скрыть список (${all.length})` : `👁️ Показать список (${all.length})`;
-      }
-      if (!body) return;
-
-      const q = (document.getElementById("cardSearchInput")?.value || "").toLowerCase().trim();
-      const filter = document.getElementById("cardListFilter")?.value || "all";
-
-      const filtered = all.filter(c => {
-        const isCustom = customIds.has(c.id);
-        const st = srs[c.id];
-        if (filter === "custom" && !isCustom) return false;
-        if (filter === "hard" && !(st && (st.lastQuality === "again" || st.lastQuality === "hard"))) return false;
-        if (filter === "learned" && !(st && st.intervalDays >= 1)) return false;
-        if (q && !c.en.toLowerCase().includes(q) && !c.ru.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        body.innerHTML = `<div class="muted" style="padding:12px; text-align:center;">По этому фильтру карточек пока нет.</div>`;
-        return;
-      }
-
-      body.innerHTML = filtered.slice().reverse().map(c => {
-        const isCustom = customIds.has(c.id);
-        const st = srs[c.id];
-        let tag = `<span class="badge">Новое</span>`;
-        if (st && st.intervalDays >= 1) tag = `<span class="badge badge-ok">Выучено</span>`;
-        else if (st && (st.lastQuality === "again" || st.lastQuality === "hard")) tag = `<span class="badge badge-warn">Сложное</span>`;
-
-        return `
-          <div class="vocab-item" style="align-items:flex-start;">
-            <div style="flex:1;">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:2px;">
-                <span class="example-en">${esc(c.en)}</span>
-                ${tag}
-                ${isCustom ? `<span class="badge" style="background:rgba(167,139,250,0.16); color:#c4b5fd; border-color:rgba(167,139,250,0.35);">Моё</span>` : ""}
-              </div>
-              <div class="example-ru">${esc(c.ru)}</div>
-              ${c.note ? `<div class="muted" style="font-size:0.78rem; margin-top:2px;">${esc(c.note)}</div>` : ""}
-            </div>
-            <div style="display:flex; gap:5px; flex-shrink:0;">
-              <button class="btn btn-sm" title="Послушать" onclick="speak('${jsArg(c.en)}', 0.92)">🔊</button>
-              ${isCustom ? `<button class="btn btn-sm btn-danger" title="Удалить свою карточку" onclick="deleteCustomCard('${jsArg(c.id)}')">🗑️</button>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // --- STEP 4: READER ---
-    function getReadDone() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.readDone);
-        if (raw === null) return { "read-1": true, "read-2": true, "read-3": true };
-        return JSON.parse(raw || "{}");
-      }
-      catch { return { "read-1": true, "read-2": true, "read-3": true }; }
-    }
-    function saveReadDone(obj) {
-      localStorage.setItem(STORAGE_KEYS.readDone, JSON.stringify(obj));
-      markSaved();
-    }
-
-    function initReader(keepId = null) {
-      const sel = document.getElementById("readingSelect");
-      const done = getReadDone();
-      sel.innerHTML = "";
-
-      // Sort: UNREAD (new) texts at the TOP, READ texts at the BOTTOM!
-      const sorted = [...DATA.readings].sort((a, b) => {
-        const aDone = done[a.id] ? 1 : 0;
-        const bDone = done[b.id] ? 1 : 0;
-        return aDone - bDone;
-      });
-
-      sorted.forEach(r => {
-        const opt = document.createElement("option");
-        opt.value = r.id;
-        const isDone = Boolean(done[r.id]);
-        opt.textContent = `${isDone ? "✅ [Прочитано] " : "🆕 "}${r.title} (${r.level})`;
-        sel.appendChild(opt);
-      });
-
-      if (keepId && sorted.some(r => r.id === keepId)) {
-        sel.value = keepId;
-      } else if (sorted.length > 0) {
-        sel.value = sorted[0].id; // Always auto-select the top NEW unread text!
-      }
-      renderReading();
-    }
-
-    function updateReadDoneButton(readingId) {
-      const btn = document.getElementById("toggleReadDoneBtn");
-      if (!btn) return;
-      const done = getReadDone();
-      if (done[readingId]) {
-        btn.textContent = "↩️ Вернуть в новые";
-        btn.className = "btn btn-sm btn-warn";
-      } else {
-        btn.textContent = "☑️ Отметить прочитанным";
-        btn.className = "btn btn-sm btn-success";
-      }
-    }
-
-    function toggleCurrentReadingDone() {
-      const id = document.getElementById("readingSelect").value;
-      if (!id) return;
-      const done = getReadDone();
-      if (done[id]) {
-        delete done[id];
-        showToast("Текст возвращён в список новых!");
-      } else {
-        done[id] = true;
-        showToast("✅ Текст отмечен прочитанным и перенесён вниз списка!");
-      }
-      saveReadDone(done);
-      initReader(); // Automatically switches to next unread text at the top!
-    }
-
-    function markCurrentReadingDoneAndGo() {
-      const id = document.getElementById("readingSelect").value;
-      if (id) {
-        const done = getReadDone();
-        done[id] = true;
-        saveReadDone(done);
-        initReader();
-      }
-      completeAndGo("step4", "step5");
-    }
-
+    // STAGE 4: 1 READING TEXT + 5 HOMEWORK ITEMS + FINISH DAY BUTTON
     function tokenizeSentence(en) {
       return en.split(/(\s+)/).map(chunk => {
         if (/^\s+$/.test(chunk)) return chunk;
@@ -2326,36 +1252,64 @@
       }).join("");
     }
 
-    function renderReading() {
-      const id = document.getElementById("readingSelect").value;
-      const reading = DATA.readings.find(r => r.id === id) || DATA.readings[0];
-      updateReadDoneButton(reading.id);
-      const body = document.getElementById("readingBody");
-      body.innerHTML = reading.sentences.map((s, i) => `
+    function renderStage4ReadAndHW(main, dayObj, st) {
+      const isAlreadyDone = Boolean(st.completedDays[String(dayObj.day)]);
+      const sentencesHtml = dayObj.reading.sentences.map((s, i) => `
         <div class="reader-sentence">
           <div class="reader-top">
             <div class="reader-en">${tokenizeSentence(s.en)}</div>
             <div style="display:flex; gap:5px; flex-shrink:0;">
-              <button class="btn btn-sm" title="Слушать обычно" onclick="speak('${jsArg(s.en)}', 0.92)">🔊</button>
-              <button class="btn btn-sm" title="Слушать медленно" onclick="speak('${jsArg(s.en)}', 0.62)">🐢</button>
-              <button class="btn btn-sm" onclick="toggleSentenceTr(${i})">Перевод</button>
+              <button class="btn btn-sm" onclick="speak('${jsArg(s.en)}', 0.92)">🔊</button>
+              <button class="btn btn-sm" onclick="speak('${jsArg(s.en)}', 0.62)">🐢</button>
+              <button class="btn btn-sm" onclick="document.getElementById('tr_${i}').classList.toggle('visible')">Перевод</button>
             </div>
           </div>
-          <div class="reader-ru ${allTranslationsVisible ? "visible" : ""}" id="tr_${i}">${esc(s.ru)}</div>
+          <div class="reader-ru ${allTrVisible ? "visible" : ""}" id="tr_${i}">${esc(s.ru)}</div>
+        </div>`).join("");
+
+      const hwHtml = dayObj.homework.map((h, i) => {
+        const val = st.hw[h.id] || "";
+        return `
+          <div class="hw-item">
+            <div style="font-weight:700;">${i + 1}. ${esc(h.prompt)}</div>
+            <div class="hw-row">
+              <input type="text" id="hw_${h.id}" value="${esc(val)}" placeholder="Напиши перевод по-английски..." oninput="saveHW('${h.id}', this.value)" />
+              <button class="btn btn-sm" onclick="document.getElementById('hint_${h.id}').style.display = document.getElementById('hint_${h.id}').style.display==='block'?'none':'block'">💡 Подсказка</button>
+              <button class="btn btn-sm" onclick="checkOneHW('${h.id}', '${jsArg(h.answer)}')">✓ Сверить</button>
+            </div>
+            <div class="fb-box" id="hint_${h.id}" style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); color:var(--warn);">Подсказка: ${esc(h.hint)}</div>
+            <div class="fb-box" id="chk_${h.id}"></div>
+          </div>`;
+      }).join("");
+
+      main.innerHTML = `
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <span class="badge">Этап 4 из 4 • Чтение и Практика</span>
+            <button class="btn btn-sm" onclick="allTrVisible=!allTrVisible; renderActiveStage();">${allTrVisible ? "🙈 Скрыть переводы" : "👁️ Все переводы"}</button>
+          </div>
+          <h2>📖 ${esc(dayObj.reading.title)}</h2>
+          <div class="word-inspector" id="wordInspector">
+            <div class="muted">👆 Нажми на любое английское слово в тексте — сразу увидишь перевод, озвучку и кнопку «+ В карточки».</div>
+          </div>
+          ${sentencesHtml}
         </div>
-      `).join("");
-    }
 
-    function toggleSentenceTr(i) {
-      document.getElementById("tr_" + i)?.classList.toggle("visible");
-    }
-
-    function toggleAllTranslations() {
-      allTranslationsVisible = !allTranslationsVisible;
-      document.getElementById("toggleAllTrBtn").textContent = allTranslationsVisible
-        ? "🙈 Скрыть все переводы"
-        : "👁️ Показать все переводы";
-      renderReading();
+        <div class="card">
+          <h2>✍️ Мини-ДЗ Дня ${dayObj.day} (всего ${dayObj.homework.length} фраз)</h2>
+          <p class="muted" style="margin-top:0;">Напиши сам без переводчика → нажми «📋 Скопировать ДЗ для чата» и пришли мне на проверку!</p>
+          ${hwHtml}
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <button class="btn btn-primary" onclick="copyDayHW(${dayObj.day})">📋 Скопировать ДЗ для чата</button>
+          </div>
+          <div class="next-bar">
+            <button class="btn" onclick="selectStage(3)">← Назад к карточкам</button>
+            <button class="btn btn-success btn-lg" onclick="finishDay(${dayObj.day})">
+              ${isAlreadyDone ? "✅ День уже завершён" : `🏁 Завершить День ${dayObj.day} (на сегодня норма выполнена!)`}
+            </button>
+          </div>
+        </div>
+      `;
     }
 
     function inspectWord(clean, raw) {
@@ -2364,709 +1318,382 @@
       speak(clean || raw, 0.92);
       if (def) {
         box.innerHTML = `
-          <div>
-            <strong style="font-size:1.1rem; color:var(--accent);">${esc(clean)}</strong>
-            <span style="margin:0 8px; color:var(--text-muted);">—</span>
-            <span style="font-size:1.05rem;">${esc(def)}</span>
-          </div>
+          <div><strong style="color:var(--accent); font-size:1.08rem;">${esc(clean)}</strong> — <span>${esc(def)}</span></div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-sm" onclick="speak('${jsArg(clean)}', 0.85)">🔊 Послушать</button>
-            <button class="btn btn-sm btn-primary" onclick="quickAddCard('${jsArg(def)}', '${jsArg(clean)}', 'Из читалки')">+ В карточки</button>
-          </div>
-        `;
+            <button class="btn btn-sm" onclick="speak('${jsArg(clean)}', 0.85)">🔊</button>
+            <button class="btn btn-sm btn-primary" onclick="addWordCard('${jsArg(def)}', '${jsArg(clean)}')">+ В карточки</button>
+          </div>`;
       } else {
         box.innerHTML = `
-          <div>
-            <strong style="font-size:1.1rem; color:var(--accent);">${esc(clean || raw)}</strong>
-            <span class="muted" style="margin-left:8px;">(базовое слово — нажми «Перевод» справа от предложения)</span>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-sm" onclick="speak('${jsArg(clean || raw)}', 0.85)">🔊 Послушать</button>
-            <a class="btn btn-sm" target="_blank" href="https://youglish.com/pronounce/${encodeURIComponent(clean || raw)}/english">YouGlish ↗</a>
-          </div>
-        `;
+          <div><strong style="color:var(--accent);">${esc(clean || raw)}</strong> <span class="muted">(нажми «Перевод» справа от предложения)</span></div>
+          <button class="btn btn-sm" onclick="speak('${jsArg(clean || raw)}', 0.85)">🔊 Послушать</button>`;
       }
     }
 
-    // --- STEP 5: LISTENING & PLAN ---
-    function getListenCard() {
-      const all = getAllCards();
-      return all[listenIndex % all.length];
+    function addWordCard(ru, en) {
+      const st = getState();
+      if (getUnlockedCards(st).some(c => c.en.toLowerCase() === en.toLowerCase())) {
+        showToast("Это слово уже есть в твоих карточках!");
+        return;
+      }
+      st.customCards.push({ id: "u_" + Date.now(), ru, en, note: `Из текста Дня ${viewingDayNum}` });
+      saveState(st);
+      showToast(`Добавлено в карточки: ${en}`);
     }
 
-    function playListen(rate) {
-      const card = getListenCard();
-      speak(card.en, rate);
+    function saveHW(id, val) {
+      const st = getState();
+      st.hw[id] = val;
+      saveState(st);
     }
 
-    function revealListen() {
-      const card = getListenCard();
-      const rev = document.getElementById("listenReveal");
-      rev.classList.add("visible");
-      rev.innerHTML = `
-        <div class="fc-en">${esc(card.en)}</div>
-        <div style="font-size:1.05rem; margin-bottom:6px;">${esc(card.ru)}</div>
-        <div class="fc-note">${esc(card.note || "")}</div>
-      `;
+    function checkOneHW(id, ans) {
+      const val = (document.getElementById("hw_" + id)?.value || "").trim();
+      const box = document.getElementById("chk_" + id);
+      if (!val) { box.className = "fb-box err"; box.textContent = "Сначала напиши свой вариант 🙂"; return; }
+      if (normalizeEn(val) === normalizeEn(ans)) {
+        box.className = "fb-box ok";
+        box.innerHTML = `✅ Отлично! Эталон: <strong>${esc(ans)}</strong> <button class="btn btn-sm" style="margin-left:8px;" onclick="speak('${jsArg(ans)}', 0.92)">🔊</button>`;
+      } else {
+        box.className = "fb-box err";
+        box.innerHTML = `🔍 Эталон: <strong>${esc(ans)}</strong> <span class="muted">(отправь мне в чат, я разберу!)</span> <button class="btn btn-sm" style="margin-left:8px;" onclick="speak('${jsArg(ans)}', 0.92)">🔊</button>`;
+      }
     }
 
-    function nextListen() {
-      listenIndex = (listenIndex + 1) % getAllCards().length;
-      document.getElementById("listenInput").value = "";
-      const rev = document.getElementById("listenReveal");
-      rev.classList.remove("visible");
-      rev.innerHTML = "";
-      playListen(0.92);
+    function copyDayHW(dayNum) {
+      const dayObj = DATA.days.find(d => d.day === dayNum);
+      const st = getState();
+      const lines = [
+        `Проверь ДЗ — Неделя 1, День ${dayObj.day}: ${dayObj.title}`,
+        ...dayObj.homework.map((h, i) => `${i + 1}. ${(st.hw[h.id] || "(не заполнено)").trim()}  [${h.prompt}]`)
+      ];
+      const text = lines.join("\n");
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast("📋 ДЗ скопировано! Вставь (Ctrl+V) в чат."));
+      else prompt("Скопируй ДЗ:", text);
     }
 
-    function renderPlanAndTools() {
-      const rm = document.getElementById("roadmapList");
-      rm.innerHTML = DATA.roadmap.map(r => {
-        const badge = r.status === "done"
-          ? `<span class="badge badge-ok">Готово</span>`
-          : r.status === "active"
-            ? `<span class="badge badge-warn">Сейчас</span>`
-            : `<span class="badge">Впереди</span>`;
-        return `
-          <div class="roadmap-item">
-            <strong style="min-width:105px;">${esc(r.week)}</strong>
-            <div style="flex:1;">${esc(r.topic)}</div>
-            ${badge}
-          </div>
-        `;
-      }).join("");
-
-      const lg = document.getElementById("linksGrid");
-      lg.innerHTML = DATA.links.map(l => `
-        <div class="link-card">
-          <div>
-            <strong>${esc(l.name)}</strong>
-            <div class="muted" style="font-size:0.88rem; margin-top:4px;">${esc(l.desc)}</div>
-          </div>
-          <a class="btn btn-sm btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener">Открыть ↗</a>
-        </div>
-      `).join("");
+    function finishDay(dayNum) {
+      const st = getState();
+      const today = getLocalDateStr();
+      const k = String(dayNum);
+      if (!st.completedDays[k]) {
+        st.completedDays[k] = today;
+        st.lastCompletedDate = today;
+        st.dayStageProgress[k] = { s1: true, s2: true, s3: true, s4: true };
+        saveState(st);
+        showToast(`🎉 День ${dayNum} завершён! На сегодня норма выполнена — День ${Math.min(7, dayNum + 1)} откроется завтра!`);
+      } else {
+        showToast(`День ${dayNum} уже засчитан! Отдыхай до завтра.`);
+      }
+      renderShell();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // --- CHEAT SHEET MODAL ---
+    // --- Modals (Cheat Sheet, Roadmap, Cloud) ---
     function openCheatSheet() {
+      const { maxUnlockedDay } = getLockStatus();
       const body = document.getElementById("cheatBody");
-      body.innerHTML = (DATA.cheatsheet || []).map(c => `
-        <div class="cheat-row" style="border-left-color:${esc(c.color)};">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px;">
-            <strong style="font-size:1.02rem; color:${esc(c.color)};">${esc(c.badge)}</strong>
-            <span class="muted" style="font-size:0.86rem;">Маяки: <strong>${esc(c.triggers)}</strong></span>
-          </div>
-          <div style="white-space:pre-line; font-size:0.93rem; margin-bottom:8px;">${esc(c.formula)}</div>
+      body.innerHTML = DATA.days.filter(d => d.day <= maxUnlockedDay).map(d => `
+        <div class="cheat-row" style="border-left-color:${esc(d.cheat.color)};">
+          <strong style="color:${esc(d.cheat.color)};">${esc(d.cheat.badge)}</strong>
+          <div class="muted" style="font-size:0.84rem; margin:4px 0 6px;">Маяки: <strong>${esc(d.cheat.triggers)}</strong></div>
+          <div style="white-space:pre-line; font-size:0.92rem; margin-bottom:8px;">${esc(d.cheat.formula)}</div>
           <div class="example-row" style="margin-top:0;">
             <div>
-              <div class="example-en">${esc(c.exampleEn)}</div>
-              <div class="example-ru">${esc(c.exampleRu)}</div>
+              <div class="example-en">${esc(d.cheat.exampleEn)}</div>
+              <div class="example-ru">${esc(d.cheat.exampleRu)}</div>
             </div>
-            <button class="btn btn-sm" onclick="speak('${jsArg(c.exampleEn)}', 0.9)">🔊</button>
+            <button class="btn btn-sm" onclick="speak('${jsArg(d.cheat.exampleEn)}', 0.9)">🔊</button>
           </div>
-        </div>
-      `).join("");
+        </div>`).join("");
       document.getElementById("cheatModal").classList.add("open");
     }
 
-    function closeCheatSheet() {
-      document.getElementById("cheatModal").classList.remove("open");
+    function openRoadmapModal() {
+      const { completedCount } = getLockStatus();
+      document.getElementById("roadmapBody").innerHTML = DATA.weeksPlan.map(w => `
+        <div class="vocab-item" style="margin-bottom:8px; opacity:${w.status === "locked" ? "0.6" : "1"};">
+          <div>
+            <strong>${esc(w.title)}</strong>
+            ${w.week === 1 ? `<div class="muted" style="font-size:0.84rem;">Прогресс Недели 1: ${completedCount} / 7 дней</div>` : ""}
+          </div>
+          <span class="badge ${w.status === "active" ? "badge-ok" : "badge-lock"}">${w.status === "active" ? "🔥 Сейчас" : "🔒 Закрыто"}</span>
+        </div>`).join("");
+      document.getElementById("roadmapModal").classList.add("open");
     }
 
-    // --- RAPID GRAMMAR DRILLS ---
-    let drillQueue = [];
-    let drillStreak = 0;
-    let drillLocked = false;
-
-    function getDrillStats() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.drillStats) || "{}"); }
-      catch { return {}; }
-    }
-    function saveDrillStats(st) {
-      localStorage.setItem(STORAGE_KEYS.drillStats, JSON.stringify(st));
+    function openCloudModal() {
+      updateCloudUI();
+      document.getElementById("cloudModal").classList.add("open");
     }
 
-    function resetDrillQueue() {
-      const filter = document.getElementById("drillFilter")?.value || "all";
-      const all = DATA.drills || [];
-      drillQueue = (filter === "all" ? [...all] : all.filter(d => d.tag === filter));
-      drillLocked = false;
-      renderDrill();
+    function confirmFullReset() {
+      if (!confirm("Точно сбросить прогресс и начать Неделю 1 с Дня 1 заново?")) return;
+      saveState(defaultState());
+      viewingDayNum = 1;
+      currentStage = 1;
+      resetDayInteractiveState();
+      closeModal("cloudModal");
+      renderShell();
+      showToast("Сброшено! Начинаем чисто с Недели 1, Дня 1.");
     }
 
-    function renderDrill() {
-      const box = document.getElementById("drillBox");
-      const rem = document.getElementById("drillRemaining");
-      const streakEl = document.getElementById("drillStreak");
-      if (streakEl) streakEl.textContent = `Серия: ${drillStreak} 🔥`;
-      const kS = document.getElementById("kpiStreak");
-      if (kS) kS.textContent = String(drillStreak);
-      if (!box) return;
-
-      if (drillQueue.length === 0) {
-        if (rem) rem.textContent = "Все вопросы пройдены!";
-        box.innerHTML = `
-          <div style="font-size:1.25rem; font-weight:700; color:var(--accent-2); margin-bottom:10px;">🎉 Отлично! Ты прогнал все вопросы этого блока!</div>
-          <p class="muted">Теперь правила сидят в памяти гораздо крепче. Можно переходить к Домашке (Шаг 3) или прогнать ещё раз.</p>
-          <button class="btn btn-primary" onclick="resetDrillQueue()">🔄 Пройти ещё раз</button>
-        `;
-        return;
-      }
-
-      if (rem) rem.textContent = `Осталось в серии: ${drillQueue.length}`;
-      const item = drillQueue[0];
-      drillLocked = false;
-      box.innerHTML = `
-        <div class="badge" style="margin-bottom:10px;">${esc(item.tag)}</div>
-        <div class="drill-ru">${esc(item.ru)}</div>
-        <div class="drill-en">${esc(item.sentence)}</div>
-        <div class="drill-options">
-          ${item.options.map((opt, idx) => `<button class="drill-opt" id="dopt_${idx}" onclick="answerDrill(${idx})">${esc(opt)}</button>`).join("")}
-        </div>
-        <div class="drill-feedback" id="drillFeedback"></div>
-        <div id="drillNextWrap" style="margin-top:12px; display:none;">
-          <button class="btn btn-primary" onclick="nextDrill()">Следующий вопрос →</button>
-        </div>
-      `;
-    }
-
-    function answerDrill(idx) {
-      if (drillLocked || drillQueue.length === 0) return;
-      drillLocked = true;
-      const item = drillQueue[0];
-      const isOk = idx === item.correct;
-      const stats = getDrillStats();
-      stats[item.id] = stats[item.id] || { ok: 0, wrong: 0, tag: item.tag, sentence: item.sentence };
-
-      const fb = document.getElementById("drillFeedback");
-      const correctBtn = document.getElementById("dopt_" + item.correct);
-      if (correctBtn) correctBtn.classList.add("correct");
-
-      const fullSentence = item.sentence.replace("___", item.options[item.correct]);
-
-      if (isOk) {
-        drillStreak++;
-        stats[item.id].ok++;
-        fb.className = "drill-feedback ok";
-        fb.innerHTML = `✅ <strong>Верно!</strong> ${esc(fullSentence)}<br><span style="opacity:0.9;">${esc(item.explain)}</span>`;
-        drillQueue.shift();
-      } else {
-        drillStreak = 0;
-        stats[item.id].wrong++;
-        const wrongBtn = document.getElementById("dopt_" + idx);
-        if (wrongBtn) wrongBtn.classList.add("wrong");
-        fb.className = "drill-feedback err";
-        fb.innerHTML = `❌ <strong>Не совсем.</strong> Правильно: <strong>${esc(item.options[item.correct])}</strong><br>${esc(item.explain)}<br><small style="opacity:0.85;">(Я верну этот вопрос позже, чтобы закрепить!)</small>`;
-        const missed = drillQueue.shift();
-        drillQueue.splice(Math.min(3, drillQueue.length), 0, missed);
-      }
-
-      saveDrillStats(stats);
-      const streakEl = document.getElementById("drillStreak");
-      if (streakEl) streakEl.textContent = `Серия: ${drillStreak} 🔥`;
-      const kS = document.getElementById("kpiStreak");
-      if (kS) kS.textContent = String(drillStreak);
-      speak(fullSentence, 0.95);
-      document.getElementById("drillNextWrap").style.display = "block";
-    }
-
-    function nextDrill() {
-      renderDrill();
-    }
-
-    // --- SENTENCE BUILDER (Tap tiles in order) ---
-    let builderIdx = 0;
-    let builderShuffled = [];
-    let builderPicked = [];
-
-    function switchTrainerMode(mode) {
-      const cWrap = document.getElementById("trainerChoiceWrap");
-      const bWrap = document.getElementById("trainerBuilderWrap");
-      const cBtn = document.getElementById("modeChoiceBtn");
-      const bBtn = document.getElementById("modeBuilderBtn");
-      if (mode === "builder") {
-        cWrap.style.display = "none";
-        bWrap.style.display = "block";
-        cBtn.className = "btn btn-sm";
-        bBtn.className = "btn btn-sm btn-primary";
-        initBuilderItem();
-      } else {
-        cWrap.style.display = "block";
-        bWrap.style.display = "none";
-        cBtn.className = "btn btn-sm btn-primary";
-        bBtn.className = "btn btn-sm";
-      }
-    }
-
-    function initBuilderItem() {
-      const items = DATA.builders || [];
-      if (items.length === 0) return;
-      const item = items[builderIdx % items.length];
-      builderPicked = [];
-      builderShuffled = item.chunks.map((text, origIdx) => ({ text, origIdx }));
-      for (let i = builderShuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [builderShuffled[i], builderShuffled[j]] = [builderShuffled[j], builderShuffled[i]];
-      }
-      renderBuilder();
-    }
-
-    function renderBuilder() {
-      const box = document.getElementById("builderBox");
-      const items = DATA.builders || [];
-      if (!box || items.length === 0) return;
-      const item = items[builderIdx % items.length];
-
-      const pickedHtml = builderPicked.length
-        ? builderPicked.map((sIdx, pos) => `<button class="tile-btn picked" onclick="unpickTile(${pos})">${esc(builderShuffled[sIdx].text)}</button>`).join("")
-        : `<span class="muted" style="font-size:0.9rem;">Нажимай на слова ниже в правильном порядке...</span>`;
-
-      const bankHtml = builderShuffled.map((t, sIdx) => {
-        const used = builderPicked.includes(sIdx);
-        return `<button class="tile-btn ${used ? "used" : ""}" onclick="pickTile(${sIdx})">${esc(t.text)}</button>`;
-      }).join("");
-
-      box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <span class="badge">${esc(item.tag)}</span>
-          <span class="muted" style="font-size:0.84rem;">Фраза ${(builderIdx % items.length) + 1} из ${items.length}</span>
-        </div>
-        <div class="drill-ru" style="font-size:1.12rem; color:#fff; font-weight:700; margin-bottom:12px;">${esc(item.ru)}</div>
-        <div class="builder-answer">${pickedHtml}</div>
-        <div class="builder-bank">${bankHtml}</div>
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
-          <button class="btn btn-primary" onclick="checkBuilder()">✓ Проверить</button>
-          <button class="btn btn-sm" onclick="clearBuilder()">↺ Сбросить</button>
-          <button class="btn btn-sm" onclick="nextBuilder()">⏭️ Другая фраза</button>
-        </div>
-        <div class="drill-feedback" id="builderFeedback"></div>
-      `;
-    }
-
-    function pickTile(sIdx) {
-      if (!builderPicked.includes(sIdx)) {
-        builderPicked.push(sIdx);
-        renderBuilder();
-      }
-    }
-    function unpickTile(pos) {
-      builderPicked.splice(pos, 1);
-      renderBuilder();
-    }
-    function clearBuilder() {
-      builderPicked = [];
-      renderBuilder();
-    }
-    function checkBuilder() {
-      const items = DATA.builders || [];
-      const item = items[builderIdx % items.length];
-      const userSentence = builderPicked.map(sIdx => builderShuffled[sIdx].text).join(" ");
-      const fb = document.getElementById("builderFeedback");
-      if (!userSentence) {
-        fb.className = "drill-feedback err";
-        fb.textContent = "Сначала нажми на плитки слов сверху!";
-        return;
-      }
-      if (normalizeEn(userSentence) === normalizeEn(item.answer)) {
-        drillStreak++;
-        const streakEl = document.getElementById("drillStreak");
-        if (streakEl) streakEl.textContent = `Серия: ${drillStreak} 🔥`;
-        fb.className = "drill-feedback ok";
-        fb.innerHTML = `✅ <strong>Идеально!</strong> ${esc(item.answer)} <button class="btn btn-sm" style="margin-left:8px;" onclick="nextBuilder()">Дальше →</button>`;
-        speak(item.answer, 0.95);
-      } else {
-        drillStreak = 0;
-        const streakEl = document.getElementById("drillStreak");
-        if (streakEl) streakEl.textContent = `Серия: ${drillStreak} 🔥`;
-        fb.className = "drill-feedback err";
-        fb.innerHTML = `❌ Пока порядок чуть другой.<br>Правильно: <strong>${esc(item.answer)}</strong> <button class="btn btn-sm" style="margin-left:8px;" onclick="speak('${jsArg(item.answer)}', 0.9)">🔊</button>`;
-        speak(item.answer, 0.9);
-      }
-    }
-    function nextBuilder() {
-      builderIdx++;
-      initBuilderItem();
-    }
-
-    // --- TUTOR PROGRESS REPORT (so tutor sees everything!) ---
-    function buildFullProgressReport() {
-      const allCards = getAllCards();
-      const srs = getSRS();
-      const hardCards = allCards
-        .filter(c => srs[c.id] && (srs[c.id].lastQuality === "again" || srs[c.id].lastQuality === "hard"))
-        .map(c => ({ en: c.en, ru: c.ru, status: srs[c.id].lastQuality }));
-      const learnedCount = allCards.filter(c => srs[c.id] && srs[c.id].intervalDays >= 1).length;
-
-      const drillStats = getDrillStats();
-      const weakDrills = Object.values(drillStats)
-        .filter(d => d.wrong > 0)
-        .map(d => ({ tag: d.tag, sentence: d.sentence, wrong: d.wrong, ok: d.ok }));
-
-      return {
-        date: new Date().toISOString(),
-        route: getRouteState(),
-        flashcards: { total: allCards.length, learned: learnedCount, hardOrMissed: hardCards },
-        weakDrills,
-        currentHomework: buildHomeworkPayload(currentLessonId)
-      };
-    }
-
-    function copyProgressReport() {
-      const rep = buildFullProgressReport();
-      const lines = [
-        `📊 Отчёт по занятию (${rep.date.slice(0, 10)})`,
-        `Карточки: закреплено ${rep.flashcards.learned} из ${rep.flashcards.total}, пройдено сегодня: ${rep.route.warmupCount || 0}`,
-        rep.flashcards.hardOrMissed.length
-          ? `Сложные карточки:\n` + rep.flashcards.hardOrMissed.map(c => `- ${c.en} (${c.ru}) [${c.status}]`).join("\n")
-          : `Сложных карточек пока не отмечено.`,
-        rep.weakDrills.length
-          ? `Ошибки в тренажёре правил:\n` + rep.weakDrills.map(d => `- [${d.tag}] ${d.sentence} (ошибок: ${d.wrong})`).join("\n")
-          : `В тренажёре правил ошибок нет!`
-      ];
-      const text = lines.join("\n\n");
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => showToast("📤 Отчёт скопирован! Вставь (Ctrl+V) в чат."));
-      } else {
-        prompt("Скопируй отчёт (Ctrl+C):", text);
-      }
-    }
-
-    function downloadProgressJSON() {
-      const rep = buildFullProgressReport();
-      const blob = new Blob([JSON.stringify(rep, null, 2)], { type: "application/json;charset=utf-8" });
+    function exportAnkiTSV() {
+      const rows = getUnlockedCards().map(c => `${c.ru}\t${c.en}\t${c.note || ""}`);
+      const blob = new Blob([rows.join("\n")], { type: "text/tab-separated-values;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "progress_report.json";
-      a.click();
+      a.href = url; a.download = "anki_week1.tsv"; a.click();
       URL.revokeObjectURL(url);
-      showToast("💾 Файл progress_report.json сохранён! Перенеси в папку English и напиши «проверь прогресс».");
+      showToast("Колода anki_week1.tsv скачана!");
     }
 
-    // --- FULL BACKUP & CLOUD SYNC (Private GitHub Gist) ---
-    const CLOUD_CFG_KEY = "eng_studio_cloud_cfg_v1";
-    const CLOUD_FILE_NAME = "english_studio_sync.json";
-    let cloudPushTimer = null;
+    // --- Theme ---
+    function initTheme() { applyTheme(localStorage.getItem("eng_studio_theme_v1") || "dark"); }
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      const btn = document.getElementById("themeBtn");
+      if (btn) btn.textContent = t === "light" ? "🌙 Ночь" : "☀️ Светлая";
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#f3f6fb" : "#070b14");
+    }
+    function toggleTheme() {
+      const next = (document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark";
+      localStorage.setItem("eng_studio_theme_v1", next);
+      applyTheme(next);
+    }
 
+    // --- Offline-First Audio Engine (with fixed slow 0.62x speed!) ---
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      voices = [...all.filter(v => /^en/i.test(v.lang) && v.localService), ...all.filter(v => /^en/i.test(v.lang) && !v.localService)];
+      const sel = document.getElementById("voiceSelect");
+      if (!sel) return;
+      sel.innerHTML = voices.length
+        ? voices.map((v, i) => `<option value="${i}">${esc(v.name)}</option>`).join("")
+        : `<option value="">Нет англ. голоса</option>`;
+    }
+    if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+
+    function initAudioMode() {
+      const sel = document.getElementById("audioMode");
+      if (sel) sel.value = localStorage.getItem("eng_studio_audio_mode_v2") || "auto";
+      toggleVoiceSelect();
+    }
+    function saveAudioMode() {
+      localStorage.setItem("eng_studio_audio_mode_v2", document.getElementById("audioMode").value);
+      toggleVoiceSelect();
+    }
+    function toggleVoiceSelect() {
+      const v = document.getElementById("voiceSelect");
+      if (v) v.style.display = document.getElementById("audioMode")?.value === "browser" ? "inline-block" : "none";
+    }
+
+    function stopAudio() {
+      if (currentAudioEl) { try { currentAudioEl.pause(); currentAudioEl.src = ""; } catch {} currentAudioEl = null; }
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch {} }
+    }
+
+    function playMp3(url, rate) {
+      return new Promise((resolve, reject) => {
+        const audio = new Audio();
+        currentAudioEl = audio;
+        const r = Math.max(0.5, Math.min(1.5, rate || 1.0));
+        audio.defaultPlaybackRate = r;
+        audio.playbackRate = r;
+        audio.preservesPitch = true;
+        audio.onloadedmetadata = () => { audio.playbackRate = r; };
+        let done = false;
+        const tm = setTimeout(() => { if (!done) { done = true; reject(new Error("timeout")); } }, 2500);
+        audio.onplaying = () => { audio.playbackRate = r; if (!done) { done = true; clearTimeout(tm); resolve(true); } };
+        audio.onerror = () => { if (!done) { done = true; clearTimeout(tm); reject(new Error("err")); } };
+        audio.src = url;
+        const p = audio.play();
+        if (p && p.catch) p.catch(e => { if (!done) { done = true; clearTimeout(tm); reject(e); } });
+      });
+    }
+
+    function playBrowserTTS(text, rate, localOnly = false) {
+      return new Promise((resolve, reject) => {
+        if (!("speechSynthesis" in window)) return reject(new Error("no tts"));
+        loadVoices();
+        const localEn = voices.find(v => /^en/i.test(v.lang) && v.localService);
+        if (localOnly && !localEn) return reject(new Error("no local"));
+        try { window.speechSynthesis.resume(); } catch {}
+        setTimeout(() => {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US";
+          u.rate = Math.max(0.5, Math.min(1.5, rate || 0.95));
+          const sel = document.getElementById("voiceSelect");
+          const chosen = localOnly ? localEn : ((sel && voices[sel.value]) || voices[0]);
+          if (!chosen) return reject(new Error("no voice"));
+          u.voice = chosen; u.lang = chosen.lang;
+          let started = false;
+          const wd = setTimeout(() => { if (!started) reject(new Error("wd")); }, 1200);
+          u.onstart = () => { started = true; clearTimeout(wd); resolve(chosen.name); };
+          u.onerror = () => { clearTimeout(wd); reject(new Error("err")); };
+          window.speechSynthesis.speak(u);
+          try { window.speechSynthesis.resume(); } catch {}
+        }, 70);
+      });
+    }
+
+    async function speak(text, rate = 0.95, showStatus = false) {
+      const clean = String(text || "").trim();
+      if (!clean) return;
+      stopAudio();
+      const mode = document.getElementById("audioMode")?.value || "auto";
+      const q = encodeURIComponent(clean.slice(0, 180));
+      const yUrl = `https://dict.youdao.com/dictvoice?audio=${q}&type=2`;
+      const gUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${q}`;
+
+      if (mode === "browser") {
+        try { const n = await playBrowserTTS(clean, rate, false); if (showStatus) showToast(`🔊 Офлайн-голос: ${n}`); }
+        catch { showToast("Офлайн-голос недоступен."); }
+        return;
+      }
+      if (mode === "youdao") {
+        try { await playMp3(yUrl, rate); if (showStatus) showToast("🔊 Онлайн MP3 (Youdao)"); } catch { showToast("Youdao недоступен"); }
+        return;
+      }
+      if (mode === "google") {
+        try { await playMp3(gUrl, rate); if (showStatus) showToast("🔊 Онлайн MP3 (Google)"); } catch { showToast("Google MP3 недоступен"); }
+        return;
+      }
+      try { const n = await playBrowserTTS(clean, rate, true); if (showStatus) showToast(`🔊 Офлайн-голос работает: ${n}`); return; } catch {}
+      try { await playMp3(yUrl, rate); if (showStatus) showToast("🔊 Онлайн MP3 (Youdao)"); return; } catch {}
+      try { await playMp3(gUrl, rate); if (showStatus) showToast("🔊 Онлайн MP3 (Google)"); return; } catch {}
+      try { const n = await playBrowserTTS(clean, rate, false); if (showStatus) showToast(`🔊 Голос: ${n}`); } catch { showToast("🔇 Проверь громкость устройства."); }
+    }
+    function testAudio() { speak("Hello Roma! Welcome to Day one.", 0.95, true); }
+
+    // --- Private GitHub Gist Cloud Sync (v2) ---
     function getCloudConfig() {
-      try { return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "{}"); }
-      catch { return {}; }
+      try { return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "{}"); } catch { return {}; }
     }
-    function saveCloudConfig(cfg) {
-      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
-      updateCloudUI();
-    }
+    function saveCloudConfig(cfg) { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); updateCloudUI(); }
 
     function updateCloudUI() {
       const cfg = getCloudConfig();
       const box = document.getElementById("cloudStatusBox");
       const inp = document.getElementById("cloudTokenInput");
-      const syncBtn = document.getElementById("syncNowBtn");
-      const discBtn = document.getElementById("disconnectCloudBtn");
-      const badge = document.getElementById("saveBadge");
+      const sBtn = document.getElementById("syncNowBtn");
+      const dBtn = document.getElementById("disconnectCloudBtn");
       const cBtn = document.getElementById("cloudBtn");
-
       if (cfg.token) {
-        if (box) box.innerHTML = `<span style="color:var(--accent-2); font-weight:700;">✅ Облако подключено!</span> Авто-синхронизация между ПК и iPhone работает.`;
+        if (box) box.innerHTML = `<span style="color:var(--accent-2); font-weight:700;">✅ Облако подключено!</span> Ноутбук и iPhone синхронизируются сами.`;
         if (inp) inp.value = cfg.token;
-        if (syncBtn) syncBtn.style.display = "inline-flex";
-        if (discBtn) discBtn.style.display = "inline-flex";
-        if (badge) badge.textContent = "☁️ Облако активно";
+        if (sBtn) sBtn.style.display = "inline-flex";
+        if (dBtn) dBtn.style.display = "inline-flex";
         if (cBtn) cBtn.textContent = "☁️ Облако ✓";
       } else {
-        if (box) box.textContent = "Статус: не подключено (данные хранятся только в этом браузере)";
-        if (syncBtn) syncBtn.style.display = "none";
-        if (discBtn) discBtn.style.display = "none";
+        if (box) box.textContent = "Статус: не подключено";
+        if (sBtn) sBtn.style.display = "none";
+        if (dBtn) dBtn.style.display = "none";
         if (cBtn) cBtn.textContent = "☁️ Облако";
       }
     }
 
-    function openBackupModal() {
-      updateCloudUI();
-      document.getElementById("backupModal").classList.add("open");
-    }
-    function closeBackupModal() {
-      document.getElementById("backupModal").classList.remove("open");
-    }
-
-    function getLocalSyncSnapshot() {
-      const snap = {};
-      Object.values(STORAGE_KEYS).forEach(k => {
-        const v = localStorage.getItem(k);
-        if (v !== null) {
-          try { snap[k] = JSON.parse(v); } catch { snap[k] = v; }
-        }
+    function mergeV2States(loc, rem) {
+      if (!rem) return loc;
+      const merged = defaultState();
+      merged.completedDays = { ...(rem.completedDays || {}), ...(loc.completedDays || {}) };
+      merged.lastCompletedDate = (loc.lastCompletedDate || "") >= (rem.lastCompletedDate || "")
+        ? (loc.lastCompletedDate || "") : (rem.lastCompletedDate || "");
+      merged.dayStageProgress = { ...(rem.dayStageProgress || {}) };
+      Object.keys(loc.dayStageProgress || {}).forEach(k => {
+        const l = loc.dayStageProgress[k] || {};
+        const r = merged.dayStageProgress[k] || {};
+        merged.dayStageProgress[k] = { s1: !!(l.s1 || r.s1), s2: !!(l.s2 || r.s2), s3: !!(l.s3 || r.s3), s4: !!(l.s4 || r.s4) };
       });
-      return snap;
-    }
-
-    function mergeSyncSnapshots(localSnap, remoteSnap) {
-      const merged = { ...(remoteSnap || {}), ...(localSnap || {}) };
-
-      // 1. Merge custom flashcards (union by lowercase en)
-      const locCards = Array.isArray(localSnap?.[STORAGE_KEYS.customCards]) ? localSnap[STORAGE_KEYS.customCards] : [];
-      const remCards = Array.isArray(remoteSnap?.[STORAGE_KEYS.customCards]) ? remoteSnap[STORAGE_KEYS.customCards] : [];
-      const cardMap = new Map();
-      [...remCards, ...locCards].forEach(c => {
-        if (c && c.en) cardMap.set(c.en.toLowerCase().trim(), c);
+      merged.srs = { ...(rem.srs || {}) };
+      Object.keys(loc.srs || {}).forEach(id => {
+        const l = loc.srs[id], r = merged.srs[id];
+        if (!r || (l.reps || 0) >= (r.reps || 0)) merged.srs[id] = l;
       });
-      merged[STORAGE_KEYS.customCards] = Array.from(cardMap.values());
-
-      // 2. Merge SRS (keep higher reps or later due date)
-      const locSrs = localSnap?.[STORAGE_KEYS.srs] || {};
-      const remSrs = remoteSnap?.[STORAGE_KEYS.srs] || {};
-      const srsOut = { ...remSrs };
-      Object.keys(locSrs).forEach(id => {
-        const l = locSrs[id];
-        const r = srsOut[id];
-        if (!r || (l.reps || 0) > (r.reps || 0) || ((l.reps || 0) === (r.reps || 0) && (l.due || 0) >= (r.due || 0))) {
-          srsOut[id] = l;
-        }
-      });
-      merged[STORAGE_KEYS.srs] = srsOut;
-
-      // 3. Merge Homework (keep non-empty strings, prefer local if non-empty)
-      const locHw = localSnap?.[STORAGE_KEYS.hw] || {};
-      const remHw = remoteSnap?.[STORAGE_KEYS.hw] || {};
-      const hwOut = { ...remHw };
-      Object.keys(locHw).forEach(k => {
-        if (String(locHw[k] || "").trim()) hwOut[k] = locHw[k];
-      });
-      merged[STORAGE_KEYS.hw] = hwOut;
-
-      // 4. Merge Read texts (union)
-      merged[STORAGE_KEYS.readDone] = {
-        ...(remoteSnap?.[STORAGE_KEYS.readDone] || {}),
-        ...(localSnap?.[STORAGE_KEYS.readDone] || {})
-      };
-
-      // 5. Merge Drill stats (max ok/wrong)
-      const locDr = localSnap?.[STORAGE_KEYS.drillStats] || {};
-      const remDr = remoteSnap?.[STORAGE_KEYS.drillStats] || {};
-      const drOut = { ...remDr };
-      Object.keys(locDr).forEach(k => {
-        const l = locDr[k];
-        const r = drOut[k];
-        drOut[k] = !r ? l : {
-          ...l,
-          ok: Math.max(l.ok || 0, r.ok || 0),
-          wrong: Math.max(l.wrong || 0, r.wrong || 0)
-        };
-      });
-      merged[STORAGE_KEYS.drillStats] = drOut;
-
-      // 6. Merge today's route
-      const locRt = localSnap?.[STORAGE_KEYS.route];
-      const remRt = remoteSnap?.[STORAGE_KEYS.route];
-      if (locRt && remRt && locRt.date === remRt.date) {
-        merged[STORAGE_KEYS.route] = {
-          date: locRt.date,
-          warmupCount: Math.max(locRt.warmupCount || 0, remRt.warmupCount || 0),
-          done: { ...(remRt.done || {}), ...(locRt.done || {}) }
-        };
-      } else if (remRt && (!locRt || (remRt.date || "") > (locRt.date || ""))) {
-        merged[STORAGE_KEYS.route] = remRt;
-      }
-
+      const cmap = new Map();
+      [...(rem.customCards || []), ...(loc.customCards || [])].forEach(c => { if (c && c.en) cmap.set(c.en.toLowerCase(), c); });
+      merged.customCards = Array.from(cmap.values());
+      merged.hw = { ...(rem.hw || {}) };
+      Object.keys(loc.hw || {}).forEach(k => { if (String(loc.hw[k] || "").trim()) merged.hw[k] = loc.hw[k]; });
       return merged;
     }
 
-    function applyMergedSnapshot(snap) {
-      Object.values(STORAGE_KEYS).forEach(k => {
-        if (snap[k] !== undefined && snap[k] !== null) {
-          localStorage.setItem(k, typeof snap[k] === "string" ? snap[k] : JSON.stringify(snap[k]));
-        }
-      });
-      renderLessonSwitchers();
-      renderLessonTheory();
-      renderLessonHW();
-      renderFlashcards();
-      resetDrillQueue();
-      initReader();
-      updateStepperUI();
-    }
-
-    async function findOrCreateCloudGist(token, existingGistId) {
-      const headers = {
-        "Authorization": `token ${token}`,
-        "Accept": "application/vnd.github+json"
-      };
-
-      if (existingGistId) {
-        const r = await fetch(`https://api.github.com/gists/${existingGistId}`, { headers });
-        if (r.ok) return await r.json();
-      }
-
-      const listRes = await fetch("https://api.github.com/gists?per_page=100", { headers });
-      if (!listRes.ok) throw new Error("Неверный ключ GitHub (проверь, что выбрана галочка gist)");
-      const gists = await listRes.json();
-      const found = gists.find(g => g.files && g.files[CLOUD_FILE_NAME]);
-      if (found) {
-        const fullRes = await fetch(`https://api.github.com/gists/${found.id}`, { headers });
-        if (fullRes.ok) return await fullRes.json();
-      }
-
-      // Create brand new private (secret) Gist
-      const createRes = await fetch("https://api.github.com/gists", {
-        method: "POST",
-        headers: { ...headers, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          description: "English Studio Auto-Sync (Private)",
-          public: false,
-          files: {
-            [CLOUD_FILE_NAME]: {
-              content: JSON.stringify({ updatedAt: new Date().toISOString(), storage: getLocalSyncSnapshot() }, null, 2)
-            }
-          }
-        })
-      });
-      if (!createRes.ok) throw new Error("Не удалось создать приватный Gist");
-      return await createRes.json();
-    }
-
-    async function cloudSync(silent = false) {
+    async function cloudSync(silent = false, refreshUI = !silent) {
       const cfg = getCloudConfig();
       if (!cfg.token) return;
+      const headers = { "Authorization": `token ${cfg.token}`, "Accept": "application/vnd.github+json" };
       const badge = document.getElementById("saveBadge");
       if (badge) badge.textContent = "☁️ Синхронизация...";
-
       try {
-        const gist = await findOrCreateCloudGist(cfg.token, cfg.gistId);
-        if (gist.id !== cfg.gistId) {
-          saveCloudConfig({ token: cfg.token, gistId: gist.id });
+        let gist = null;
+        if (cfg.gistIdV2) {
+          const r = await fetch(`https://api.github.com/gists/${cfg.gistIdV2}`, { headers });
+          if (r.ok) gist = await r.json();
         }
-
-        let remoteSnap = {};
-        const fileObj = gist.files && gist.files[CLOUD_FILE_NAME];
-        if (fileObj && fileObj.content) {
-          try {
-            const parsed = JSON.parse(fileObj.content);
-            remoteSnap = parsed.storage || parsed || {};
-          } catch {}
+        if (!gist) {
+          const lr = await fetch("https://api.github.com/gists?per_page=100", { headers });
+          if (!lr.ok) throw new Error("Проверь ключ GitHub");
+          const list = await lr.json();
+          const found = list.find(g => g.files && g.files[CLOUD_FILE_NAME]);
+          if (found) {
+            const fr = await fetch(`https://api.github.com/gists/${found.id}`, { headers });
+            if (fr.ok) gist = await fr.json();
+          }
         }
-
-        const localSnap = getLocalSyncSnapshot();
-        const merged = mergeSyncSnapshots(localSnap, remoteSnap);
-        applyMergedSnapshot(merged);
-
-        // Push merged state back to private Gist
+        if (!gist) {
+          const cr = await fetch("https://api.github.com/gists", {
+            method: "POST", headers: { ...headers, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              description: "English Studio v2 Auto-Sync (Private)", public: false,
+              files: { [CLOUD_FILE_NAME]: { content: JSON.stringify(getState(), null, 2) } }
+            })
+          });
+          if (!cr.ok) throw new Error("Не удалось создать Gist");
+          gist = await cr.json();
+        }
+        if (gist.id !== cfg.gistIdV2) saveCloudConfig({ ...cfg, gistIdV2: gist.id });
+        let rem = null;
+        if (gist.files?.[CLOUD_FILE_NAME]?.content) {
+          try { rem = JSON.parse(gist.files[CLOUD_FILE_NAME].content); } catch {}
+        }
+        const merged = mergeV2States(getState(), rem);
+        saveState(merged, true);
         await fetch(`https://api.github.com/gists/${gist.id}`, {
-          method: "PATCH",
-          headers: {
-            "Authorization": `token ${cfg.token}`,
-            "Accept": "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            files: {
-              [CLOUD_FILE_NAME]: {
-                content: JSON.stringify({ updatedAt: new Date().toISOString(), storage: merged }, null, 2)
-              }
-            }
-          })
+          method: "PATCH", headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify({ files: { [CLOUD_FILE_NAME]: { content: JSON.stringify(merged, null, 2) } } })
         });
-
         if (badge) badge.textContent = "☁️ Синхронизировано";
-        if (!silent) showToast("☁️ Синхронизация завершена! Все карточки на месте.");
-      } catch (err) {
-        if (badge) badge.textContent = "● Офлайн (локально)";
-        if (!silent) showToast("Ошибка облака: " + (err.message || "нет сети"));
+        if (refreshUI) {
+          const { maxUnlockedDay } = getLockStatus(merged);
+          viewingDayNum = maxUnlockedDay;
+          renderShell();
+        }
+        if (!silent) showToast("☁️ Облако синхронизировано!");
+      } catch (e) {
+        if (badge) badge.textContent = "● Офлайн";
+        if (!silent) showToast("Ошибка облака: " + (e.message || "нет сети"));
       }
     }
 
     function scheduleCloudPush() {
-      const cfg = getCloudConfig();
-      if (!cfg.token) return;
+      if (!getCloudConfig().token) return;
       clearTimeout(cloudPushTimer);
       cloudPushTimer = setTimeout(() => cloudSync(true), 2500);
     }
-
     async function connectCloudSync() {
       const token = (document.getElementById("cloudTokenInput")?.value || "").trim();
-      if (!token) {
-        showToast("Сначала вставь ключ GitHub (ghp_...)!");
-        return;
-      }
-      saveCloudConfig({ token, gistId: "" });
+      if (!token) return showToast("Вставь ключ GitHub!");
+      saveCloudConfig({ token, gistIdV2: "" });
       await cloudSync(false);
-      updateCloudUI();
     }
-
     function disconnectCloud() {
       localStorage.removeItem(CLOUD_CFG_KEY);
       updateCloudUI();
-      showToast("Облако отключено (локальные карточки сохранены).");
-    }
-    function exportFullBackup() {
-      const dump = { exportedAt: new Date().toISOString(), storage: {} };
-      Object.values(STORAGE_KEYS).forEach(k => {
-        const v = localStorage.getItem(k);
-        if (v !== null) dump.storage[k] = v;
-      });
-      const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "english_backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("⬇️ Бэкап english_backup.json скачан! Все карточки и прогресс сохранены.");
-    }
-    function importFullBackup(ev) {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          const store = parsed.storage || parsed;
-          let count = 0;
-          Object.values(STORAGE_KEYS).forEach(k => {
-            if (store[k] !== undefined && store[k] !== null) {
-              localStorage.setItem(k, typeof store[k] === "string" ? store[k] : JSON.stringify(store[k]));
-              count++;
-            }
-          });
-          initAudioMode();
-          renderLessonSwitchers();
-          renderLessonTheory();
-          renderLessonHW();
-          renderFlashcards();
-          resetDrillQueue();
-          initReader();
-          updateStepperUI();
-          markSaved();
-          closeBackupModal();
-          showToast(`✅ Прогресс восстановлен (${count} разделов)! Все твои карточки на месте.`);
-        } catch (e) {
-          showToast("Ошибка чтения файла бэкапа.");
-        }
-      };
-      reader.readAsText(file);
-      ev.target.value = "";
+      showToast("Облако отключено.");
     }
 
-    // --- THEME SWITCHER (Dark Midnight / Light Academy) ---
-    function initTheme() {
-      const saved = localStorage.getItem("eng_studio_theme_v1") || "dark";
-      applyTheme(saved);
-    }
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      const btn = document.getElementById("themeBtn");
-      if (btn) btn.textContent = theme === "light" ? "🌙 Ночь" : "☀️ Светлая";
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", theme === "light" ? "#f3f6fb" : "#070b14");
-    }
-    function toggleTheme() {
-      const cur = document.documentElement.getAttribute("data-theme") || "dark";
-      const next = cur === "dark" ? "light" : "dark";
-      localStorage.setItem("eng_studio_theme_v1", next);
-      applyTheme(next);
-    }
-
-    // --- APPLE GLOSSY EMOJI STICKER ENGINE (Windows / Non-Apple browsers) ---
+    // --- Flicker-Proof Glossy Apple Emoji Engine (Windows / Non-Apple) ---
     const IS_APPLE_OS = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
     const APPLE_EMOJI_BASE = "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/";
     const EMOJI_RE = /(\p{Regional_Indicator}{2}|[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?)/gu;
@@ -3092,56 +1719,39 @@
             const p = node.parentNode;
             if (!p || (p.dataset && p.dataset.emojiDone)) return NodeFilter.FILTER_REJECT;
             const tag = p.nodeName;
-            if (tag === "SCRIPT" || tag === "STYLE" || tag === "OPTION" || tag === "TEXTAREA" || tag === "INPUT" || tag === "TITLE") {
-              return NodeFilter.FILTER_REJECT;
-            }
+            if (tag === "SCRIPT" || tag === "STYLE" || tag === "OPTION" || tag === "TEXTAREA" || tag === "INPUT" || tag === "TITLE") return NodeFilter.FILTER_REJECT;
             EMOJI_RE.lastIndex = 0;
             return EMOJI_RE.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
           }
         });
-        const textNodes = [];
-        while (walker.nextNode()) textNodes.push(walker.currentNode);
-
-        textNodes.forEach(node => {
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
           const val = node.nodeValue;
           EMOJI_RE.lastIndex = 0;
-          let lastIdx = 0;
-          let match;
-          let changed = false;
+          let last = 0, m, changed = false;
           const frag = document.createDocumentFragment();
-          while ((match = EMOJI_RE.exec(val)) !== null) {
-            const raw = match[0];
+          while ((m = EMOJI_RE.exec(val)) !== null) {
+            const raw = m[0];
             if (FAILED_EMOJIS.has(raw)) continue;
             changed = true;
-            if (match.index > lastIdx) {
-              frag.appendChild(document.createTextNode(val.slice(lastIdx, match.index)));
-            }
-            const codeFull = emojiToCode(raw, false);
-            const codeShort = emojiToCode(raw, true);
+            if (m.index > last) frag.appendChild(document.createTextNode(val.slice(last, m.index)));
+            const full = emojiToCode(raw, false);
+            const short = emojiToCode(raw, true);
             const img = document.createElement("img");
-            img.className = "apple-emoji";
-            img.alt = raw;
-            img.decoding = "async";
-            img.src = APPLE_EMOJI_BASE + codeFull + ".png";
+            img.className = "apple-emoji"; img.alt = raw; img.decoding = "async";
+            img.src = APPLE_EMOJI_BASE + full + ".png";
             img.onerror = function() {
-              if (!this.dataset.triedShort && codeShort !== codeFull) {
-                this.dataset.triedShort = "1";
-                this.src = APPLE_EMOJI_BASE + codeShort + ".png";
-                return;
-              }
+              if (!this.dataset.s && short !== full) { this.dataset.s = "1"; this.src = APPLE_EMOJI_BASE + short + ".png"; return; }
               FAILED_EMOJIS.add(raw);
-              const fallback = document.createElement("span");
-              fallback.dataset.emojiDone = "1";
-              fallback.textContent = raw;
-              this.replaceWith(fallback);
+              const sp = document.createElement("span"); sp.dataset.emojiDone = "1"; sp.textContent = raw;
+              this.replaceWith(sp);
             };
             frag.appendChild(img);
-            lastIdx = match.index + raw.length;
+            last = m.index + raw.length;
           }
           if (changed) {
-            if (lastIdx < val.length) {
-              frag.appendChild(document.createTextNode(val.slice(lastIdx)));
-            }
+            if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
             node.parentNode.replaceChild(frag, node);
           }
         });
@@ -3150,32 +1760,28 @@
       }
     }
 
-    let emojiObsTimer = null;
+    let emojiTimer = null;
     function initAppleEmojis() {
-      if (IS_APPLE_OS) return; // iPhone/Mac already render genuine Retina Apple Emojis!
+      if (IS_APPLE_OS) return;
       emojiObserver = new MutationObserver(() => {
-        clearTimeout(emojiObsTimer);
-        emojiObsTimer = setTimeout(() => upgradeNodeEmojis(document.body), 80);
+        clearTimeout(emojiTimer);
+        emojiTimer = setTimeout(() => upgradeNodeEmojis(document.body), 80);
       });
       upgradeNodeEmojis(document.body);
     }
 
-    // --- Init ---
+    // --- Boot ---
     initTheme();
     initAudioMode();
-    renderLessonSwitchers();
-    renderLessonTheory();
-    renderLessonHW();
-    renderFlashcards();
-    resetDrillQueue();
-    initReader();
-    renderPlanAndTools();
-    updateStepperUI();
     updateCloudUI();
+    const bootLock = getLockStatus();
+    viewingDayNum = bootLock.maxUnlockedDay;
+    currentStage = 1;
+    resetDayInteractiveState();
+    renderShell();
     initAppleEmojis();
-    if (getCloudConfig().token) cloudSync(true);
+    if (getCloudConfig().token) cloudSync(true, true);
 
-    // Register Offline PWA Service Worker when served over HTTPS (GitHub Pages)
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
