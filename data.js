@@ -34,6 +34,22 @@ window.COURSE_DATA = {
         exampleEn: "Today I am at home. Yesterday I was at work, and I wasn't tired.",
         exampleRu: "Сегодня я дома. Вчера я был на работе, и я не устал."
       },
+      tables: [
+        {
+          title: "📊 Таблица глагола BE (Кто / Какой / Где)",
+          headers: ["Кто", "Сейчас (Today)", "Вчера (Yesterday)", "Отрицание (-)"],
+          rows: [
+            ["I (я)", "am", "was", "am not / wasn't"],
+            ["he / she / it (он, она, отель, датчик)", "is", "was", "isn't / wasn't"],
+            ["you / we / they (ты, мы, они, свечи)", "are", "were", "aren't / weren't"]
+          ]
+        }
+      ],
+      mistakes: [
+        { bad: "I tired yesterday.", good: "I was tired yesterday.", why: "В английском нельзя пропускать связку «был» (was)." },
+        { bad: "I didn't tired.", good: "I wasn't tired.", why: "«уставший» — это состояние, не действие → никаких didn't!" },
+        { bad: "Today I am in home.", good: "Today I am at home.", why: "Устойчивая связка: дома = at home, на работе = at work." }
+      ],
       rules: [
         {
           heading: "1. Когда нет действия — в английском ОБЯЗАТЕЛЕН глагол BE",
@@ -122,6 +138,21 @@ window.COURSE_DATA = {
         exampleEn: "Yesterday I watched a movie. I didn't work last night.",
         exampleRu: "Вчера я посмотрел фильм. Я не работал вчера вечером."
       },
+      tables: [
+        {
+          title: "📊 Таблица: Действие в прошлом (Past Simple)",
+          headers: ["Тип", "Схема", "Пример (EN)", "Перевод (RU)"],
+          rows: [
+            ["(+) Утверждение", "Кто + глагол-ed", "I watched a movie.", "Я посмотрел фильм."],
+            ["(-) Отрицание", "Кто + didn't + V1", "The sensor didn't work.", "Датчик не работал."],
+            ["(?) Вопрос", "Did + кто + V1?", "Did you check the oil?", "Ты проверил масло?"]
+          ]
+        }
+      ],
+      mistakes: [
+        { bad: "The sensor didn't worked.", good: "The sensor didn't work.", why: "didn't уже показал прошлое — окончание -ed убираем!" },
+        { bad: "The movie didn't boring.", good: "The movie wasn't boring.", why: "«скучный» — это состояние (какой?), поэтому wasn't, а не didn't." }
+      ],
       rules: [
         {
           heading: "1. Действие в прошлом — добавляем -ed (в утверждении)",
@@ -207,6 +238,23 @@ window.COURSE_DATA = {
         exampleEn: "He checks oil every morning. Right now he is drinking tea.",
         exampleRu: "Он проверяет масло каждое утро. Прямо сейчас он пьёт чай."
       },
+      tables: [
+        {
+          title: "📊 Сравнение: Обычно (слева) vs Прямо сейчас (справа)",
+          headers: ["Что", "🔵 ОБЫЧНО (Present Simple)", "🟢 ПРЯМО СЕЙЧАС (Continuous)"],
+          rows: [
+            ["Слова-маяки", "usually, always, every morning", "now, right now, today"],
+            ["(+) I / we / you", "I usually drink coffee.", "Today I am drinking tea."],
+            ["(+) he / she / it", "He checks oil. (добавляем -s!)", "He is checking oil now."],
+            ["(-) Отрицание", "I don't work / He doesn't work", "I am not working / He isn't working"],
+            ["(?) Вопрос", "Do you work? / Does it run?", "Are you working? / Is it running?"]
+          ]
+        }
+      ],
+      mistakes: [
+        { bad: "I usually drinking coffee.", good: "I usually drink coffee.", why: "Со словом usually НИКАКОГО -ing не ставим!" },
+        { bad: "He is checking oil every morning.", good: "He checks oil every morning.", why: "«каждое утро» — регулярно, значит Present Simple (+s для he)." }
+      ],
       rules: [
         {
           heading: "1. Регулярно / Обычно → НИКАКОГО -ing!",
@@ -292,6 +340,24 @@ window.COURSE_DATA = {
         exampleEn: "Yesterday I bought a ticket and went to the mountains. I didn't take a bus.",
         exampleRu: "Вчера я купил билет и поехал в горы. Я не садился на автобус."
       },
+      tables: [
+        {
+          title: "📊 Таблица: Топ-12 самых нужных неправильных глаголов",
+          headers: ["V1 (обычно / после didn't)", "V2 (вчера +)", "Перевод", "V1 → V2 (ещё 6)"],
+          rows: [
+            ["go", "went", "идти / ехать", "get → got (добраться)"],
+            ["buy", "bought", "покупать", "make → made (сделать)"],
+            ["see", "saw", "видеть", "drink → drank (пить)"],
+            ["take", "took", "брать", "eat → ate (есть)"],
+            ["find", "found", "находить", "write → wrote (писать)"],
+            ["have", "had", "иметь / ужинать", "speak → spoke (говорить)"]
+          ]
+        }
+      ],
+      mistakes: [
+        { bad: "I didn't went to work.", good: "I didn't go to work.", why: "После didn't глагол ВСЕГДА возвращается в 1-ю колонку (V1)!" },
+        { bad: "Did you bought coffee?", good: "Did you buy coffee?", why: "После Did тоже ВСЕГДА 1-я колонка (buy)!" }
+      ],
       rules: [
         {
           heading: "1. Первая шестёрка (самые нужные каждый день)",
@@ -380,6 +446,22 @@ window.COURSE_DATA = {
         exampleEn: "On Friday I arrived at the airport in the morning.",
         exampleRu: "В пятницу я приехал в аэропорт утром."
       },
+      tables: [
+        {
+          title: "📊 3 коробки предлогов (просто запомни по колонкам!)",
+          headers: ["📦 IN (внутри / части дня)", "📍 AT (точка / часы)", "📅 ON (дни / командировка)"],
+          rows: [
+            ["in the morning (утром)", "at home (дома)", "on Monday (в понедельник)"],
+            ["in the evening (вечером)", "at work (на работе)", "on Friday (в пятницу)"],
+            ["in Kazakhstan / in Vienna", "at the airport (в аэропорту)", "on a business trip (в командировке)"],
+            ["in the afternoon (днём)", "at 7 a.m. (в 7 утра)", "on the weekend (на выходных)"]
+          ]
+        }
+      ],
+      mistakes: [
+        { bad: "to morning / in home", good: "in the morning / at home", why: "Части дня → IN, дома/на работе → AT." },
+        { bad: "In Friday I fly home.", good: "On Friday I fly home.", why: "С днями недели ВСЕГДА предлог ON!" }
+      ],
       rules: [
         {
           heading: "1. Коробка IN (внутри страны/города + части дня)",
@@ -471,6 +553,23 @@ window.COURSE_DATA = {
         exampleEn: "Where do you live? What are you doing now? When did you arrive?",
         exampleRu: "Где ты живёшь? Что ты делаешь сейчас? Когда ты приехал?"
       },
+      tables: [
+        {
+          title: "📊 Конструктор ВСЕХ вопросов (читай слева направо)",
+          headers: ["1. Вопрос (если нужен)", "2. Помощник", "3. Кто", "4. Глагол / хвост"],
+          rows: [
+            ["Where (где)", "do", "you", "live? (живёшь?)"],
+            ["How much (сколько)", "does", "this coffee", "cost? (стоит?)"],
+            ["What (что)", "are", "you", "doing now? (делаешь сейчас?)"],
+            ["When (когда)", "did", "you", "arrive? (приехал?)"],
+            ["—", "Were", "you", "at home? (был дома?)"]
+          ]
+        }
+      ],
+      mistakes: [
+        { bad: "Where you live?", good: "Where do you live?", why: "В английском вопросе ВСЕГДА нужен помощник (do/does/did/are/were) перед «you»!" },
+        { bad: "Did you were at home?", good: "Were you at home?", why: "Со словом «где / какой» (BE) слово Did не используется!" }
+      ],
       rules: [
         {
           heading: "1. Порядок слов в вопросе (железная схема)",
@@ -548,6 +647,21 @@ window.COURSE_DATA = {
         exampleEn: "Yesterday I bought coffee, usually I drink tea, and right now I am finishing Week 1!",
         exampleRu: "Вчера я купил кофе, обычно я пью чай, а прямо сейчас я заканчиваю Неделю 1!"
       },
+      tables: [
+        {
+          title: "📊 Супер-таблица всей Недели 1 (всё на одном экране)",
+          headers: ["Время / Ситуация", "Маяк", "(+) / (-) / (?)", "Пример"],
+          rows: [
+            ["Состояние (BE)", "tired, at home, quiet", "am/is/are • was/were", "I wasn't tired yesterday."],
+            ["Прошлое (действие)", "yesterday, last night", "V2 • didn't + V1 • Did + V1", "I bought coffee. I didn't go."],
+            ["Обычно (привычка)", "usually, every morning", "V1 (+s) • don't/doesn't", "He checks oil every morning."],
+            ["Прямо сейчас", "now, right now, today", "am/is/are + глагол-ing", "Right now we are waiting."]
+          ]
+        }
+      ],
+      mistakes: [
+        { bad: "I usually drinking / didn't went / in home", good: "I usually drink / didn't go / at home", why: "3 главные победы Недели 1 — если помнишь их, ты уже на уровне выше!" }
+      ],
       rules: [
         {
           heading: "Поздравляю — ты дошёл до 7-го дня Недели 1! 🏆",

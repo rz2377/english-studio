@@ -286,6 +286,55 @@
     }
     .rule-box h3 { margin: 0 0 8px; color: var(--accent); }
 
+    /* Visual Grammar Tables & Mistake Contrast Cards */
+    .table-card {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .table-card-head {
+      padding: 11px 16px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.14));
+      border-bottom: 1px solid var(--border);
+    }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.g-table {
+      width: 100%; border-collapse: collapse; font-size: 0.93rem;
+    }
+    table.g-table th {
+      text-align: left; padding: 10px 14px; font-weight: 800; font-size: 0.84rem;
+      color: var(--accent); background: rgba(56, 189, 248, 0.06);
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    table.g-table td {
+      padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle;
+    }
+    table.g-table tr:last-child td { border-bottom: none; }
+    table.g-table tr:nth-child(even) td { background: rgba(148, 163, 184, 0.04); }
+    table.g-table td:first-child { font-weight: 700; color: var(--text); }
+
+    .mistakes-wrap {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .mistake-card {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px;
+    }
+    .mistake-bad {
+      color: var(--danger); font-weight: 700; font-size: 0.93rem;
+      text-decoration: line-through; opacity: 0.9; margin-bottom: 4px;
+    }
+    .mistake-good {
+      color: var(--accent-2); font-weight: 800; font-size: 0.97rem; margin-bottom: 5px;
+    }
+    .mistake-why { color: var(--text-muted); font-size: 0.84rem; }
+
     .example-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; padding: 10px 13px; border-radius: 12px;
@@ -1084,7 +1133,23 @@
       else if (currentStage === 4) renderStage4ReadAndHW(main, dayObj, st);
     }
 
-    // STAGE 1: RULE + VOCAB
+    function renderTablesHtml(tables) {
+      if (!tables || !tables.length) return "";
+      return tables.map(t => `
+        <div class="table-card">
+          <div class="table-card-head">${esc(t.title)}</div>
+          <div class="table-scroll">
+            <table class="g-table">
+              <thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+              <tbody>
+                ${t.rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`).join("");
+    }
+
+    // STAGE 1: RULE + VISUAL TABLES + MISTAKE CONTRAST + VOCAB
     function renderStage1Rule(main, dayObj, st) {
       let html = `
         <div class="card">
@@ -1094,7 +1159,21 @@
           </div>
           <h2>День ${dayObj.day}: ${esc(dayObj.title)}</h2>
           <p class="muted" style="margin-top:0;">${esc(dayObj.subtitle)}</p>
+          ${renderTablesHtml(dayObj.tables)}
       `;
+
+      if (dayObj.mistakes && dayObj.mistakes.length) {
+        html += `
+          <h3 style="margin-top:6px;">⚠️ Не попадись в ловушку (Частые ошибки):</h3>
+          <div class="mistakes-wrap">
+            ${dayObj.mistakes.map(m => `
+              <div class="mistake-card">
+                <div class="mistake-bad">❌ ${esc(m.bad)}</div>
+                <div class="mistake-good">✅ ${esc(m.good)}</div>
+                <div class="mistake-why">${esc(m.why)}</div>
+              </div>`).join("")}
+          </div>`;
+      }
 
       dayObj.rules.forEach(r => {
         html += `<div class="rule-box"><h3>${esc(r.heading)}</h3><p style="margin:0 0 8px;">${esc(r.text)}</p>`;
@@ -1780,8 +1859,8 @@
       body.innerHTML = DATA.days.filter(d => d.day <= maxUnlockedDay).map(d => `
         <div class="cheat-row" style="border-left-color:${esc(d.cheat.color)};">
           <strong style="color:${esc(d.cheat.color)};">${esc(d.cheat.badge)}</strong>
-          <div class="muted" style="font-size:0.84rem; margin:4px 0 6px;">Маяки: <strong>${esc(d.cheat.triggers)}</strong></div>
-          <div style="white-space:pre-line; font-size:0.92rem; margin-bottom:8px;">${esc(d.cheat.formula)}</div>
+          <div class="muted" style="font-size:0.84rem; margin:4px 0 8px;">Маяки: <strong>${esc(d.cheat.triggers)}</strong></div>
+          ${renderTablesHtml(d.tables)}
           <div class="example-row" style="margin-top:0;">
             <div>
               <div class="example-en">${esc(d.cheat.exampleEn)}</div>
