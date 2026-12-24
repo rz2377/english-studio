@@ -343,6 +343,72 @@
     .tile-btn.picked { background: var(--accent-grad); color: #fff; border-color: transparent; }
     .tile-btn.used { opacity: 0.22; pointer-events: none; }
 
+    /* Interactive Games: Tap-to-Match, 3D Flip, Voice Mic, Confetti */
+    #confettiCanvas {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1500;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    @keyframes pulseMic {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .match-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      max-width: 680px; margin: 14px auto;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 9px; }
+    .match-tile {
+      padding: 13px 12px; border-radius: 14px; border: 1.5px solid var(--border); border-bottom-width: 3px;
+      background: var(--bg-soft); color: var(--text); font-size: 0.94rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s; min-height: 52px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+    .match-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .match-tile.selected { background: var(--accent-grad); color: #fff; border-color: transparent; box-shadow: var(--shadow-glow); }
+    .match-tile.matched { opacity: 0.22; transform: scale(0.95); pointer-events: none; border-color: var(--accent-2); background: rgba(16, 185, 129, 0.16); }
+    .match-tile.wrong-shake { animation: shake 0.35s ease; border-color: var(--danger); background: rgba(239, 68, 68, 0.2); }
+
+    .mic-btn {
+      width: 82px; height: 82px; border-radius: 50%; border: none;
+      background: var(--accent-grad); color: #fff; font-size: 2rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-glow); transition: transform 0.15s;
+    }
+    .mic-btn:hover { transform: scale(1.06); }
+    .mic-btn.recording {
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      animation: pulseMic 1.2s infinite;
+    }
+    .speak-word { display: inline-block; padding: 3px 8px; margin: 3px; border-radius: 9px; font-weight: 800; font-size: 1.08rem; }
+    .speak-word.ok { background: rgba(16, 185, 129, 0.2); color: var(--accent-2); border: 1px solid rgba(16, 185, 129, 0.45); }
+    .speak-word.miss { background: rgba(239, 68, 68, 0.18); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    /* 3D Flip Flashcard */
+    .flip-scene { perspective: 1100px; max-width: 680px; margin: 0 auto 16px; }
+    .flip-card {
+      position: relative; width: 100%; min-height: 250px;
+      transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: var(--bg-elevated); border: 1.5px solid var(--border); border-radius: 22px;
+      padding: 28px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-card); overflow: hidden;
+    }
+    .flip-face::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent-grad); }
+    .flip-front { cursor: pointer; }
+    .flip-back { transform: rotateY(180deg); position: relative; min-height: 250px; }
+    .flip-card:not(.flipped) .flip-back { position: absolute; pointer-events: none; }
+    .flip-card.flipped .flip-front { pointer-events: none; }
+
     .rate-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 9px; max-width: 740px; margin: 14px auto 0;
@@ -465,6 +531,7 @@
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas"></canvas>
   <div class="container">
     <header>
       <div class="brand">
@@ -476,6 +543,7 @@
           <h1>
             English Studio
             <span class="badge" id="headerWeekBadge">Неделя 1 • День 1</span>
+            <span class="badge badge-warn" id="xpBadge">⚡ 0 XP</span>
             <span class="badge badge-ok" id="saveBadge">● Автосохранение</span>
           </h1>
           <div class="subtitle">Рома • Строгий режим: 1 день = 1 урок, без каши и перегруза</div>
@@ -657,8 +725,77 @@
         dayStageProgress: {},   // { "1": { s1: true, s2: false, s3: false, s4: false } }
         srs: {},                // { cardId: { due, intervalDays, reps, lastQuality } }
         customCards: [],        // user-added words from reader
-        hw: {}                  // { hwId: "text" }
+        hw: {},                 // { hwId: "text" }
+        xp: 0
       };
+    }
+
+    function addXP(amount) {
+      const st = getState();
+      st.xp = (st.xp || 0) + amount;
+      saveState(st);
+      const el = document.getElementById("xpBadge");
+      if (el) el.textContent = `⚡ ${st.xp} XP`;
+    }
+
+    // --- UI Sound Effects (Web Audio API — 100% offline!) & Confetti ---
+    let audioCtx = null;
+    function sfx(type) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const playTone = (freq, start, dur, vol = 0.08, wave = "sine") => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = wave;
+          o.frequency.setValueAtTime(freq, now + start);
+          g.gain.setValueAtTime(vol, now + start);
+          g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now + start); o.stop(now + start + dur);
+        };
+        if (type === "ok") { playTone(523.25, 0, 0.12); playTone(659.25, 0.08, 0.18); }
+        else if (type === "err") { playTone(240, 0, 0.12, 0.07, "triangle"); playTone(190, 0.1, 0.16, 0.07, "triangle"); }
+        else if (type === "pop") { playTone(440, 0, 0.06, 0.05); }
+        else if (type === "win") {
+          playTone(523.25, 0, 0.14); playTone(659.25, 0.1, 0.14);
+          playTone(783.99, 0.2, 0.18); playTone(1046.5, 0.32, 0.35, 0.09);
+        }
+      } catch {}
+    }
+
+    function launchConfetti() {
+      const c = document.getElementById("confettiCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const colors = ["#38bdf8", "#10b981", "#f59e0b", "#6366f1", "#fb7185", "#facc15"];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: c.width * (0.2 + Math.random() * 0.6),
+        y: c.height * 0.25,
+        vx: (Math.random() - 0.5) * 12,
+        vy: -Math.random() * 11 - 3,
+        size: 6 + Math.random() * 6,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 14,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frame = 0;
+      function tick() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        pieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.36; p.rot += p.vrot;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        if (++frame < 95) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      }
+      tick();
     }
 
     function getState() {
@@ -748,6 +885,8 @@
       if (currentStage > maxSt) currentStage = maxSt;
 
       document.getElementById("headerWeekBadge").textContent = `Неделя 1 • День ${viewingDayNum}`;
+      const xpEl = document.getElementById("xpBadge");
+      if (xpEl) xpEl.textContent = `⚡ ${st.xp || 0} XP`;
       document.getElementById("weekProgressBadge").textContent = `Пройдено: ${lock.completedCount} / 7 дней`;
 
       const sub = document.getElementById("weekSubtext");
@@ -875,13 +1014,46 @@
       const k = String(viewingDayNum);
       st.dayStageProgress[k] = getDayProg(st, viewingDayNum);
       st.dayStageProgress[k]["s" + stageNum] = true;
+      st.xp = (st.xp || 0) + 20;
       saveState(st);
+      sfx("win");
+      launchConfetti();
       if (stageNum < 4) {
         currentStage = stageNum + 1;
         if (currentStage === 2) resetDayInteractiveState();
         renderShell();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
+    }
+
+    // Match Game & Voice Trainer state
+    let matchPairs = [];
+    let matchLeft = [];
+    let matchRight = [];
+    let matchSelLeft = null;
+    let matchSelRight = null;
+    let matchSolved = new Set();
+    let matchStartTime = 0;
+    let matchDoneFlag = false;
+    let speakIdx = 0;
+    let speakDoneSet = new Set();
+    let activeRecognition = null;
+    let isRecording = false;
+    let lastSpeakResultHtml = "";
+
+    function initMatchGame(dayObj) {
+      matchPairs = (dayObj.vocab || []).slice(0, 6).map((v, i) => ({
+        id: "m_" + i,
+        en: v.en,
+        ru: v.ru.split("(")[0].trim()
+      }));
+      const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+      matchLeft = shuffle(matchPairs);
+      matchRight = shuffle(matchPairs);
+      matchSelLeft = null;
+      matchSelRight = null;
+      matchSolved = new Set();
+      matchStartTime = Date.now();
     }
 
     function resetDayInteractiveState() {
@@ -891,8 +1063,13 @@
       drillLocked = false;
       builderIdx = 0;
       builderDoneSet = new Set();
+      matchDoneFlag = false;
+      speakIdx = 0;
+      speakDoneSet = new Set();
+      lastSpeakResultHtml = "";
       trainerSubMode = "choice";
       initBuilderItem();
+      initMatchGame(dayObj);
     }
 
     // --- Render Active Stage Content ---
@@ -961,7 +1138,7 @@
       main.innerHTML = html;
     }
 
-    // STAGE 2: RAPID DRILLS + SENTENCE BUILDER
+    // STAGE 2: RAPID DRILLS + SENTENCE BUILDER + MATCH GAME + VOICE SPEAKING
     function renderStage2Trainer(main, dayObj, st) {
       const totalDrills = dayObj.drills.length;
       const totalBuilders = dayObj.builders.length;
@@ -973,22 +1150,28 @@
       main.innerHTML = `
         <div class="card">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-            <span class="badge">Этап 2 из 4 • Закрепление на автомат</span>
+            <span class="badge">Этап 2 из 4 • Интерактивный тренажёр</span>
             <span class="badge ${canAdvance ? "badge-ok" : "badge-warn"}">
               Выбор: ${drillDoneCount}/${totalDrills} • Пазлы: ${builderDoneSet.size}/${totalBuilders}
             </span>
           </div>
-          <h2>⚡ Тренажёр Дня ${dayObj.day}</h2>
+          <h2>⚡ Интерактив Дня ${dayObj.day}</h2>
           <p class="muted" style="margin-top:0;">
-            Пройди <strong>${totalDrills} быстрых кликов</strong> и собери минимум <strong>2 фразы из плиток</strong> — после этого откроется Этап 3 (Карточки)!
+            Обязательно: <strong>${totalDrills} быстрых кликов</strong> + <strong>2 пазла</strong>. Бонус: игра <strong>🔗 Найди пары</strong> (+25 XP) и <strong>🎙️ Говори вслух</strong> (+20 XP)!
           </p>
 
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
             <button class="btn btn-sm ${trainerSubMode === "choice" ? "btn-primary" : ""}" onclick="setTrainerMode('choice')">
-              ⚡ Быстрый выбор (${drillDoneCount}/${totalDrills}) ${drillsFinished ? "✅" : ""}
+              ⚡ Выбор (${drillDoneCount}/${totalDrills}) ${drillsFinished ? "✅" : ""}
             </button>
             <button class="btn btn-sm ${trainerSubMode === "builder" ? "btn-primary" : ""}" onclick="setTrainerMode('builder')">
-              🧩 Собери фразу (${builderDoneSet.size}/${totalBuilders}) ${buildersFinished ? "✅" : ""}
+              🧩 Пазлы (${builderDoneSet.size}/${totalBuilders}) ${buildersFinished ? "✅" : ""}
+            </button>
+            <button class="btn btn-sm ${trainerSubMode === "match" ? "btn-primary" : ""}" onclick="setTrainerMode('match')">
+              🔗 Найди пары ${matchDoneFlag ? "✅" : ""}
+            </button>
+            <button class="btn btn-sm ${trainerSubMode === "speak" ? "btn-primary" : ""}" onclick="setTrainerMode('speak')">
+              🎙️ Скажи вслух (${speakDoneSet.size})
             </button>
           </div>
 
@@ -997,20 +1180,208 @@
           <div class="next-bar">
             <button class="btn" onclick="selectStage(1)">← Назад к правилу</button>
             <button class="btn btn-success btn-lg" ${canAdvance ? "" : "disabled"} onclick="completeStage(2)">
-              ${canAdvance ? "✅ Тренажёр пройден → Этап 3: Карточки" : "🔒 Заверши выбор и 2 пазла выше"}
+              ${canAdvance ? "✅ Тренажёр пройден → Этап 3: Карточки" : "🔒 Заверши Выбор и 2 Пазла выше"}
             </button>
           </div>
         </div>
       `;
 
       if (trainerSubMode === "choice") renderChoiceInner(dayObj);
-      else renderBuilderInner(dayObj);
+      else if (trainerSubMode === "builder") renderBuilderInner(dayObj);
+      else if (trainerSubMode === "match") renderMatchInner(dayObj);
+      else if (trainerSubMode === "speak") renderSpeakInner(dayObj);
     }
 
     function setTrainerMode(m) {
+      sfx("pop");
       trainerSubMode = m;
+      const dayObj = DATA.days.find(d => d.day === viewingDayNum) || DATA.days[0];
       if (m === "builder") initBuilderItem();
+      if (m === "match" && matchSolved.size === matchPairs.length) initMatchGame(dayObj);
+      if (m === "speak") lastSpeakResultHtml = "";
       renderActiveStage();
+    }
+
+    // --- MATCH GAME (Duolingo Tap-to-Match) ---
+    function renderMatchInner(dayObj) {
+      const box = document.getElementById("trainerStageBody");
+      if (matchPairs.length === 0) initMatchGame(dayObj);
+      if (matchSolved.size >= matchPairs.length) {
+        const secs = ((Date.now() - matchStartTime) / 1000).toFixed(1);
+        box.innerHTML = `
+          <div class="stage-box">
+            <div style="font-size:1.35rem; font-weight:800; color:var(--accent-2); margin-bottom:8px;">🎉 Все пары найдены!</div>
+            <p class="muted">Отличная скорость: <strong>${secs} сек</strong> • +25 XP ⚡</p>
+            <button class="btn btn-primary" onclick="initMatchGame(DATA.days.find(d=>d.day===viewingDayNum)); renderActiveStage();">🔄 Сыграть ещё раз</button>
+          </div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="stage-box">
+          <div class="muted" style="font-size:0.88rem;">Соедини английское слово слева с его переводом справа (${matchSolved.size}/${matchPairs.length}):</div>
+          <div class="match-grid">
+            <div class="match-col">
+              ${matchLeft.map(p => {
+                const cls = matchSolved.has(p.id) ? "matched" : (matchSelLeft === p.id ? "selected" : "");
+                return `<button class="match-tile ${cls}" id="ml_${p.id}" onclick="tapMatch('L','${p.id}')">${esc(p.en)}</button>`;
+              }).join("")}
+            </div>
+            <div class="match-col">
+              ${matchRight.map(p => {
+                const cls = matchSolved.has(p.id) ? "matched" : (matchSelRight === p.id ? "selected" : "");
+                return `<button class="match-tile ${cls}" id="mr_${p.id}" onclick="tapMatch('R','${p.id}')">${esc(p.ru)}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function tapMatch(side, id) {
+      if (matchSolved.has(id)) return;
+      sfx("pop");
+      if (side === "L") {
+        matchSelLeft = (matchSelLeft === id) ? null : id;
+        const p = matchPairs.find(x => x.id === id);
+        if (p) speak(p.en.split("(")[0].split("→")[0].split("/")[0].trim(), 0.95);
+      } else {
+        matchSelRight = (matchSelRight === id) ? null : id;
+      }
+
+      if (matchSelLeft && matchSelRight) {
+        if (matchSelLeft === matchSelRight) {
+          matchSolved.add(matchSelLeft);
+          matchSelLeft = null; matchSelRight = null;
+          sfx("ok");
+          if (matchSolved.size >= matchPairs.length) {
+            matchDoneFlag = true;
+            addXP(25);
+            sfx("win");
+            launchConfetti();
+          }
+          renderActiveStage();
+        } else {
+          sfx("err");
+          const elL = document.getElementById("ml_" + matchSelLeft);
+          const elR = document.getElementById("mr_" + matchSelRight);
+          elL?.classList.add("wrong-shake");
+          elR?.classList.add("wrong-shake");
+          matchSelLeft = null; matchSelRight = null;
+          setTimeout(() => renderActiveStage(), 380);
+        }
+      } else {
+        renderActiveStage();
+      }
+    }
+
+    // --- VOICE SPEAKING TRAINER (Speak AI Style) ---
+    function renderSpeakInner(dayObj) {
+      const box = document.getElementById("trainerStageBody");
+      const cards = dayObj.cards || [];
+      if (cards.length === 0) return;
+      const item = cards[speakIdx % cards.length];
+      const hasSR = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+
+      box.innerHTML = `
+        <div class="stage-box">
+          <div class="muted" style="font-size:0.86rem; margin-bottom:6px;">Фраза ${(speakIdx % cards.length) + 1} из ${cards.length} • Послушай и скажи вслух в микрофон:</div>
+          <div class="big-prompt" style="margin-bottom:6px;">${esc(item.en)}</div>
+          <div class="muted" style="margin-bottom:16px;">${esc(item.ru)}</div>
+
+          <div style="display:flex; justify-content:center; gap:8px; margin-bottom:18px;">
+            <button class="btn btn-sm" onclick="speak('${jsArg(item.en)}', 0.92)">🔊 Послушать (1.0x)</button>
+            <button class="btn btn-sm" onclick="speak('${jsArg(item.en)}', 0.62)">🐢 Медленно (0.6x)</button>
+          </div>
+
+          ${hasSR ? `
+            <div style="margin-bottom:14px;">
+              <button class="mic-btn ${isRecording ? "recording" : ""}" id="micBtn" onclick="toggleSpeakRec()">
+                ${isRecording ? "⏹️" : "🎙️"}
+              </button>
+              <div class="muted" style="font-size:0.84rem; margin-top:8px;">
+                ${isRecording ? "🔴 Слушаю... говори фразу по-английски!" : "Нажми на микрофон и произнеси фразу вслух"}
+              </div>
+            </div>
+          ` : `
+            <div class="muted" style="margin-bottom:14px; font-size:0.9rem;">
+              Этот браузер не поддерживает распознавание речи — тренируй <strong>Shadowing</strong>: нажми 🔊 и повтори вслух 2 раза!
+              <div style="margin-top:10px;"><button class="btn btn-success btn-sm" onclick="speakDoneSet.add('${item.id}'); addXP(15); sfx('ok'); speakIdx++; renderActiveStage();">✅ Я повторил вслух (+15 XP)</button></div>
+            </div>
+          `}
+
+          <div id="speakResultArea">${lastSpeakResultHtml}</div>
+
+          <div style="margin-top:14px;">
+            <button class="btn btn-sm" onclick="speakIdx++; lastSpeakResultHtml=''; renderActiveStage();">⏭️ Следующая фраза</button>
+          </div>
+        </div>`;
+    }
+
+    function toggleSpeakRec() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast("Распознавание речи не поддерживается этим браузером.");
+      if (isRecording && activeRecognition) {
+        try { activeRecognition.stop(); } catch {}
+        isRecording = false;
+        renderActiveStage();
+        return;
+      }
+
+      const dayObj = DATA.days.find(d => d.day === viewingDayNum) || DATA.days[0];
+      const item = dayObj.cards[speakIdx % dayObj.cards.length];
+      stopAudio();
+
+      const rec = new SR();
+      activeRecognition = rec;
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      isRecording = true;
+      lastSpeakResultHtml = "";
+      renderActiveStage();
+
+      rec.onresult = (ev) => {
+        isRecording = false;
+        const said = ev.results[0][0].transcript || "";
+        const targetWords = normalizeEn(item.en).split(" ").filter(Boolean);
+        const saidWords = normalizeEn(said).split(" ").filter(Boolean);
+        let hits = 0;
+        const htmlWords = targetWords.map(w => {
+          const ok = saidWords.includes(w);
+          if (ok) hits++;
+          return `<span class="speak-word ${ok ? "ok" : "miss"}">${esc(w)}</span>`;
+        }).join("");
+        const pct = Math.round((hits / Math.max(1, targetWords.length)) * 100);
+        if (pct >= 75) {
+          speakDoneSet.add(item.id);
+          addXP(20);
+          sfx("win");
+          lastSpeakResultHtml = `
+            <div class="fb-box ok" style="display:block; text-align:center;">
+              <div style="font-weight:800; font-size:1.05rem; margin-bottom:6px;">🔥 Отличное произношение: ${pct}% (+20 XP!)</div>
+              <div>${htmlWords}</div>
+              <div class="muted" style="font-size:0.84rem; margin-top:6px;">Распознано: «${esc(said)}»</div>
+            </div>`;
+        } else {
+          sfx("err");
+          lastSpeakResultHtml = `
+            <div class="fb-box err" style="display:block; text-align:center;">
+              <div style="font-weight:800; margin-bottom:6px;">Точность: ${pct}% — попробуй ещё раз (красные слова скажи чётче!)</div>
+              <div>${htmlWords}</div>
+              <div class="muted" style="font-size:0.84rem; margin-top:6px;">Распознано: «${esc(said)}»</div>
+            </div>`;
+        }
+        renderActiveStage();
+      };
+
+      rec.onerror = (e) => {
+        isRecording = false;
+        lastSpeakResultHtml = `<div class="fb-box err" style="display:block;">Микрофон не услышал речь (${esc(e.error)}). Разреши доступ к микрофону или попробуй чуть громче!</div>`;
+        renderActiveStage();
+      };
+      rec.onend = () => {
+        if (isRecording) { isRecording = false; renderActiveStage(); }
+      };
+      try { rec.start(); } catch { isRecording = false; renderActiveStage(); }
     }
 
     function renderChoiceInner(dayObj) {
@@ -1055,9 +1426,12 @@
       if (ok) {
         drillDoneCount++;
         drillQueue.shift();
+        addXP(10);
+        sfx("ok");
         fb.className = "fb-box ok";
-        fb.innerHTML = `✅ <strong>Верно!</strong> ${esc(full)}<br><span class="muted">${esc(item.explain)}</span>`;
+        fb.innerHTML = `✅ <strong>Верно! (+10 XP)</strong> ${esc(full)}<br><span class="muted">${esc(item.explain)}</span>`;
       } else {
+        sfx("err");
         document.getElementById("dopt_" + idx)?.classList.add("wrong");
         const missed = drillQueue.shift();
         drillQueue.splice(Math.min(2, drillQueue.length), 0, missed);
@@ -1120,15 +1494,17 @@
       if (!user) { fb.className = "fb-box err"; fb.textContent = "Сначала нажми на слова выше!"; return; }
       if (normalizeEn(user) === normalizeEn(item.answer)) {
         builderDoneSet.add(item.id);
+        addXP(15);
+        sfx("ok");
         speak(item.answer, 0.94);
         fb.className = "fb-box ok";
-        fb.innerHTML = `✅ <strong>Идеально!</strong> ${esc(item.answer)} <button class="btn btn-sm" style="margin-left:8px;" onclick="builderIdx++; initBuilderItem(); renderActiveStage();">Дальше →</button>`;
-        // Re-check advance button cleanly after short pause if newly unlocked
+        fb.innerHTML = `✅ <strong>Идеально! (+15 XP)</strong> ${esc(item.answer)} <button class="btn btn-sm" style="margin-left:8px;" onclick="builderIdx++; initBuilderItem(); renderActiveStage();">Дальше →</button>`;
         const canUnlock = drillQueue.length === 0 && builderDoneSet.size >= Math.min(2, dayObj.builders.length);
         if (canUnlock) {
           setTimeout(() => { builderIdx++; initBuilderItem(); renderActiveStage(); }, 1300);
         }
       } else {
+        sfx("err");
         speak(item.answer, 0.9);
         fb.className = "fb-box err";
         fb.innerHTML = `❌ Порядок чуть другой. Правильно: <strong>${esc(item.answer)}</strong>`;
@@ -1156,22 +1532,27 @@
       } else {
         activeCard = due[0];
         stageHtml = `
-          <div class="stage-box">
-            <div class="muted" style="font-size:0.86rem; margin-bottom:8px;">Скажи эту фразу по-английски вслух (осталось сегодня: ${due.length}):</div>
-            <div class="big-prompt">${esc(activeCard.ru)}</div>
-            <button class="btn btn-primary btn-lg" id="showAnsBtn" onclick="revealCard()">👁️ Показать ответ и озвучить</button>
-            <div id="fcBack" style="display:none; margin-top:18px; padding-top:18px; border-top:1px dashed var(--border);">
-              <div class="big-answer">${esc(activeCard.en)}</div>
-              <div class="muted" style="font-size:0.92rem; margin-bottom:12px;">${esc(activeCard.note || "")}</div>
-              <div style="display:flex; justify-content:center; gap:8px; margin-bottom:12px;">
-                <button class="btn btn-sm" onclick="speak('${jsArg(activeCard.en)}', 0.95)">🔊 Обычно</button>
-                <button class="btn btn-sm" onclick="speak('${jsArg(activeCard.en)}', 0.62)">🐢 Медленно</button>
+          <div class="flip-scene">
+            <div class="flip-card" id="flipCardEl">
+              <div class="flip-face flip-front" onclick="revealCard()">
+                <div class="muted" style="font-size:0.86rem; margin-bottom:10px;">Скажи эту фразу по-английски вслух (осталось сегодня: ${due.length}):</div>
+                <div class="big-prompt">${esc(activeCard.ru)}</div>
+                <button class="btn btn-primary btn-lg" id="showAnsBtn" type="button">🔄 Перевернуть карточку и озвучить</button>
               </div>
-              <div class="rate-grid">
-                <button class="rate-btn btn-danger" onclick="rateCard('again')"><strong>❌ Не вспомнил</strong><small>Через 15 сек</small></button>
-                <button class="rate-btn btn-warn" onclick="rateCard('hard')"><strong>😓 Еле вспомнил</strong><small>Через 10 мин</small></button>
-                <button class="rate-btn btn-primary" onclick="rateCard('good')"><strong>👍 Вспомнил</strong><small>Завтра</small></button>
-                <button class="rate-btn btn-success" onclick="rateCard('easy')"><strong>⚡ Легко!</strong><small>Через 4 дня</small></button>
+              <div class="flip-face flip-back">
+                <div class="muted" style="font-size:0.84rem; margin-bottom:4px;">${esc(activeCard.ru)}</div>
+                <div class="big-answer">${esc(activeCard.en)}</div>
+                <div class="muted" style="font-size:0.9rem; margin-bottom:12px;">${esc(activeCard.note || "")}</div>
+                <div style="display:flex; justify-content:center; gap:8px; margin-bottom:10px;">
+                  <button class="btn btn-sm" onclick="speak('${jsArg(activeCard.en)}', 0.95)">🔊 Обычно</button>
+                  <button class="btn btn-sm" onclick="speak('${jsArg(activeCard.en)}', 0.62)">🐢 Медленно</button>
+                </div>
+                <div class="rate-grid" style="width:100%;">
+                  <button class="rate-btn btn-danger" onclick="rateCard('again')"><strong>❌ Не вспомнил</strong><small>Через 15 сек</small></button>
+                  <button class="rate-btn btn-warn" onclick="rateCard('hard')"><strong>😓 Еле вспомнил</strong><small>Через 10 мин</small></button>
+                  <button class="rate-btn btn-primary" onclick="rateCard('good')"><strong>👍 Вспомнил</strong><small>Завтра (+10 XP)</small></button>
+                  <button class="rate-btn btn-success" onclick="rateCard('easy')"><strong>⚡ Легко!</strong><small>Через 4 дня (+10 XP)</small></button>
+                </div>
               </div>
             </div>
           </div>`;
@@ -1214,8 +1595,8 @@
     }
 
     function revealCard() {
-      document.getElementById("showAnsBtn").style.display = "none";
-      document.getElementById("fcBack").style.display = "block";
+      sfx("pop");
+      document.getElementById("flipCardEl")?.classList.add("flipped");
       if (activeCard) speak(activeCard.en, 0.92);
     }
 
@@ -1225,13 +1606,13 @@
       const prev = st.srs[activeCard.id] || { intervalDays: 0, reps: 0 };
       const now = Date.now();
       let nextDue = now, intervalDays = prev.intervalDays;
-      if (quality === "again") { nextDue = now + 15000; intervalDays = 0; }
-      else if (quality === "hard") { nextDue = now + 600000; intervalDays = 0.5; }
-      else if (quality === "good") { intervalDays = prev.intervalDays < 1 ? 1 : Math.round(prev.intervalDays * 2.2); nextDue = now + intervalDays * 86400000; }
-      else if (quality === "easy") { intervalDays = prev.intervalDays < 1 ? 4 : Math.round(prev.intervalDays * 3); nextDue = now + intervalDays * 86400000; }
+      if (quality === "again") { nextDue = now + 15000; intervalDays = 0; sfx("err"); }
+      else if (quality === "hard") { nextDue = now + 600000; intervalDays = 0.5; sfx("pop"); }
+      else if (quality === "good") { intervalDays = prev.intervalDays < 1 ? 1 : Math.round(prev.intervalDays * 2.2); nextDue = now + intervalDays * 86400000; st.xp = (st.xp || 0) + 10; sfx("ok"); }
+      else if (quality === "easy") { intervalDays = prev.intervalDays < 1 ? 4 : Math.round(prev.intervalDays * 3); nextDue = now + intervalDays * 86400000; st.xp = (st.xp || 0) + 10; sfx("ok"); }
       st.srs[activeCard.id] = { due: nextDue, intervalDays, reps: prev.reps + 1, lastQuality: quality };
       saveState(st);
-      renderActiveStage();
+      renderShell();
     }
 
     function resetCardsQueue() {
@@ -1380,8 +1761,11 @@
         st.completedDays[k] = today;
         st.lastCompletedDate = today;
         st.dayStageProgress[k] = { s1: true, s2: true, s3: true, s4: true };
+        st.xp = (st.xp || 0) + 50;
         saveState(st);
-        showToast(`🎉 День ${dayNum} завершён! На сегодня норма выполнена — День ${Math.min(7, dayNum + 1)} откроется завтра!`);
+        sfx("win");
+        launchConfetti();
+        showToast(`🎉 День ${dayNum} завершён (+50 XP)! День ${Math.min(7, dayNum + 1)} откроется завтра!`);
       } else {
         showToast(`День ${dayNum} уже засчитан! Отдыхай до завтра.`);
       }
@@ -1616,6 +2000,7 @@
       merged.customCards = Array.from(cmap.values());
       merged.hw = { ...(rem.hw || {}) };
       Object.keys(loc.hw || {}).forEach(k => { if (String(loc.hw[k] || "").trim()) merged.hw[k] = loc.hw[k]; });
+      merged.xp = Math.max(loc.xp || 0, rem.xp || 0);
       return merged;
     }
 
